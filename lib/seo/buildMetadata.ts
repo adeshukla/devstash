@@ -32,9 +32,11 @@ export function buildMetadata(options: MetadataOptions = {}): Metadata {
   // `/og/default.png` does not exist in /public, so never fall back to it.
   const resolvedOgImage =
     ogImage ?? buildOgImageUrl({ title: title ?? siteConfig.name, description, type })
-  const ogImageUrl = resolvedOgImage.startsWith('http')
-    ? resolvedOgImage
-    : `${siteConfig.url}${resolvedOgImage}`
+  const imageUrl = new URL(resolvedOgImage, siteConfig.url)
+  // The share card pulls out the folder for the section this page lives in.
+  const folder = canonical?.split('/')[1]
+  if (imageUrl.pathname === '/api/og' && folder) imageUrl.searchParams.set('section', folder)
+  const ogImageUrl = imageUrl.toString()
 
   const ogImages = [
     { url: ogImageUrl, width: 1200, height: 630, alt: fullTitle, type: 'image/png' },
