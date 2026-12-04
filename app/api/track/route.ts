@@ -25,6 +25,7 @@ import { NextResponse } from 'next/server'
 import { after } from 'next/server'
 import { sendNotification } from '@/lib/email/sendNotification'
 import { renderNotificationEmail } from '@/lib/email/renderNotificationEmail'
+import { clientKey, isSameOrigin, rateLimited } from '@/lib/security/requestGuard'
 import {
   summarizeUserAgent,
   getRequestGeo,
@@ -89,13 +90,24 @@ function asCount(value: unknown, max: number): number | undefined {
 }
 
 function asString(value: unknown): string | undefined {
-  return typeof value === 'string' && value.length > 0 ? value : undefined
+  return typeof value === 'string' && value.length > 0 ? value.slice(0, 300) : undefined
 }
 
 export async function POST(request: Request) {
+  // This route can send email, so it only answers this site's own beacons.
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden.' }, { status: 403 })
+  }
+  // A script can fake Origin; this per-IP cap is far above a real visitor's clicks.
+  if (rateLimited(`track:${clientKey(request)}`, 30, 10 * 60 * 1000)) {
+    return new NextResponse(null, { status: 429 })
+  }
+
   let body: Record<string, unknown> = {}
   try {
-    body = (await request.json()) as Record<string, unknown>
+    const raw = await request.text()
+    if (raw.length > 4_000) return new NextResponse(null, { status: 413 })
+    body = (JSON.parse(raw) ?? {}) as Record<string, unknown>
   } catch {
     // sendBeacon may deliver an empty/odd body — tolerate it.
   }
@@ -130,7 +142,12 @@ export async function POST(request: Request) {
   console.log(`[visit] ${JSON.stringify(entry)}`)
 
   const notify = NOTIFY_EVENTS[event]
-  if (notify && shouldNotify(`${ip ?? 'unknown'}:${event}`)) {
+  // The second cap covers rotating IPs, so one instance cannot drain the email quota.
+  if (
+    notify &&
+    shouldNotify(`${ip ?? 'unknown'}:${event}`) &&
+    !rateLimited('track-mail', 20, 60 * 60 * 1000)
+  ) {
     // after() runs post-response, so the beacon still gets its 204
     // immediately — the visitor's page never waits on an email send.
     // Read request-derived values now, not inside after(), so nothing depends
@@ -156,9 +173,8 @@ export async function POST(request: Request) {
                 },
               ]
             : []),
-          ...(entry.href
-            ? [{ label: 'Link', value: entry.href, href: entry.href, mono: true }]
-            : []),
+          // Text only: the value is sender-controlled, so it is never made a button or link.
+          ...(entry.href ? [{ label: 'Link', value: entry.href, mono: true }] : []),
           { label: 'Referrer', value: entry.referrer ?? 'Direct / no referrer' },
           { label: 'Approx. location', value: formatGeo(geo) },
           ...(timezonesDisagree(at, geo.timezone, browserTimeZone)

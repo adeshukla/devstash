@@ -54,3 +54,11 @@ test('ai-pipeline API route is alive', async ({ request }) => {
   const res = await request.get('/api/ai-pipeline')
   expect(res.status()).toBe(405)
 })
+
+test('visit tracking refuses posts from another site', async ({ request }) => {
+  const res = await request.post('/api/track', {
+    headers: { origin: 'https://example.com' },
+    data: { event: 'unknown' },
+  })
+  expect(res.status()).toBe(403)
+})
