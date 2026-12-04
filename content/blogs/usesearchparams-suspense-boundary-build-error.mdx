@@ -5,14 +5,16 @@ slug: 'usesearchparams-suspense-boundary-build-error'
 description: 'Why Next.js 16 throws this error at build time, where the Suspense boundary actually has to go, and the two common fixes that quietly make things worse.'
 author: 'Adesh Shukla'
 createdAt: '2026-09-04'
-updatedAt: '2026-10-31'
+updatedAt: '2026-12-04'
 category: 'frontend'
 tags: ['nextjs', 'app-router', 'react', 'typescript']
-readingTime: 6
+readingTime: 7
 canonical: 'https://devstash.me/blog/usesearchparams-suspense-boundary-build-error'
 draft: false
 featured: false
 faqs:
+  - question: 'What does "Next.js encountered URL data in a Client Component outside of Suspense" mean?'
+    answer: 'It is the same missing boundary, reported by a build with cacheComponents enabled. A Client Component read URL data such as useSearchParams() during prerendering with no Suspense above it. Wrapping that component in Suspense from a parent fixes it.'
   - question: 'Why does the useSearchParams Suspense error only appear in next build, not next dev?'
     answer: 'next dev renders each request on demand, so the URL and query string always exist. next build statically prerenders the page before any request exists, so useSearchParams() has nothing to return. React can only skip the part of the page that depends on it if a Suspense boundary marks where that part starts.'
   - question: 'Where does the Suspense boundary go to fix the useSearchParams error?'
@@ -30,6 +32,26 @@ useSearchParams() should be wrapped in a suspense boundary at page "/blog"
 ```
 
 The error names the **page**, not the component that actually caused it, which is the first reason this takes longer to fix than it should. Here's what's really happening and where the boundary has to go.
+
+## The newer wording, if you use Cache Components
+
+If `cacheComponents` is on in your `next.config`, you won't see the message above. I rebuilt the same broken page on Next.js 16.4.6 both ways. This is what Cache Components prints:
+
+```
+Error: Route "/blog": Next.js encountered URL data `useSearchParams()` in a Client Component outside of `<Suspense>`.
+
+This blocks prerendering because the value is only available at runtime.
+
+Ways to fix this:
+  - [stream] Wrap the component in `<Suspense fallback={...}>` so the hook value streams in after prerendering
+  - [block] Set `export const instant = false` to allow a blocking route
+```
+
+The error digest is `CLIENT_HOOK_DYNAMIC`, and the "Learn more" link goes to [blocking-prerender-client-hook](https://nextjs.org/docs/messages/blocking-prerender-client-hook) instead of the older [missing-suspense-with-csr-bailout](https://nextjs.org/docs/messages/missing-suspense-with-csr-bailout).
+
+**Take the `[stream]` option.** The Suspense fix below built cleanly in both setups, with the route still prerendered as static.
+
+The `[block]` option did not rescue my minimal page. With `export const instant = false` in the page, and then in the root layout, the build still failed, now with `The server render could not complete because client rendering was requested outside a Suspense boundary`. The docs describe that export as opting a segment out of instant-navigation validation without disabling prerendering, and call it rarely the right answer for this error.
 
 ## Why Next.js throws this at build time and not in dev
 
@@ -85,7 +107,7 @@ By the time this component returns, `useSearchParams()` has already been called.
 
 Since the error points at the route, not the file, work down the tree from that page and look for:
 
-- Any `'use client'` component that calls `useSearchParams()`, `usePathname()` in some versions, or a router hook that reads the URL
+- Any `'use client'` component that calls `useSearchParams()`. With Cache Components, the Next.js docs say `usePathname()`, `useParams()` and the selected-layout-segment hooks can trigger it too, on routes with dynamic params that `generateStaticParams` doesn't cover
 - Components several layers deep — a `<Filter>` inside a `<Toolbar>` inside your page still triggers it
 - Third-party client components (analytics widgets, search boxes) that read search params internally
 
@@ -101,7 +123,7 @@ Then check which of those files is reachable from the failing route. In practice
 
 **1. `export const dynamic = 'force-dynamic'`**
 
-This makes the build error disappear by opting the entire route out of static generation. It works, and it's occasionally correct — but you've traded a prerendered page for a server-rendered-on-every-request page. On a content page that could have been static, that's a real and permanent performance regression to silence a one-line fix. Only reach for it when the page genuinely must be dynamic for other reasons.
+This makes the build error disappear by opting the entire route out of static generation. It works, and it's occasionally correct — but you've traded a prerendered page for a server-rendered-on-every-request page. On a content page that could have been static, that's a real and permanent performance regression to silence a one-line fix. Only reach for it when the page genuinely must be dynamic for other reasons. With Cache Components on, it isn't available at all: my test build failed to compile once I added it.
 
 **2. Moving the hook into a `useEffect`**
 
