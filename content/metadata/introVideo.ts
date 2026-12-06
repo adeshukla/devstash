@@ -9,7 +9,8 @@ export const INTRO_VIDEO = {
   title: 'DevStash in 80 seconds — Adesh Shukla, UI developer',
   description:
     'A narrated tour of what Adesh Shukla builds: Pare, Build Components, Praxis, Motion Lab and the AI content pipeline — fast, accessible, honest web work.',
-  uploadDate: '2026-10-22',
+  // Google wants a full date-time with a time zone; a bare date is flagged in Search Console.
+  uploadDate: '2026-10-22T00:00:00+05:30',
   /** The builds the video walks through, in its order, each with the line it
    *  says about them — from devstash-video/src/script.ts. Shown on the poster.
    *  `slug` picks the logo (components/icons/ProjectMark.tsx). */
