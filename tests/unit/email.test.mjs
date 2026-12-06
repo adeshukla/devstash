@@ -30,3 +30,9 @@ test('user-supplied field values are escaped', () => {
   assert.ok(!html.includes('<b>x</b>'))
   assert.equal(escapeHtml('<&">'), '&lt;&amp;&quot;&gt;')
 })
+
+test('header is a solid dark band, never a gradient that mail clients strip', () => {
+  const { html } = renderNotificationEmail(base)
+  assert.match(html, /<td bgcolor="#0b0f19" style="background-color:#0b0f19/)
+  assert.doesNotMatch(html, /linear-gradient/)
+})

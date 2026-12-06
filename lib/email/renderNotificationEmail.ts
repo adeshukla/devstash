@@ -4,8 +4,13 @@
 // (contact form, résumé downloads, CTA clicks) so they all look like the same
 // system instead of ad-hoc HTML per route. Light by default; clients that
 // honour prefers-color-scheme (Apple Mail, iOS/Android Gmail, Outlook.com) get
-// a dark variant from the <style> block. Clients that ignore it keep the light
-// card, which reads correctly everywhere.
+// a dark variant from the <style> block, and Outlook's own dark mode is
+// steered with its [data-ogsc]/[data-ogsb] hooks. Clients that ignore both
+// keep the light card, which reads correctly everywhere.
+//
+// The header is a SOLID dark band (never a gradient: Gmail drops a `background`
+// that contains one, which left white wordmark text on a white card). It is
+// dark in light mode and in dark mode, so the logo is visible in both.
 //
 // "Interaction" in email means links: mailto:/tel:/https buttons are the only
 // thing every client renders, so actions are plain anchors styled as buttons.
@@ -69,6 +74,21 @@ function renderButton({ label, href, primary }: NotificationAction): string {
   return `<a${cls} href="${escapeHtml(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;${style}">${escapeHtml(label)}</a>`
 }
 
+// Dark-mode colours, written once and used by both hooks (prefers-color-scheme
+// and Outlook's data-ogsc/data-ogsb). Text is #f3f4f6 on #111827 (15:1); the
+// quietest text, the footer, is #9ca3af (6.4:1).
+const DARK = `
+    .em-bg{background:#0b0f19!important}
+    .em-card{background:#111827!important;border-color:#1f2937!important}
+    .em-text{color:#f3f4f6!important}
+    .em-sub{color:#cbd5e1!important}
+    .em-muted{color:#b4bfcf!important}
+    .em-foot{color:#9ca3af!important}
+    .em-quote{background:#161f2e!important;color:#e2e8f0!important}
+    .em-line{border-color:#1f2937!important}
+    .em-link{color:#60a5fa!important}
+    .em-btn2{background:#111827!important;color:#60a5fa!important;border-color:#2a3649!important}`
+
 export function renderNotificationEmail({
   icon,
   heading,
@@ -98,8 +118,8 @@ export function renderNotificationEmail({
         : ''
       return `${sectionRow}
         <tr>
-          <td class="em-muted em-line" style="padding:9px 12px 9px 0;color:#64748b;font-size:13px;width:110px;vertical-align:top;border-top:1px solid #f1f5f9">${escapeHtml(label)}</td>
-          <td class="em-text em-line" style="padding:9px 0;color:#0f172a;${valueStyle};vertical-align:top;border-top:1px solid #f1f5f9">${valueHtml}</td>
+          <td class="em-muted em-line" style="padding:9px 12px 9px 0;color:#475569;font-size:13px;width:110px;vertical-align:top;border-top:1px solid #e2e8f0">${escapeHtml(label)}</td>
+          <td class="em-text em-line" style="padding:9px 0;color:#0f172a;${valueStyle};vertical-align:top;border-top:1px solid #e2e8f0">${valueHtml}</td>
         </tr>`
     })
     .join('')
@@ -109,28 +129,40 @@ export function renderNotificationEmail({
     : ''
 
   const html = `
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <style>
-  :root{color-scheme:light dark}
-  @media (prefers-color-scheme:dark){
-    .em-bg{background:#0b0f19!important}
-    .em-card{background:#111827!important;border-color:#1f2937!important}
-    .em-text{color:#f3f4f6!important}
-    .em-sub{color:#cbd5e1!important}
-    .em-muted{color:#94a3b8!important}
-    .em-quote{background:#161f2e!important;color:#e2e8f0!important}
-    .em-line{border-color:#1f2937!important}
-    .em-link{color:#60a5fa!important}
-    .em-btn2{background:#111827!important;color:#60a5fa!important;border-color:#2a3649!important}
+  :root{color-scheme:light dark;supported-color-schemes:light dark}
+  @media (prefers-color-scheme:dark){${DARK}
   }
+  [data-ogsb] .em-bg{background:#0b0f19!important}
+  [data-ogsb] .em-card{background:#111827!important;border-color:#1f2937!important}
+  [data-ogsb] .em-quote{background:#161f2e!important}
+  [data-ogsb] .em-btn2{background:#111827!important}
+  [data-ogsc] .em-text{color:#f3f4f6!important}
+  [data-ogsc] .em-sub{color:#cbd5e1!important}
+  [data-ogsc] .em-muted{color:#b4bfcf!important}
+  [data-ogsc] .em-foot{color:#9ca3af!important}
+  [data-ogsc] .em-quote{color:#e2e8f0!important}
+  [data-ogsc] .em-link,[data-ogsc] .em-btn2{color:#60a5fa!important}
 </style>
+</head>
+<body style="margin:0;padding:0">
 <div class="em-bg" style="background:#f1f5f9;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
   ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${escapeHtml(preheader)}</div>` : ''}
   <div class="em-card" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
-    <div style="background:linear-gradient(100deg,#3b82f6,#8b5cf6);padding:20px 28px">
-      <span style="color:#ffffff;font-weight:700;font-size:15px;letter-spacing:-0.02em">
-        <span style="opacity:0.85">&gt;_</span>&nbsp; DevStash
-      </span>
-    </div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
+      <tr>
+        <td bgcolor="#0b0f19" style="background-color:#0b0f19;padding:18px 28px;border-bottom:3px solid #3b82f6">
+          <span style="color:#ffffff;font-weight:700;font-size:16px;letter-spacing:-0.03em"><span style="color:#3b82f6">&gt;_</span>&nbsp; <span style="color:#3b82f6">Dev</span>Stash</span>
+        </td>
+      </tr>
+    </table>
     <div style="padding:28px">
       <h1 class="em-text" style="margin:0 0 4px;font-size:19px;color:#0f172a;font-weight:700">
         ${icon}&nbsp; ${escapeHtml(heading)}${badgeHtml}
@@ -145,10 +177,12 @@ export function renderNotificationEmail({
       <table style="width:100%;border-collapse:collapse;margin-top:${bodyHtml || actions?.length ? '8' : '16'}px">
         ${rows}
       </table>
-      <p class="em-muted" style="margin:20px 0 0;color:#94a3b8;font-size:12px">${escapeHtml(footerNote)}</p>
+      <p class="em-foot" style="margin:20px 0 0;color:#64748b;font-size:12px;line-height:1.5">${escapeHtml(footerNote)}</p>
     </div>
   </div>
-</div>`.trim()
+</div>
+</body>
+</html>`.trim()
 
   const text = [
     `${icon} ${heading}${badge ? ` [${badge.text}]` : ''}`,
