@@ -43,3 +43,26 @@ test('robots.txt does not block render-critical /_next/ assets', () => {
   const robots = fs.readFileSync('app/robots.ts', 'utf8')
   assert.ok(!/disallow:\s*\[[^\]]*'\/_next\/'/.test(robots))
 })
+
+import { extensions } from '../../content/metadata/extensions.ts'
+
+test('extensions: unique slugs and ids, real install ids, SEO-sized summaries', () => {
+  const slugs = new Set(extensions.map((e) => e.slug))
+  const ids = new Set(extensions.map((e) => e.itemName))
+  assert.equal(slugs.size, extensions.length)
+  assert.equal(ids.size, extensions.length)
+  for (const e of extensions) {
+    assert.match(e.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/)
+    assert.match(e.itemName, /^devstash\.[a-z-]+$/)
+    assert.ok(e.features.length >= 4, `${e.slug}: features`)
+    assert.ok(e.faqs.length >= 3, `${e.slug}: faqs`)
+    assert.ok(
+      e.metaDescription.length >= 130 && e.metaDescription.length <= 160,
+      `${e.slug}: meta ${e.metaDescription.length}`
+    )
+    assert.ok(
+      e.summary.length >= 120 && e.summary.length <= 330,
+      `${e.slug}: summary ${e.summary.length}`
+    )
+  }
+})

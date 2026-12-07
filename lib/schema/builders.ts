@@ -217,6 +217,32 @@ export function buildProjectSchema(
   } as WithContext<CreativeWork>
 }
 
+// ── Extension (VS Code Marketplace) ───────────────────────────
+// installUrl points at the Marketplace listing; sameAs ties this page to it as
+// one entity. No rating or install-count fields: the page does not carry them.
+export function buildExtensionSchema(ext: {
+  slug: string
+  listingTitle: string
+  summary: string
+  version: string
+  marketplaceUrl: string
+}): WithContext<SoftwareApplication> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: ext.listingTitle,
+    description: ext.summary,
+    url: `${siteConfig.url}/extensions/${ext.slug}`,
+    applicationCategory: 'DeveloperApplication',
+    applicationSubCategory: 'Visual Studio Code extension',
+    operatingSystem: 'Visual Studio Code',
+    softwareVersion: ext.version,
+    installUrl: ext.marketplaceUrl,
+    sameAs: [ext.marketplaceUrl],
+    author: { '@type': 'Person', name: siteConfig.author.name, url: siteConfig.url },
+  } as WithContext<SoftwareApplication>
+}
+
 // ── BreadcrumbList ────────────────────────────────────────────
 export function buildBreadcrumbSchema(items: BreadcrumbItem[]): WithContext<BreadcrumbList> {
   return {

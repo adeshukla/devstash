@@ -197,6 +197,9 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
           </div>
           <div className="flex flex-wrap gap-3">
             <Button href="/lab">Open the Lab →</Button>
+            <Button href="/extensions" variant="ghost">
+              VS Code extensions
+            </Button>
             <Button href="/contact" variant="ghost">
               Get in touch
             </Button>

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getAllPosts, getAllCategories, getIndexableTags } from '@/lib/markdown/blog'
 import { getAllProjects, projectPath } from '@/lib/markdown/projects'
+import { extensions } from '@/content/metadata/extensions'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://devstash.me'
 
@@ -34,6 +35,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    {
+      url: `${BASE_URL}/extensions`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    ...extensions.map((e) => ({
+      url: `${BASE_URL}/extensions/${e.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     { url: `${BASE_URL}/blog`, changeFrequency: 'daily', priority: 0.9 },
     {
       url: `${BASE_URL}/lab`,

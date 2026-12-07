@@ -12,6 +12,7 @@ const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
   { label: 'Lab', href: '/lab' },
+  { label: 'Extensions', href: '/extensions' },
   { label: 'Blog', href: '/blog' },
   { label: 'Resources', href: '/resources' },
   { label: 'Tools', href: '/tools' },
