@@ -42,6 +42,7 @@ export const navItems = [
   { label: 'Projects', href: '/projects' },
   { label: 'Services', href: '/services' },
   { label: 'Lab', href: '/lab' },
+  { label: 'Extensions', href: '/extensions' },
   { label: 'Blog', href: '/blog' },
   { label: 'Resources', href: '/resources' },
   { label: 'Tools', href: '/tools' },
@@ -67,11 +68,10 @@ export function Navbar() {
         {/* Left — Logo */}
         <NavLogo />
 
-        {/* Center/Right — Desktop links (Client island). lg, not md: with six
-            links + GitHub + theme + résumé + contact the row overflows and the
-            résumé button wraps between 768–1024px, so tablets get the mobile
-            nav instead. */}
-        <div className="hidden items-center gap-1 lg:flex">
+        {/* Center/Right — Desktop links (Client island). xl, not lg: eight
+            links + GitHub + theme + résumé + contact do not fit below 1280px,
+            so smaller laptops and tablets get the mobile nav instead. */}
+        <div className="hidden items-center gap-1 xl:flex">
           <NavbarLinks items={navItems} />
           <a
             href={siteConfig.author.github}
@@ -100,7 +100,7 @@ export function Navbar() {
         </div>
 
         {/* Right — Mobile trigger (Client Component) */}
-        <div className="flex lg:hidden">
+        <div className="flex xl:hidden">
           <MobileNav items={navItems} />
         </div>
       </nav>
