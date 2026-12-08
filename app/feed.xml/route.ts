@@ -12,6 +12,9 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;')
 }
 
+// Written to a file at build time, which a static export requires.
+export const dynamic = 'force-static'
+
 export async function GET() {
   const posts = getAllPosts()
 

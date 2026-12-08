@@ -1,3 +1,4 @@
+import { readSearchParams } from '@/lib/utils/staticMirror'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { H1_DISPLAY } from '@/lib/utils/typography'
@@ -74,7 +75,7 @@ const FAQ = [
 ]
 
 export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
-  const { category } = await searchParams
+  const { category } = await readSearchParams(searchParams)
   const activeCategory = category ?? 'all'
 
   // Lab tools are listed in the Lab, not here.

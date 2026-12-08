@@ -1,4 +1,5 @@
 // app/(main)/blog/page.tsx
+import { IS_STATIC_MIRROR, readSearchParams } from '@/lib/utils/staticMirror'
 import { H1_DISPLAY } from '@/lib/utils/typography'
 import { Suspense } from 'react'
 import { type Metadata } from 'next'
@@ -15,7 +16,8 @@ import { BlogFilter } from '@/components/blog/BlogFilter'
 import { getAllPosts, getAllCategories, getAllTags } from '@/lib/markdown/blog'
 import { type BlogCategory } from '@/types/blog'
 
-const POSTS_PER_PAGE = 9
+// The static mirror cannot paginate (no ?page=), so it lists every post on one page.
+const POSTS_PER_PAGE = IS_STATIC_MIRROR ? 1000 : 9
 
 const title = 'Blog — Frontend, Automation & AI Workflows'
 const description =
@@ -43,7 +45,7 @@ type Props = {
  * `/blog/category/<c>` and `/blog/tag/<t>` routes, which render the same set.
  */
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { category, tag, page } = await searchParams
+  const { category, tag, page } = await readSearchParams(searchParams)
   const pageNum = Math.max(1, parseInt(page ?? '1', 10) || 1)
 
   let canonical = '/blog'
@@ -61,7 +63,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function BlogPage({ searchParams }: Props) {
-  const { category, tag, page: pageParam } = await searchParams
+  const { category, tag, page: pageParam } = await readSearchParams(searchParams)
 
   const currentPage = Math.max(1, parseInt(pageParam ?? '1', 10))
   const allPosts = getAllPosts()

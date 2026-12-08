@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:mirror": "node scripts/static-mirror.mjs",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "lint:content": "node scripts/seo/check-metadata.mjs",

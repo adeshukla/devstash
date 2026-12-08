@@ -1,3 +1,4 @@
+import { IS_STATIC_MIRROR } from '@/lib/utils/staticMirror'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { ExitIntentOffer } from '@/components/layout/ExitIntentOffer'
@@ -12,7 +13,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <Footer />
       <ExitIntentOffer />
       {/* Inject Speed Insights right before the closing body tag */}
-      <SpeedInsights />
+      {!IS_STATIC_MIRROR && <SpeedInsights />}
     </>
   )
 }
