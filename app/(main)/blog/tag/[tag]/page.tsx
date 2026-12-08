@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBreadcrumbSchema } from '@/lib/schema/builders'
 import { Breadcrumb } from '@/components/layout'
 import { BlogList } from '@/components/blog/BlogList'
+import { BlogLayout } from '@/components/blog/BlogLayout'
 import { getAllPosts, getPostsByTag, getAllTags, isTagIndexable } from '@/lib/markdown/blog'
 
 // Real post titles make each archive's description unique instead of boilerplate.
@@ -92,15 +93,13 @@ export default async function TagPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="max-w-site mx-auto px-6">
-          <BlogList posts={posts} emptyMessage={`No posts tagged #${tag} yet.`} />
-        </div>
-      </section>
+      <BlogLayout selectedTag={tag}>
+        <BlogList posts={posts} emptyMessage={`No posts tagged #${tag} yet.`} />
+      </BlogLayout>
     </>
   )
 }
 
-// Re-render hourly so a post scheduled for today (future createdAt, see
+// Re-render daily so a post scheduled for today (future createdAt, see
 // lib/markdown/schedule.ts) appears without a redeploy.
-export const revalidate = 3600
+export const revalidate = 86400

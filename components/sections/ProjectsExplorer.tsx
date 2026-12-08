@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useId, useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Badge, Button, CardTilt } from '@/components/ui'
@@ -249,16 +249,17 @@ function Detail({ project }: { project: ExplorerProject }) {
   )
 }
 
-export function ProjectsExplorer({
-  projects,
-  initialCategory = 'all',
-}: {
-  projects: ExplorerProject[]
-  initialCategory?: string
-}) {
-  const [category, setCategory] = useState(initialCategory)
+export function ProjectsExplorer({ projects }: { projects: ExplorerProject[] }) {
+  const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
   const [activeSlug, setActiveSlug] = useState(projects[0]?.slug)
+
+  // ?category= is read in the browser so the page itself stays static.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('category')
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot read of the URL after hydration
+    if (wanted && projects.some((p) => p.category === wanted)) setCategory(wanted)
+  }, [projects])
 
   const categories = useMemo(() => {
     const seen = new Map<string, { label: string; n: number }>()

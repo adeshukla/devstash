@@ -6,8 +6,3 @@
 // request-time query strings. Code that needs either checks this flag.
 
 export const IS_STATIC_MIRROR = process.env.STATIC_EXPORT === '1'
-
-/** `searchParams` is request-time data; a static export has none, so it reads as empty. */
-export async function readSearchParams<T extends object>(params: Promise<T>): Promise<Partial<T>> {
-  return IS_STATIC_MIRROR ? {} : params
-}

@@ -1,4 +1,3 @@
-import { readSearchParams } from '@/lib/utils/staticMirror'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { H1_DISPLAY } from '@/lib/utils/typography'
@@ -47,10 +46,6 @@ export const metadata: Metadata = buildMetadata({
   ogImage: buildOgImageUrl({ title, description, type: 'website' }),
 })
 
-interface ProjectsPageProps {
-  searchParams: Promise<{ category?: string }>
-}
-
 const FAQ = [
   {
     question: 'Are these client projects?',
@@ -74,10 +69,7 @@ const FAQ = [
   },
 ]
 
-export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
-  const { category } = await readSearchParams(searchParams)
-  const activeCategory = category ?? 'all'
-
+export default async function ProjectsPage() {
   // Lab tools are listed in the Lab, not here.
   const allProjects = (await getAllProjects()).filter((p) => !p.labTool)
   // Derived from the actual project data rather than a hand-typed list, so
@@ -155,7 +147,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
       </section>
 
       {/* ── Grid ── */}
-      <ProjectsExplorer projects={explorerProjects} initialCategory={activeCategory} />
+      <ProjectsExplorer projects={explorerProjects} />
 
       {/* ── Stack across projects: counted from the project files ── */}
       <section className="border-ds-border border-t py-16">

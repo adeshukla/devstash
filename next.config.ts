@@ -49,6 +49,17 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // /blog used to filter and paginate with query strings.
+      ...[
+        { key: 'category', value: '(?<to>[a-z-]+)', destination: '/blog/category/:to' },
+        { key: 'tag', value: '(?<to>[a-z0-9-]+)', destination: '/blog/tag/:to' },
+        { key: 'page', value: '(?<to>[2-9]|[1-9][0-9]+)', destination: '/blog/page/:to' },
+      ].map(({ key, value, destination }) => ({
+        source: '/blog',
+        has: [{ type: 'query' as const, key, value }],
+        destination,
+        permanent: true,
+      })),
       ...labToolSlugs.map((slug) => ({
         source: `/projects/${slug}`,
         destination: `/lab/${slug}/case-study`,

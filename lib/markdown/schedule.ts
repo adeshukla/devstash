@@ -1,6 +1,6 @@
 // Scheduled publishing: a post whose createdAt is in the future stays hidden
 // (lists, sitemap, RSS, its own URL) until that day arrives in India. Pages
-// that list posts revalidate hourly, so a scheduled post goes live on its date
+// that list posts revalidate daily, so a scheduled post goes live on its date
 // without a redeploy. Published posts keep their real dates; never move a
 // post's createdAt earlier than the day it actually went live.
 

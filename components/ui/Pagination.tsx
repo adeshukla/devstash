@@ -6,22 +6,13 @@ interface PaginationProps {
   currentPage: number
   totalPages: number
   baseUrl: string // e.g. "/blog" or "/blog/category/frontend"
-  searchParams?: Record<string, string>
 }
 
-function buildUrl(base: string, page: number, extra: Record<string, string>): string {
-  const params = new URLSearchParams(extra)
-  if (page > 1) params.set('page', String(page))
-  const qs = params.toString()
-  return qs ? `${base}?${qs}` : base
+function buildUrl(base: string, page: number): string {
+  return page > 1 ? `${base}/page/${page}` : base
 }
 
-export function Pagination({
-  currentPage,
-  totalPages,
-  baseUrl,
-  searchParams = {},
-}: PaginationProps) {
+export function Pagination({ currentPage, totalPages, baseUrl }: PaginationProps) {
   if (totalPages <= 1) return null
 
   // Show at most 5 page numbers around current
@@ -37,8 +28,8 @@ export function Pagination({
     }
   }
 
-  const prevUrl = currentPage > 1 ? buildUrl(baseUrl, currentPage - 1, searchParams) : null
-  const nextUrl = currentPage < totalPages ? buildUrl(baseUrl, currentPage + 1, searchParams) : null
+  const prevUrl = currentPage > 1 ? buildUrl(baseUrl, currentPage - 1) : null
+  const nextUrl = currentPage < totalPages ? buildUrl(baseUrl, currentPage + 1) : null
 
   return (
     <nav aria-label="Pagination" className="flex items-center justify-center gap-1">
@@ -69,7 +60,7 @@ export function Pagination({
         ) : (
           <Link
             key={page}
-            href={buildUrl(baseUrl, page, searchParams)}
+            href={buildUrl(baseUrl, page)}
             aria-current={page === currentPage ? 'page' : undefined}
             className={cn(
               'flex h-9 w-9 items-center justify-center rounded border text-sm font-medium transition-colors',

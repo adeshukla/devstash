@@ -24,7 +24,8 @@ const hidden = ['api', 'admin'].map((n) => ({
 
 // Read the normal config (STATIC_EXPORT is not set here) for the rules to translate.
 const { default: config } = await import(pathToFileURL(path.join(root, 'next.config.ts')).href)
-const redirects = config.redirects ? await config.redirects() : []
+// _redirects cannot match a query string, so rules with `has` stay Vercel-only.
+const redirects = (config.redirects ? await config.redirects() : []).filter((r) => !r.has)
 const headers = config.headers ? await config.headers() : []
 
 // Undo a hide left behind by an interrupted run.

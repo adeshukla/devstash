@@ -8,9 +8,9 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBreadcrumbSchema } from '@/lib/schema/builders'
 import { Breadcrumb } from '@/components/layout'
 import { BlogList } from '@/components/blog/BlogList'
+import { BlogLayout } from '@/components/blog/BlogLayout'
 import { getAllPosts, getPostsByCategory } from '@/lib/markdown/blog'
 
-import Link from 'next/link'
 import { type BlogCategory, BLOG_CATEGORIES } from '@/types/blog'
 
 // One sentence per category, describing what its posts actually cover. It is the
@@ -102,30 +102,13 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="max-w-site mx-auto px-6">
-          <BlogList posts={posts} emptyMessage={`No posts in ${validCategory.label} yet.`} />
-          <nav aria-label="Other topics" className="border-ds-border mt-12 border-t pt-8">
-            <p className="text-ds-muted mb-3 font-mono text-sm">Other topics</p>
-            <ul className="flex flex-wrap gap-2">
-              {BLOG_CATEGORIES.filter((c) => c.value !== category).map((c) => (
-                <li key={c.value}>
-                  <Link
-                    href={`/blog/category/${c.value}`}
-                    className="border-ds-border text-ds-muted hover:border-ds-border2 hover:text-ds-text rounded-full border px-3.5 py-1.5 text-sm transition-colors"
-                  >
-                    {c.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </section>
+      <BlogLayout selectedCategory={category}>
+        <BlogList posts={posts} emptyMessage={`No posts in ${validCategory.label} yet.`} />
+      </BlogLayout>
     </>
   )
 }
 
-// Re-render hourly so a post scheduled for today (future createdAt, see
+// Re-render daily so a post scheduled for today (future createdAt, see
 // lib/markdown/schedule.ts) appears without a redeploy.
-export const revalidate = 3600
+export const revalidate = 86400

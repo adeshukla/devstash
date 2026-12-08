@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter, usePathname } from 'next/navigation'
+import Link from 'next/link'
 import { type BlogCategory, BLOG_CATEGORIES } from '@/types/blog'
 import { cn } from '@/lib/utils/cn'
 
@@ -14,28 +14,10 @@ interface BlogFilterProps {
 }
 
 export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: BlogFilterProps) {
-  const router = useRouter()
-  const pathname = usePathname()
   // Tags stay collapsed on mobile by default — category is the primary filter,
   // tags are a secondary refinement most visitors won't need immediately.
   // Always expanded at lg where they live in the sidebar with room to spare.
   const [tagsOpen, setTagsOpen] = useState(false)
-
-  function setParam(key: string, value: string | null) {
-    const params = new URLSearchParams()
-
-    // Preserve the other param
-    if (key !== 'category' && selectedCategory) params.set('category', selectedCategory)
-    if (key !== 'tag' && selectedTag) params.set('tag', selectedTag)
-
-    if (value) params.set(key, value)
-    const qs = params.toString()
-    router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
-  }
-
-  function clearAll() {
-    router.push(pathname, { scroll: false })
-  }
 
   const hasFilter = Boolean(selectedCategory || selectedTag)
 
@@ -54,8 +36,9 @@ export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: 
             ring. `-m-1 p-1` gives it room on every side, not just left/right/
             bottom, while keeping the row's visual position unchanged. */}
         <div className="-m-1 flex [scrollbar-width:none] gap-2 overflow-x-auto p-1 lg:m-0 lg:flex-wrap lg:overflow-visible lg:p-0 [&::-webkit-scrollbar]:hidden">
-          <button
-            onClick={() => setParam('category', null)}
+          <Link
+            href="/blog"
+            scroll={false}
             aria-current={!selectedCategory ? 'true' : undefined}
             className={cn(
               'ring-hover shrink-0 rounded-full border px-3 py-1 text-sm whitespace-nowrap transition-colors',
@@ -65,14 +48,15 @@ export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: 
             )}
           >
             All
-          </button>
+          </Link>
           {BLOG_CATEGORIES.filter(({ value }) => categories.some((c) => c.category === value)).map(
             ({ label, value }) => {
               const count = categories.find((c) => c.category === value)?.count ?? 0
               return (
-                <button
+                <Link
                   key={value}
-                  onClick={() => setParam('category', selectedCategory === value ? null : value)}
+                  href={selectedCategory === value ? '/blog' : `/blog/category/${value}`}
+                  scroll={false}
                   aria-current={selectedCategory === value ? 'true' : undefined}
                   className={cn(
                     'ring-hover shrink-0 rounded-full border px-3 py-1 text-sm whitespace-nowrap transition-colors',
@@ -82,7 +66,7 @@ export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: 
                   )}
                 >
                   {label} <span className="text-xs">({count})</span>
-                </button>
+                </Link>
               )
             }
           )}
@@ -119,9 +103,10 @@ export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: 
           </button>
           <div className={cn('flex flex-wrap gap-2', !tagsOpen && 'hidden lg:flex')}>
             {tags.slice(0, 20).map(({ tag, count }) => (
-              <button
+              <Link
                 key={tag}
-                onClick={() => setParam('tag', selectedTag === tag ? null : tag)}
+                href={selectedTag === tag ? '/blog' : `/blog/tag/${tag}`}
+                scroll={false}
                 aria-current={selectedTag === tag ? 'true' : undefined}
                 className={cn(
                   'ring-hover rounded border px-2.5 py-0.5 font-mono text-xs transition-colors',
@@ -131,7 +116,7 @@ export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: 
                 )}
               >
                 #{tag} <span>({count})</span>
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -139,12 +124,13 @@ export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: 
 
       {/* Clear filter */}
       {hasFilter && (
-        <button
-          onClick={clearAll}
-          className="text-ds-muted hover:text-ds-text text-xs underline underline-offset-2 transition-colors"
+        <Link
+          href="/blog"
+          scroll={false}
+          className="text-ds-muted hover:text-ds-text inline-block text-xs underline underline-offset-2 transition-colors"
         >
           Clear filters
-        </button>
+        </Link>
       )}
     </div>
   )
