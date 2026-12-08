@@ -87,4 +87,5 @@ export async function handle(request, env, fetchImpl = fetch) {
   return origin ?? new Response('The site is temporarily unavailable.', { status: 503 })
 }
 
-export default { fetch: (request, env) => handle(request, env) }
+const worker = { fetch: (request, env) => handle(request, env) }
+export default worker
