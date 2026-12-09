@@ -122,6 +122,22 @@ export default function HomePage() {
         </section>
       </Reveal>
 
+      {/* VS Code extensions: a one-line pointer, so /extensions has a link from the home page. */}
+      <Reveal>
+        <section className="border-ds-border border-t py-10" aria-label="VS Code extensions">
+          <div className="max-w-site mx-auto flex flex-col gap-3 px-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-ds-muted max-w-2xl">
+              <span className="text-ds-text font-semibold">Also in the editor:</span> five free VS
+              Code extensions, including one that runs PHP with no XAMPP and one that opens your
+              site on your phone.
+            </p>
+            <Button href="/extensions" variant="outline">
+              See the extensions &rarr;
+            </Button>
+          </div>
+        </section>
+      </Reveal>
+
       {/* Testimonials: built (components/sections/Testimonials.tsx +
           components/ui/TestimonialsCarousel.tsx), self-gates on real quotes in
           content/testimonials/testimonials.json. Not wired in for now per

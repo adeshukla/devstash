@@ -1,0 +1,70 @@
+---
+title: 'Run PHP in VS Code Without XAMPP: One-Click Local Server'
+seoTitle: 'Run PHP in VS Code Without XAMPP'
+slug: 'run-php-in-vs-code-without-xampp'
+description: 'You can run a PHP project locally without XAMPP, WAMP or Apache. What a local PHP setup needs, and how the Stackfizz PHP Server extension does it in VS Code.'
+author: 'Adesh Shukla'
+createdAt: '2026-12-09'
+updatedAt: '2026-12-09'
+category: 'devtools'
+tags: ['php', 'vs-code', 'local-development', 'tooling']
+readingTime: 5
+canonical: 'https://devstash.me/blog/run-php-in-vs-code-without-xampp'
+draft: true
+featured: false
+faqs:
+  - question: 'Do I need XAMPP or WAMP to run PHP locally?'
+    answer: 'No. A PHP project needs the PHP runtime and something to serve it. PHP has a built-in development server, so a full Apache stack is only needed if you want to match a specific production setup.'
+  - question: 'Does the Stackfizz PHP Server extension work on macOS or Linux?'
+    answer: 'Not yet. The Marketplace listing says Windows for now, so the extension page says the same.'
+  - question: 'Does it include Composer?'
+    answer: 'Yes. The listing says PHP, the web server and Composer are downloaded once, checked, and run inside VS Code.'
+  - question: 'Can I run more than one PHP site at once?'
+    answer: 'Yes. The listing says several sites can run at the same time, each at its own folder-name.localhost address.'
+---
+
+[TODO: Adesh, open with the real moment. When did XAMPP get in your way: a port clash, a control panel that would not start, a project that needed a different PHP version? Two or three true sentences.]
+
+If you only want to open a PHP folder and see it in a browser, a full Apache and MySQL stack is more than the job needs. Here is what a local PHP setup actually requires, and the shortest route I know on Windows.
+
+## What a local PHP setup needs
+
+Three things:
+
+1. The PHP runtime.
+2. Something that serves requests to it. PHP ships with a built-in development server (`php -S localhost:8000`), so this does not have to be Apache.
+3. Composer, if the project has dependencies.
+
+XAMPP and WAMP bundle all of that plus Apache and MySQL, which is useful when you need to mirror a specific production stack. For many projects it is extra weight: more to install, more ports to clash, a control panel to babysit.
+
+## The manual route
+
+If you are comfortable in a terminal:
+
+```bash
+php -S localhost:8000
+```
+
+Run it in the project folder and the site is at `http://localhost:8000`. This needs PHP installed and on your PATH, and you restart it yourself. [TODO: Adesh, add anything you hit doing this by hand on Windows that is worth warning about.]
+
+## The one-click route: Stackfizz PHP Server
+
+I built a VS Code extension for this: [Stackfizz PHP Server](/extensions/php-server). Per its Marketplace listing it:
+
+- runs a PHP project at `http://<folder>.localhost` in one click
+- downloads PHP, the web server and Composer once, checks them, and runs them inside the editor, so nothing else is installed
+- reloads on save
+- runs PHP 8.5 with the latest security fixes
+- runs several sites at once
+
+**It is Windows only for now.** macOS and Linux are not supported yet. On those, the `php -S` route above works.
+
+[TODO: Adesh, describe a real run: which project you tried, what you clicked, what you saw. Add the GIF here once recorded.]
+
+## When you still want XAMPP
+
+If your project depends on a specific Apache setup (`.htaccess` rules, virtual hosts, mod_rewrite behaviour you need to match exactly), test against that stack. A simpler local server is for getting to work quickly, not a guarantee of production parity. [TODO: Adesh, confirm what the extension does and does not cover for `.htaccess`.]
+
+## Try it
+
+Install it from the [extension page](/extensions/php-server), or search for "Stackfizz PHP Server" in VS Code. If you need a database next, [Stackfizz Databases](/extensions/databases) starts a local MySQL for the project the same way.

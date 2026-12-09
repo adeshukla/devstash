@@ -38,6 +38,16 @@ All run in the browser, free, no signup.
 - [Illustration Generator](https://devstash.me/lab/illustration-generator): animated SVG illustration from a text description
 - [AI Content Pipeline](https://devstash.me/lab/ai-content-pipeline): live LLM chain that drafts marketing, service, sales, product, company, explainer, case-study, event or technical content and marks what it will not invent
 
+## VS Code extensions
+
+Free extensions published as `devstash` on the VS Code Marketplace. [All extensions](https://devstash.me/extensions)
+
+- [Stackfizz PHP Server](https://devstash.me/extensions/php-server): runs a PHP project in one click at http://folder.localhost with no XAMPP, WAMP or Apache to install; PHP and Composer run inside VS Code. Windows only for now
+- [Stackfizz Databases](https://devstash.me/extensions/databases): a local MySQL database for each project in one click, no installer or admin rights
+- [Stackfizz Live Server](https://devstash.me/extensions/live-server): live reload plus phone preview by QR code or a private link, with a port manager
+- [Stackfizz Minify & Format](https://devstash.me/extensions/minify-format): one-click formatting and minifying for 25+ languages
+- [Stackfizz Theme](https://devstash.me/extensions/theme): thirteen themes and a live editor for every colour
+
 ## Posts that answer specific questions
 
 - [Next.js 16: params.slug is undefined because params is a Promise](https://devstash.me/blog/nextjs-16-params-promise-undefined)

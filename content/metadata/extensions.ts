@@ -34,7 +34,7 @@ export const extensions: Extension[] = [
       'PHP 8.5 with the latest security fixes',
       'Several sites running at once',
     ],
-    limits: ['Windows only for now.'],
+    limits: ['Windows only for now. macOS and Linux are not supported yet.'],
     chips: ['PHP 8.5', 'Composer', 'Live reload'],
     faqs: [
       {

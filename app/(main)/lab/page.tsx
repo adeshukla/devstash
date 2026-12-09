@@ -477,6 +477,9 @@ export default async function LabPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button href="/projects">See the bigger builds &rarr;</Button>
+            <Button href="/extensions" variant="outline">
+              VS Code extensions
+            </Button>
             <Button href="/services" variant="ghost">
               Work with me
             </Button>
