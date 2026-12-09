@@ -1,4 +1,3 @@
-import { IS_STATIC_MIRROR } from '@/lib/utils/staticMirror'
 import Link from 'next/link'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { H1_DISPLAY } from '@/lib/utils/typography'
@@ -111,23 +110,7 @@ export default function ContactPage() {
                 <Icon name="clock" className="text-ds-accent h-4 w-4 flex-shrink-0" />I aim to reply
                 within 24 hours.
               </p>
-              {IS_STATIC_MIRROR ? (
-                <div className="border-ds-border bg-ds-surface rounded-xl border p-6">
-                  <p className="text-ds-text font-medium">The form is paused for now.</p>
-                  <p className="text-ds-muted mt-2">
-                    This copy of the site cannot send forms. Email{' '}
-                    <a
-                      className="text-ds-accent-strong underline underline-offset-4"
-                      href={`mailto:${siteConfig.author.email}`}
-                    >
-                      {siteConfig.author.email}
-                    </a>{' '}
-                    directly and I will reply within 24 hours.
-                  </p>
-                </div>
-              ) : (
-                <ContactForm />
-              )}
+              <ContactForm />
             </Reveal>
 
             {/* Meta info (left column on desktop) */}

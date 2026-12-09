@@ -144,15 +144,4 @@ const nextConfig: NextConfig = {
   },
 }
 
-// Static mirror (`pnpm build:mirror`): the same site exported as plain HTML so it can
-// be hosted free elsewhere while Vercel is unavailable. There is no server to apply
-// redirects() or headers(), so they are left out of this build; scripts/static-mirror.mjs
-// reads them from the normal config and writes Cloudflare's _redirects and _headers.
-if (process.env.STATIC_EXPORT === '1') {
-  nextConfig.output = 'export'
-  nextConfig.images = { ...nextConfig.images, unoptimized: true }
-  delete nextConfig.redirects
-  delete nextConfig.headers
-}
-
 export default nextConfig

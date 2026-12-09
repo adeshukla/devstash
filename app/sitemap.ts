@@ -21,9 +21,6 @@ function newestUpdate(posts: { updatedAt: string }[]): Date | undefined {
   return times.length ? new Date(Math.max(...times)) : undefined
 }
 
-// A static export needs these written to a file at build time.
-export const dynamic = 'force-static'
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const allPosts = getAllPosts()
   const staticRoutes: MetadataRoute.Sitemap = [

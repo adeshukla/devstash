@@ -1,8 +1,5 @@
 import { MetadataRoute } from 'next'
 
-// A static export needs these written to a file at build time.
-export const dynamic = 'force-static'
-
 export default function robots(): MetadataRoute.Robots {
   const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://devstash.me'
 
