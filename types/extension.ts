@@ -18,10 +18,6 @@ export interface Extension {
   tagline: string
   version: string
   demo: ExtensionDemo
-  /** Two-or-three-character mark for the tile until a real icon file exists. */
-  glyph: string
-  /** Tile colours (background, foreground), taken from the published icons. */
-  tile: { bg: string; fg: string }
   /** Paragraph for the detail page; every claim is from the Marketplace listing. */
   summary: string
   features: string[]
@@ -36,5 +32,7 @@ export interface Extension {
 
 export const marketplaceUrl = (e: Pick<Extension, 'itemName'>) =>
   `https://marketplace.visualstudio.com/items?itemName=${e.itemName}`
+export const openVsxUrl = (e: Pick<Extension, 'itemName'>) =>
+  `https://open-vsx.org/extension/${e.itemName.replace('.', '/')}`
 export const installUri = (e: Pick<Extension, 'itemName'>) => `vscode:extension/${e.itemName}`
 export const installCommand = (e: Pick<Extension, 'itemName'>) => `ext install ${e.itemName}`

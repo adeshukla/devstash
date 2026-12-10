@@ -1,10 +1,12 @@
 import Link from 'next/link'
-import { installUri, marketplaceUrl, type Extension } from '@/types/extension'
+import { installUri, marketplaceUrl, openVsxUrl, type Extension } from '@/types/extension'
 
 const key =
   'keycap inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors'
 
-/** Install in VS Code (opens the editor on the extension) + Marketplace listing. */
+const outline = `${key} border-ds-border text-ds-muted hover:border-ds-accent/70 hover:text-ds-accent-strong border bg-transparent`
+
+/** Install in VS Code (opens the editor on the extension) + Marketplace and Open VSX listings. */
 export function InstallActions({
   ext,
   pageLink = false,
@@ -22,13 +24,11 @@ export function InstallActions({
       >
         Install in VS Code
       </a>
-      <a
-        href={marketplaceUrl(ext)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${key} border-ds-border text-ds-muted hover:border-ds-accent/70 hover:text-ds-accent-strong border bg-transparent`}
-      >
+      <a href={marketplaceUrl(ext)} target="_blank" rel="noopener noreferrer" className={outline}>
         View on Marketplace
+      </a>
+      <a href={openVsxUrl(ext)} target="_blank" rel="noopener noreferrer" className={outline}>
+        Open VSX (Cursor, Windsurf)
       </a>
       {pageLink && (
         <Link

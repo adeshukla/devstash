@@ -1,33 +1,23 @@
-import { cn } from '@/lib/utils/cn'
+import Image from 'next/image'
 import type { Extension } from '@/types/extension'
 
-/** The extension's icon tile: a lettermark in the colours of the published icon. */
+/** The extension's published icon (public/images/extensions/<slug>.png). */
 export function ExtensionTile({
   ext,
   size = 44,
   className,
 }: {
-  ext: Pick<Extension, 'glyph' | 'tile'>
+  ext: Pick<Extension, 'slug'>
   size?: number
   className?: string
 }) {
   return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        'inline-grid shrink-0 place-items-center rounded-[22%] font-mono font-bold',
-        className
-      )}
-      style={{
-        width: size,
-        height: size,
-        background: ext.tile.bg,
-        color: ext.tile.fg,
-        fontSize: size * 0.36,
-        boxShadow: 'inset 0 0 0 1px rgb(0 0 0 / 0.12)',
-      }}
-    >
-      {ext.glyph}
-    </span>
+    <Image
+      src={`/images/extensions/${ext.slug}.png`}
+      alt=""
+      width={size}
+      height={size}
+      className={className ? `shrink-0 ${className}` : 'shrink-0'}
+    />
   )
 }

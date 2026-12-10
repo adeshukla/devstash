@@ -40,7 +40,7 @@ All run in the browser, free, no signup.
 
 ## VS Code extensions
 
-Free extensions published as `devstash` on the VS Code Marketplace. [All extensions](https://devstash.me/extensions)
+Free extensions published as `devstash` on the VS Code Marketplace and Open VSX (Cursor, Windsurf, VSCodium). [All extensions](https://devstash.me/extensions)
 
 - [Stackfizz PHP Server](https://devstash.me/extensions/php-server): runs a PHP project in one click at http://folder.localhost with no XAMPP, WAMP or Apache to install; PHP and Composer run inside VS Code. Windows only for now
 - [Stackfizz Databases](https://devstash.me/extensions/databases): a local MySQL database for each project in one click, no installer or admin rights
