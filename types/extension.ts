@@ -18,6 +18,13 @@ export interface Extension {
   tagline: string
   version: string
   demo: ExtensionDemo
+  /** What the visitor wants to do, for the job list. */
+  job: string
+  /** The old way this extension replaces. */
+  replaces: string
+  /** Colour of the published icon (video title card) and its bright accent. */
+  flavour: string
+  accent: string
   /** Paragraph for the detail page; every claim is from the Marketplace listing. */
   summary: string
   features: string[]

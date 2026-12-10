@@ -1,0 +1,148 @@
+/* Extensions page: the hero map and the "stop doing" list. */
+.map .bub {
+  fill: var(--color-ds-accent);
+  opacity: 0.14;
+  animation: map-rise linear infinite;
+}
+.map .wire path {
+  fill: none;
+  stroke-linecap: round;
+}
+.map .wire .base {
+  stroke: var(--color-ds-border2);
+  stroke-width: 2;
+}
+.map .wire .flow {
+  stroke-width: 4;
+  stroke-dasharray: 2 38;
+  opacity: 0.7;
+  animation: map-flow 1.1s linear infinite;
+}
+.map:has(.node-0:is(:hover, :focus-visible)) .wire-0 .flow,
+.map:has(.node-1:is(:hover, :focus-visible)) .wire-1 .flow,
+.map:has(.node-2:is(:hover, :focus-visible)) .wire-2 .flow,
+.map:has(.node-3:is(:hover, :focus-visible)) .wire-3 .flow,
+.map:has(.node-4:is(:hover, :focus-visible)) .wire-4 .flow {
+  opacity: 1;
+  stroke-width: 7;
+  animation-duration: 0.5s;
+}
+.map .editor {
+  fill: var(--color-ds-surface);
+  stroke: var(--color-ds-border2);
+  stroke-width: 2;
+}
+.map .rule {
+  stroke: var(--color-ds-border2);
+}
+.map .typ {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: map-type 0.45s steps(12) backwards;
+}
+.map .node {
+  outline: none;
+}
+.map .halo {
+  fill: var(--color-ds-surface);
+  stroke: var(--color-ds-border2);
+  stroke-width: 2;
+}
+.map .node:is(:hover, :focus-visible) .halo {
+  fill: var(--color-ds-surface2);
+  stroke: var(--color-ds-accent);
+  stroke-width: 4;
+}
+.map .spin {
+  fill: none;
+  stroke-width: 3;
+  stroke-dasharray: 60 267;
+  animation: map-spin 6s linear infinite;
+}
+.map .float {
+  animation: map-bob 4s ease-in-out infinite alternate;
+}
+.map text {
+  text-anchor: middle;
+  fill: var(--color-ds-text);
+  font: 600 18px var(--font-sans);
+}
+@media (max-width: 600px) {
+  .map text {
+    font-size: 34px;
+  }
+}
+
+.stop-old {
+  position: relative;
+}
+.stop-old svg {
+  position: absolute;
+  top: 38%;
+  left: -3%;
+  width: 106%;
+  height: 28%;
+}
+.stop-old path {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+/* One line of text is not guaranteed on narrow screens: plain strike there. */
+@media (max-width: 640px) {
+  .stop-old {
+    text-decoration: line-through;
+  }
+  .stop-old svg {
+    display: none;
+  }
+}
+/* Strike as the row scrolls in, where the browser can; otherwise just struck. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stop-old svg {
+      animation: map-strike linear both;
+      animation-timeline: view();
+      animation-range: entry 80% cover 38%;
+    }
+  }
+}
+
+@keyframes map-rise {
+  to {
+    transform: translateY(-640px);
+  }
+}
+@keyframes map-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes map-type {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes map-spin {
+  to {
+    stroke-dashoffset: -327;
+  }
+}
+@keyframes map-bob {
+  to {
+    transform: translateY(-12px);
+  }
+}
+@keyframes map-strike {
+  from {
+    clip-path: inset(-50% 100% -50% 0);
+  }
+  to {
+    clip-path: inset(-50% -2% -50% 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map * {
+    animation: none !important;
+  }
+}

@@ -23,6 +23,10 @@ export const extensions: Extension[] = [
     tagline: 'Run a PHP project in one click, with nothing else installed.',
     version: '0.0.3',
     demo: 'php',
+    job: 'Run my PHP site',
+    replaces: 'XAMPP / WAMP',
+    flavour: '#14532d',
+    accent: '#4ade80',
     summary:
       'Open a PHP folder and run it at http://your-folder.localhost. There is no XAMPP, WAMP or separate Apache to install: PHP, the web server and Composer download once, are checked, and run inside the editor.',
     features: [
@@ -59,6 +63,10 @@ export const extensions: Extension[] = [
     tagline: 'A local MySQL database for each project, without an installer.',
     version: '0.0.3',
     demo: 'database',
+    job: 'Get a MySQL database',
+    replaces: 'a MySQL installer',
+    flavour: '#4c2f73',
+    accent: '#c4a1ff',
     summary:
       'Start a local MySQL database for a project in one click, with no installer and no admin rights. It creates a database and user for the project, shows you the change before it fills in .env or wp-config.php, and imports and exports .sql files.',
     features: [
@@ -95,6 +103,10 @@ export const extensions: Extension[] = [
     tagline: 'Instant reload, plus your site on your phone in one scan.',
     version: '0.0.8',
     demo: 'live',
+    job: 'See it on my phone',
+    replaces: 'a deploy just to test',
+    flavour: '#17594b',
+    accent: '#2dd4bf',
     summary:
       'A live server that reloads the page as you save, with one-click preview on your phone: scan a QR code on the same Wi-Fi, or open a private link that works from anywhere through a free Cloudflare tunnel, with no sign-in. A port manager and a local dev dashboard are included.',
     features: [
@@ -129,6 +141,10 @@ export const extensions: Extension[] = [
     tagline: 'One-click formatting and minifying for 25+ languages.',
     version: '0.2.1',
     demo: 'format',
+    job: 'Tidy or shrink code',
+    replaces: 'pasting code into websites',
+    flavour: '#8a4305',
+    accent: '#fbbf24',
     summary:
       'A one-click formatter and minifier for more than 25 languages, including PHP mixed with HTML, Blade, Angular, Vue and Svelte. It needs no config files and nothing else installed, and it works fully offline.',
     features: [
@@ -161,6 +177,10 @@ export const extensions: Extension[] = [
     tagline: 'Thirteen themes and a live editor for every colour.',
     version: '0.2.1',
     demo: 'theme',
+    job: 'Change how it looks',
+    replaces: 'theme hunting',
+    flavour: '#12315a',
+    accent: '#7cc4ff',
     summary:
       'Thirteen hand-crafted Night and Day themes in neon, clean, pastel and high-contrast styles, plus a live editor: restyle every colour, save your own looks and install free coding fonts. Every theme is kept readable.',
     features: [

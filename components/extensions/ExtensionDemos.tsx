@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from 'react'
 import { cn } from '@/lib/utils/cn'
 import type { ExtensionDemo } from '@/types/extension'
+import './ExtensionStudio.css'
 
 // Each demo is a small, honest illustration of what the listing says the
 // extension does. They are labelled "Illustrative" in the UI: the colours,
