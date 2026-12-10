@@ -278,7 +278,14 @@ export function ExtensionStudio() {
                       {e.chips.slice(0, 2).join(' · ')}
                     </span>
                   </span>
-                  <span className="text-ds-muted ml-auto font-mono text-[11px]">{e.version}</span>
+                  <span className="ml-auto flex flex-col items-end gap-1">
+                    <span className="text-ds-muted font-mono text-[11px]">{e.version}</span>
+                    {e.windowsOnly && (
+                      <span className="border-ds-warning/50 text-ds-warning rounded border px-1 font-mono text-[10px] leading-4">
+                        Windows
+                      </span>
+                    )}
+                  </span>
                 </button>
               </li>
             ))}

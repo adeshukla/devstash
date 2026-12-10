@@ -6,7 +6,8 @@ import { FaqSection } from '@/components/sections/FaqSection'
 import { Reveal } from '@/components/ui'
 import { PageFacts } from '@/components/ui/PageFacts'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { extensions } from '@/content/metadata/extensions'
+import { InstallActions } from '@/components/extensions/InstallActions'
+import { extensions, getExtension } from '@/content/metadata/extensions'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { buildItemListSchema } from '@/lib/schema/builders'
 import { H1_DISPLAY } from '@/lib/utils/typography'
@@ -30,7 +31,7 @@ const FAQ = [
   {
     question: 'Do they work on Windows, macOS and Linux?',
     answer:
-      'The PHP Server extension is Windows only for now. The other listings do not state a platform limit, so check each Marketplace page before relying on one.',
+      'PHP Server and Databases are Windows only for now. Live Server works on Windows and Linux for preview from anywhere, with macOS coming. Check each Marketplace page for current platform support.',
   },
   {
     question: 'Which ones are free and collect no telemetry?',
@@ -45,6 +46,8 @@ const FAQ = [
 ]
 
 export default function ExtensionsPage() {
+  const php = getExtension('php-server')!
+  const db = getExtension('databases')!
   return (
     <div>
       <JsonLd
@@ -69,6 +72,12 @@ export default function ExtensionsPage() {
             needs extra software, and runs inside the editor. Open one below and try it before you
             install.
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <InstallActions ext={php} />
+            <span className="text-ds-muted font-mono text-xs">
+              PHP Server · Windows only for now
+            </span>
+          </div>
           <PageFacts
             items={[
               { value: extensions.length, label: 'VS Code extensions' },
@@ -79,7 +88,7 @@ export default function ExtensionsPage() {
         </div>
       </section>
 
-      <section className="py-12 lg:py-16">
+      <section id="explorer" className="py-12 lg:py-16">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <ExtensionStudio />
@@ -100,6 +109,30 @@ export default function ExtensionsPage() {
             ))}
             .
           </p>
+        </div>
+      </section>
+
+      <section className="border-ds-border border-t py-12" aria-labelledby="pair-heading">
+        <div className="max-w-site mx-auto grid gap-8 px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+          <div>
+            <h2 id="pair-heading" className="text-ds-text text-2xl font-bold tracking-tight">
+              Building a PHP, WordPress or Laravel project?
+            </h2>
+            <p className="text-ds-muted mt-3 max-w-md">
+              Install these two together. {php.name} runs the site at a .localhost address, and{' '}
+              {db.name} starts a local MySQL and fills in the .env or wp-config.php after showing
+              you the change. Both are Windows only for now.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[php, db].map((e) => (
+              <div key={e.slug} className="border-ds-border bg-ds-surface rounded-xl border p-5">
+                <h3 className="text-ds-text font-semibold">Stackfizz {e.name}</h3>
+                <p className="text-ds-muted mt-1 mb-4 text-sm">{e.tagline}</p>
+                <InstallActions ext={e} />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

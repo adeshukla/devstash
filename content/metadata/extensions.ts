@@ -34,6 +34,7 @@ export const extensions: Extension[] = [
       'PHP 8.5 with the latest security fixes',
       'Several sites running at once',
     ],
+    windowsOnly: true,
     limits: ['Windows only for now. macOS and Linux are not supported yet.'],
     chips: ['PHP 8.5', 'Composer', 'Live reload'],
     faqs: [
@@ -72,6 +73,8 @@ export const extensions: Extension[] = [
       'A small data viewer',
       'Free, local only, no telemetry',
     ],
+    windowsOnly: true,
+    limits: ['Windows x64 only for now. macOS and Linux are planned.'],
     chips: ['MySQL', 'No admin rights', 'Local only'],
     faqs: [
       {
@@ -107,6 +110,7 @@ export const extensions: Extension[] = [
       'Port manager and local dev dashboard',
       'Free, no telemetry',
     ],
+    limits: ['Preview from anywhere works on Windows and Linux; macOS is coming.'],
     chips: ['QR preview', 'Cloudflare tunnel', 'Port manager'],
     faqs: [
       {

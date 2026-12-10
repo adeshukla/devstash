@@ -25,6 +25,8 @@ export interface Extension {
   /** Paragraph for the detail page; every claim is from the Marketplace listing. */
   summary: string
   features: string[]
+  /** True only when the listing says Windows only. Shows a chip in the explorer list. */
+  windowsOnly?: boolean
   /** Honest limits worth stating up front (platform, scope). */
   limits?: string[]
   faqs: { question: string; answer: string }[]
