@@ -60,7 +60,7 @@ const TOOLS: Demo[] = [
     slug: 'illustration-generator',
     name: 'SVG Illustration Generator',
     blurb:
-      'Animated scenes with people for meetings, office, marketing and AI. Change characters and colours, then download SVG or PNG.',
+      'People scenes for work, marketing, AI and web pages, plus tech blog covers. Change the colours, then download SVG or PNG.',
     tag: 'Generative',
   },
   {
@@ -297,7 +297,7 @@ const COPY: Record<string, { gives: string; gets: string; keywords: string }> = 
     gives: 'A scene you pick and edit.',
     gets: 'An animated illustration as SVG or PNG.',
     keywords:
-      'illustration maker svg illustration generator animated svg free illustrations with people meeting marketing ai corporate png export',
+      'illustration maker svg illustration generator animated svg free illustrations with people meeting marketing ai corporate 404 empty state customer support online shopping payment healthcare education blog cover png export',
   },
   'ai-content-pipeline': {
     gives: 'A topic for a blog post.',

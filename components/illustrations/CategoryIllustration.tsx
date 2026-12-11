@@ -223,7 +223,8 @@ export function CategoryIllustration({
   )
 }
 
-function SceneContent({ scene }: { scene: Scene }) {
+// Also used by the Lab illustration generator to draw one scene on its own.
+export function SceneContent({ scene }: { scene: Scene }) {
   switch (scene) {
     case 'frontend':
       return <FrontendScene />

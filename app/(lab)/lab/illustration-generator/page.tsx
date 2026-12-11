@@ -3,19 +3,19 @@ import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
-import { SceneStudio } from '@/components/lab/SceneStudio'
+import { IllustrationStudio } from '@/components/lab/IllustrationStudio'
 import { FaqSection } from '@/components/sections/FaqSection'
 
 const FAQ = [
   {
     question: 'Is this AI image generation?',
     answer:
-      'No. Each scene is drawn from ready-made artwork: Open Peeps characters by Pablo Stanley and props drawn for this tool. There is no image-generation model.',
+      'No. People scenes use Open Peeps characters by Pablo Stanley with props drawn for this tool. The tech covers are drawn for this site. There is no image-generation model.',
   },
   {
     question: 'What can I change?',
     answer:
-      'Each person (pose, expression, hair, beard, glasses, direction and colours), six scene colours, the headline, the light or dark look, animation and the background.',
+      'In people scenes: each person (pose, expression, hair, beard, glasses, direction and colours), the scene colours, headline, theme, animation and download size. In tech covers: the colours, headline, theme, animation and size.',
   },
   {
     question: 'Can I use the pictures commercially?',
@@ -25,7 +25,7 @@ const FAQ = [
   {
     question: 'What can I download?',
     answer:
-      'An animated SVG, or a 1920 by 1200 PNG still. You can also copy a link that reopens your scene, or save it as a session on this device.',
+      'An animated SVG or a PNG still, as a scene, social card, slide or square. You can also copy a link that reopens your design, or save it as a session on this device.',
   },
   {
     question: 'Is my work sent anywhere?',
@@ -36,7 +36,7 @@ const FAQ = [
 export const metadata: Metadata = buildMetadata({
   title: 'Free Illustration Maker with SVG Scenes',
   description:
-    'Make animated meeting, office, marketing and AI illustrations. Change the people and colours, then download SVG or PNG. Free, no signup.',
+    'Free animated illustrations: people scenes for work, marketing, AI and web pages, plus tech blog covers. Recolour and download SVG or PNG.',
   canonical: '/lab/illustration-generator',
 })
 
@@ -51,8 +51,8 @@ export default function IllustrationGeneratorPage() {
             <p className="text-ds-accent mb-4 font-mono text-sm">ILLUSTRATION GENERATOR</p>
             <h1 className={`${H1_HEADLINE}`}>Pick a scene, make it yours.</h1>
             <p className="text-ds-muted mt-4 text-lg leading-relaxed">
-              Twelve animated scenes for meetings, office work, marketing and AI. Change the people
-              and the colours, then download SVG or PNG.
+              Animated scenes with people, and code and tech covers for posts. Change the people and
+              colours, then download SVG or PNG.
             </p>
             <LabTour slug="illustration-generator" />
           </div>
@@ -60,7 +60,7 @@ export default function IllustrationGeneratorPage() {
 
         <section className="px-4 py-8 sm:px-6 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-[1440px] rounded-2xl border p-3 sm:p-6">
-            <SceneStudio />
+            <IllustrationStudio />
           </div>
         </section>
 
@@ -71,10 +71,11 @@ export default function IllustrationGeneratorPage() {
               The people are layered artwork from Open Peeps: a body pose, hair, face, beard and
               glasses, each drawn as SVG. The tool masks parts of each body so skin, top and
               trousers can be coloured separately, then places the people among boards, tables,
-              charts and other props. Switching between light and dark redraws the picture with that
-              colour set. The animation is CSS inside the SVG, so it keeps moving where you paste
-              it, and it stops for people who ask for reduced motion. It does not draw from a
-              description: you pick the scene and change it.
+              charts and other props. The tech covers are the hand-built scenes used on this
+              site&apos;s own blog and project cards, recoloured through the same colour tokens. The
+              animation is CSS inside the SVG, so it keeps moving where you paste it, and it stops
+              for people who ask for reduced motion. It does not draw from a description: you pick a
+              scene and change it.
             </p>
           </div>
         </section>

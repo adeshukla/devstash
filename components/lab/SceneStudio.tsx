@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui'
 import {
   BLANK,
@@ -8,6 +8,7 @@ import {
   HAIRS,
   PART_KEYS,
   SCENES,
+  SIZES,
   SKINS,
   THEMES,
   cast,
@@ -19,11 +20,12 @@ import {
   type PersonEdit,
   type SceneState,
   type SceneTheme,
+  type SizeKey,
 } from '@/lib/lab/sceneArt'
+import { buildSearch } from '@/lib/lab/urlState'
 import { SessionsBar } from './SessionsBar'
 import { ShareLinkButton } from './ShareLinkButton'
 import { saveBlob } from './saveFile'
-import { useUrlSync } from './useUrlSync'
 import { trackLab } from './track'
 
 const PART_LABELS = {
@@ -45,15 +47,6 @@ const COLOR_LABELS: Record<ColorKey, string> = {
 
 const GROUPS = [...new Set(Object.values(SCENES).map((s) => s.group))]
 const nice = (s: string) => s.replace(/WB$/, '').replace(/([a-z])([A-Z])/g, '$1 $2')
-
-// The picture follows the site's light/dark switch until the visitor picks one.
-const watchTheme = (changed: () => void) => {
-  const seen = new MutationObserver(changed)
-  seen.observe(document.documentElement, { attributeFilter: ['data-theme'] })
-  return () => seen.disconnect()
-}
-const readTheme = (): SceneTheme =>
-  document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
 
 const pill = (on: boolean) =>
   `rounded-lg border px-3 py-1.5 text-sm transition-colors ${
@@ -86,11 +79,17 @@ function Swatch({
   )
 }
 
-export function SceneStudio() {
+/** `shared` holds the values of a share link the page was opened with. */
+export function SceneStudio({
+  shared,
+  siteTheme,
+}: {
+  shared: Record<string, string> | null
+  siteTheme: SceneTheme
+}) {
   const [parts, setParts] = useState<Parts | null>(null)
   const [state, setState] = useState<SceneState>(BLANK)
   const [selected, setSelected] = useState(0)
-  const siteTheme = useSyncExternalStore(watchTheme, readTheme, () => 'dark' as const)
 
   // The character art is large, so only this tool downloads it.
   useEffect(() => {
@@ -104,7 +103,13 @@ export function SceneStudio() {
     setSelected(0)
     setPending(Object.fromEntries(Object.keys(values).map((k) => [k, get(k) ?? ''])))
   }
-  const getShareUrl = useUrlSync(values, apply)
+  const getShareUrl = () =>
+    `${window.location.origin}${window.location.pathname}${buildSearch(values)}`
+  // Runs after the saved draft is brought back, so an opened link wins over it.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot restore of a share link
+    if (shared) setPending(shared)
+  }, [shared])
   if (pending && parts) {
     setPending(null)
     setState(cleanState((k) => pending[k] || null, parts))
@@ -123,6 +128,11 @@ export function SceneStudio() {
       return { ...s, edits }
     })
 
+  const open = (key: string) => {
+    set({ scene: key, edits: [], title: null })
+    setSelected(0)
+  }
+
   const still = () => renderScene({ ...state, motion: false }, parts!, siteTheme)
 
   function downloadSvg() {
@@ -134,10 +144,11 @@ export function SceneStudio() {
   }
 
   function downloadPng() {
+    const { w, h } = SIZES[state.size]
     const img = new Image()
     img.onload = () => {
-      const canvas = Object.assign(document.createElement('canvas'), { width: 1920, height: 1200 })
-      canvas.getContext('2d')?.drawImage(img, 0, 0, 1920, 1200)
+      const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h })
+      canvas.getContext('2d')?.drawImage(img, 0, 0, w, h)
       canvas.toBlob((blob) => blob && saveBlob(blob, `${state.scene}.png`), 'image/png')
     }
     // A data: URL, not blob: — the site's CSP does not allow blob: images.
@@ -157,29 +168,38 @@ export function SceneStudio() {
 
       <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-[13rem_minmax(0,1fr)_19rem]">
         <nav aria-label="Scenes" className="flex min-w-0 flex-col gap-3">
-          {GROUPS.map((group) => (
-            <div key={group}>
-              <p className="text-ds-muted mb-1.5 text-xs font-bold">{group}</p>
-              <div className="flex flex-wrap gap-1.5 xl:flex-col">
-                {Object.entries(SCENES)
-                  .filter(([, s]) => s.group === group)
-                  .map(([key, s]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      aria-pressed={key === state.scene}
-                      onClick={() => {
-                        set({ scene: key, edits: [], title: null })
-                        setSelected(0)
-                      }}
-                      className={`${pill(key === state.scene)} text-left`}
-                    >
-                      {s.name}
-                    </button>
-                  ))}
-              </div>
-            </div>
-          ))}
+          <div role="group" aria-label="Scene group" className="flex flex-wrap gap-1.5">
+            {GROUPS.map((group) => (
+              <button
+                key={group}
+                type="button"
+                aria-pressed={group === scene.group}
+                onClick={() => open(Object.keys(SCENES).find((k) => SCENES[k].group === group)!)}
+                className={`rounded-full border px-3 py-1 text-xs ${
+                  group === scene.group
+                    ? 'border-ds-accent text-ds-text font-bold'
+                    : 'border-ds-border2 text-ds-muted hover:text-ds-text'
+                }`}
+              >
+                {group}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-1.5 xl:flex-col">
+            {Object.entries(SCENES)
+              .filter(([, s]) => s.group === scene.group)
+              .map(([key, s]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={key === state.scene}
+                  onClick={() => open(key)}
+                  className={`${pill(key === state.scene)} text-left`}
+                >
+                  {s.name}
+                </button>
+              ))}
+          </div>
         </nav>
 
         <div className="order-first min-w-0 md:col-span-2 xl:order-none xl:col-span-1">
@@ -237,6 +257,18 @@ export function SceneStudio() {
               Download PNG
             </Button>
             <ShareLinkButton getUrl={getShareUrl} tool="illustration-generator" />
+            <select
+              aria-label="Download size"
+              value={state.size}
+              onChange={(e) => set({ size: e.target.value as SizeKey })}
+              className="border-ds-border2 bg-ds-surface2 text-ds-text rounded-lg border px-2 py-1.5 text-sm"
+            >
+              {Object.entries(SIZES).map(([key, s]) => (
+                <option key={key} value={key}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="text-ds-text mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <div role="group" aria-label="Picture theme" className="flex gap-1.5">

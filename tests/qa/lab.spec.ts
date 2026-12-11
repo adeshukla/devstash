@@ -1335,6 +1335,7 @@ test.describe('My sessions on the other tools', () => {
 
   test('an illustration keeps its headline after a reload', async ({ page }) => {
     await page.goto('/lab/illustration-generator')
+    await page.getByRole('button', { name: 'Marketing', exact: true }).click()
     await page.getByRole('button', { name: 'Campaign launch' }).click()
     await page.locator('#headline').fill('Quarterly sales')
     await wait(page, 'devstash-draft-scene-studio')

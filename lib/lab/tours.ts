@@ -206,7 +206,7 @@ export const TOURS: Record<string, TourStepData[]> = {
     {
       target: '[aria-label=Scenes]',
       title: 'Pick a scene',
-      body: 'Twelve scenes in four groups: meetings, corporate, marketing and AI.',
+      body: '24 scenes with people in six groups. The Tech covers tab above holds drawings for posts and docs.',
     },
     {
       target: 'text:Edit a person',

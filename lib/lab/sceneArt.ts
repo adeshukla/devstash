@@ -39,7 +39,17 @@ export type PersonEdit = Partial<
   Omit<Person, 'topRole' | 'top' | 'legs'> & { top: string; legs: string }
 >
 
+/** Download sizes; the scene is centred and the background fills the rest. */
+export const SIZES = {
+  scene: { label: 'Scene 1920×1200', w: 1920, h: 1200 },
+  og: { label: 'Social card 1200×630', w: 1200, h: 630 },
+  wide: { label: 'Slide 1920×1080', w: 1920, h: 1080 },
+  square: { label: 'Square 1080×1080', w: 1080, h: 1080 },
+} as const
+export type SizeKey = keyof typeof SIZES
+
 export interface SceneState {
+  size: SizeKey
   scene: string
   shuffle: number
   /** null follows the site theme */
@@ -52,7 +62,7 @@ export interface SceneState {
   edits: PersonEdit[]
 }
 
-type Spot = [x: number, y: number, h: number, pose: string, flip?: number]
+type Spot = [x: number, y: number, h: number, pose: string, flip?: number, face?: string]
 export interface SceneDef {
   group: string
   name: string
@@ -542,6 +552,7 @@ export const SCENES: Record<string, SceneDef> = {
     ],
     back: (t: Colors) =>
       flow('M300 150H420M540 150H660M720 190v80H540M420 290H300v90H420', t) +
+      r(800, 455, 90, 93, t.soft, 14) +
       (
         [
           ['Input', 240, 150],
@@ -617,6 +628,360 @@ export const SCENES: Record<string, SceneDef> = {
       )
     },
   },
+  interview: {
+    group: 'Meetings',
+    name: 'Job interview',
+    title: 'Interview day',
+    people: [
+      [250, 730, 440, 'RestingWB'],
+      [690, 730, 440, 'ShirtPantsWB', 1],
+    ],
+    back: (t: Colors) =>
+      board(390, 90, 190, 240, t) +
+      c(485, 150, 32, t.accent) +
+      lines(420, 205, [130, 130, 100, 115, 80], t.soft) +
+      anim(
+        'ss-pop',
+        0.6,
+        bubble(180, 90, 150, 70, t.accent, false) + lines(205, 112, [100, 70], '#ffffff')
+      ) +
+      anim(
+        'ss-pop',
+        1.4,
+        bubble(640, 90, 150, 70, t.panel, true) + lines(665, 112, [100, 80], t.soft)
+      ),
+    front: (t: Colors) => table(465, t) + laptop(560, 465, t) + mug(300, 465, t),
+  },
+  brainstorm: {
+    group: 'Meetings',
+    name: 'Brainstorming',
+    title: 'Ideas on the wall',
+    people: [
+      [180, 575, 430, 'PointingFingerWB'],
+      [470, 575, 400, 'CrossedArmsWB'],
+      [790, 575, 430, 'RestingWB', 1],
+    ],
+    back: (t: Colors) =>
+      anim(
+        'ss-float',
+        0,
+        p(
+          'M440 215q-55 -40 -40 -90q20 -55 80 -45q65 15 50 75q-10 30 -35 55v20h-55zM452 250h50M462 266h30',
+          t.text,
+          6,
+          t.accent2
+        )
+      ) +
+      [
+        [-80, -40],
+        [0, -75],
+        [85, -45],
+        [-95, 35],
+        [100, 35],
+      ]
+        .map(([x, y], i) =>
+          anim('ss-pulse', i * 0.25, p(`M${470 + x} ${150 + y}l${x / 5} ${y / 5}`, t.accent, 7))
+        )
+        .join('') +
+      [
+        [250, 90],
+        [300, 200],
+        [610, 80],
+        [650, 190],
+      ]
+        .map(([x, y], i) =>
+          anim(
+            'ss-pop',
+            0.3 + i * 0.25,
+            r(x, y, 84, 74, i % 2 ? t.accent : t.accent2, 8) +
+              lines(x + 14, y + 22, [56, 40, 48], '#ffffff')
+          )
+        )
+        .join(''),
+  },
+  support: {
+    group: 'Industries',
+    name: 'Customer support',
+    title: 'We are here to help',
+    people: [
+      [190, 575, 440, 'RestingWB'],
+      [790, 575, 440, 'PointingFingerWB', 1],
+    ],
+    back: (t: Colors) =>
+      anim(
+        'ss-float',
+        0,
+        p('M420 200v-30a60 60 0 01120 0v30', t.text, 10) +
+          r(404, 190, 34, 56, t.accent, 12) +
+          r(522, 190, 34, 56, t.accent, 12) +
+          p('M539 246q0 34 -45 34', t.text, 7) +
+          c(488, 280, 10, t.text)
+      ) +
+      anim(
+        'ss-pop',
+        0.3,
+        bubble(250, 90, 190, 66, t.panel, true) + tx(272, 130, 'Where is it?', t.text, 20)
+      ) +
+      anim(
+        'ss-pop',
+        1.1,
+        bubble(530, 310, 220, 66, t.accent, false) + tx(552, 350, 'On its way today', '#fff', 20)
+      ) +
+      [0, 1, 2, 3, 4]
+        .map((i) => anim('ss-pop', 1.8 + i * 0.12, spark(400 + i * 40, 440, 16, t.accent2)))
+        .join(''),
+  },
+  shopping: {
+    group: 'Industries',
+    name: 'Online shopping',
+    title: 'New season, in store',
+    people: [
+      [210, 575, 440, 'WalkingWB'],
+      [780, 575, 430, 'EasingWB', 1],
+    ],
+    back: (t: Colors) =>
+      r(360, 70, 240, 440, t.text, 34) +
+      r(374, 100, 212, 390, t.panel, 12) +
+      [0, 1, 2, 3]
+        .map((i) =>
+          anim(
+            'ss-pop',
+            0.2 + i * 0.2,
+            r(390 + (i % 2) * 96, 118 + Math.floor(i / 2) * 120, 84, 106, t.soft, 10) +
+              c(
+                432 + (i % 2) * 96,
+                160 + Math.floor(i / 2) * 120,
+                24,
+                i % 3 ? t.accent : t.accent2
+              ) +
+              r(402 + (i % 2) * 96, 198 + Math.floor(i / 2) * 120, 60, 10, t.text, 5)
+          )
+        )
+        .join('') +
+      anim('ss-pulse', 0, r(396, 420, 168, 48, t.accent, 24)) +
+      tx(480, 451, 'Buy now', '#fff', 20, 'text-anchor="middle"') +
+      anim(
+        'ss-float',
+        0,
+        p('M622 250h90l10 100h-110zM644 250q0 -45 23 -45t23 45', t.text, 6, t.accent2)
+      ),
+  },
+  payment: {
+    group: 'Industries',
+    name: 'Payment done',
+    title: 'Payment received',
+    people: [
+      [190, 575, 440, 'PointingFingerWB'],
+      [790, 575, 440, 'RoboDanceWB', 1],
+    ],
+    back: (t: Colors) =>
+      r(320, 190, 320, 200, t.accent, 22) +
+      r(320, 228, 320, 40, t.text, 0) +
+      r(348, 300, 60, 42, t.accent2, 8) +
+      lines(348, 355, [150], '#ffffff') +
+      anim(
+        'ss-pop',
+        0.4,
+        c(620, 190, 54, t.panel, `stroke="${t.accent}" stroke-width="8"`) +
+          p('M594 190l18 20 34 -40', t.accent, 11, 'none', 'class="ss-draw"')
+      ) +
+      [
+        [330, 110],
+        [420, 80],
+        [510, 130],
+      ]
+        .map(([x, y], i) =>
+          anim(
+            'ss-float',
+            -i,
+            c(x, y, 28, t.accent2, `stroke="${t.text}" stroke-width="4"`) +
+              tx(x, y + 9, '$', t.text, 26, 'text-anchor="middle"')
+          )
+        )
+        .join(''),
+  },
+  onlineclass: {
+    group: 'Industries',
+    name: 'Online class',
+    title: 'Lesson in progress',
+    people: [
+      [170, 575, 440, 'PointingFingerWB'],
+      [640, 575, 420, 'CrossedLegs'],
+      [850, 575, 420, 'CrossedLegs', 1],
+    ],
+    back: (t: Colors) =>
+      board(300, 80, 420, 250, t) +
+      r(320, 100, 250, 170, t.soft, 10) +
+      anim('ss-pulse', 0, c(445, 185, 38, t.accent)) +
+      p('M434 165l32 20 -32 20z', '#fff', 4, '#fff') +
+      [0, 1, 2, 3]
+        .map((i) => r(590, 105 + i * 42, 110, 30, i === 1 ? t.accent2 : t.soft, 8))
+        .join('') +
+      r(320, 292, 380, 14, t.soft, 7) +
+      anim('ss-fill', 0, r(320, 292, 240, 14, t.accent, 7)) +
+      r(590, 455, 90, 93, t.soft, 14) +
+      r(800, 455, 90, 93, t.soft, 14),
+  },
+  clinic: {
+    group: 'Industries',
+    name: 'Doctor visit',
+    title: 'Appointment booked',
+    people: [
+      [220, 575, 440, 'EasingWB'],
+      [820, 575, 440, 'RestingWB', 1],
+    ],
+    back: (t: Colors) =>
+      board(340, 80, 290, 200, t) +
+      p(
+        'M360 190h60l18 -50 28 92 24 -62 14 20h106',
+        t.accent,
+        7,
+        'none',
+        'class="ss-flow" stroke-dasharray="60 8"'
+      ) +
+      tx(362, 118, 'Heart rate', t.text, 18) +
+      anim(
+        'ss-pulse',
+        0,
+        p('M456 330h46v34h34v46h-34v34h-46v-34h-34v-46h34z', t.accent2, 5, t.accent2)
+      ) +
+      anim(
+        'ss-pop',
+        0.5,
+        r(645, 100, 100, 100, t.panel, 12) +
+          r(645, 100, 100, 28, t.accent, 8) +
+          tx(695, 178, '14', t.text, 36, 'text-anchor="middle"')
+      ),
+  },
+  security: {
+    group: 'Industries',
+    name: 'Cybersecurity',
+    title: 'Account protected',
+    people: [
+      [200, 575, 440, 'CrossedArmsWB'],
+      [790, 575, 440, 'PointingFingerWB', 1],
+    ],
+    back: (t: Colors) =>
+      anim(
+        'ss-float',
+        0,
+        p('M480 80l140 50v100q0 110 -140 170q-140 -60 -140 -170v-100z', t.text, 8, t.accent) +
+          r(440, 220, 80, 70, t.panel, 10) +
+          p('M455 220v-22a25 25 0 0150 0v22', t.panel, 11) +
+          c(480, 252, 9, t.text)
+      ) +
+      [
+        [290, 130],
+        [690, 170],
+        [300, 360],
+        [670, 380],
+      ]
+        .map(([x, y], i) => anim('ss-blink', i * 0.35, spark(x, y, 18, t.accent2)))
+        .join('') +
+      r(380, 440, 200, 40, t.panel, 20) +
+      [0, 1, 2, 3, 4, 5].map((i) => c(412 + i * 28, 460, 7, t.text)).join(''),
+  },
+  notfound: {
+    group: 'Website pages',
+    name: '404 page',
+    title: 'Page not found',
+    people: [
+      [170, 575, 430, 'RestingWB', 0, 'Concerned'],
+      [800, 575, 430, 'PointingFingerWB', 1, 'Concerned'],
+    ],
+    back: (t: Colors) =>
+      tx(480, 300, '404', t.accent, 190, 'text-anchor="middle"') +
+      anim(
+        'ss-float',
+        0,
+        c(560, 340, 52, 'none', `stroke="${t.text}" stroke-width="12"`) +
+          p('M598 378l44 44', t.text, 18)
+      ) +
+      [
+        [290, 130],
+        [670, 110],
+        [320, 400],
+      ]
+        .map(([x, y], i) => anim('ss-pulse', i * 0.4, tx(x, y, '?', t.accent2, 56)))
+        .join(''),
+  },
+  empty: {
+    group: 'Website pages',
+    name: 'Empty state',
+    title: 'Nothing here yet',
+    people: [[250, 575, 450, 'EasingWB', 0, 'Calm']],
+    back: (t: Colors) =>
+      p('M500 360h260v188h-260z', t.text, 6, t.accent2) +
+      p('M500 360l-60 -45 130 0 60 45zM760 360l60 -45 -130 0 -60 45z', t.text, 6, t.panel) +
+      r(
+        520,
+        90,
+        220,
+        150,
+        'none',
+        16,
+        `stroke="${t.accent}" stroke-width="5" stroke-dasharray="14 12" class="ss-flow"`
+      ) +
+      p('M630 135v60M600 165h60', t.accent, 8) +
+      anim('ss-float', 0, spark(450, 220, 20, t.accent)),
+  },
+  soon: {
+    group: 'Website pages',
+    name: 'Coming soon',
+    title: 'Launching soon',
+    people: [
+      [190, 575, 440, 'CrossedArmsWB'],
+      [790, 575, 440, 'PointingFingerWB', 1],
+    ],
+    back: (t: Colors) =>
+      anim(
+        'ss-float',
+        0,
+        p('M480 70q75 60 55 190h-110q-20 -130 55 -190z', t.text, 7, t.panel) +
+          c(480, 160, 24, t.accent) +
+          p('M428 210l-42 66 48 -12M532 210l42 66 -48 -12', t.text, 7, t.accent2)
+      ) +
+      anim('ss-pulse', 0, p('M455 275q25 85 25 85t25 -85z', t.accent2, 4, t.accent2)) +
+      [
+        ['12', 'days'],
+        ['08', 'hours'],
+        ['45', 'mins'],
+      ]
+        .map(([n, l], i) =>
+          anim(
+            'ss-pop',
+            0.3 + i * 0.2,
+            r(342 + i * 98, 400, 82, 90, t.panel, 12) +
+              tx(383 + i * 98, 448, n, t.text, 34, 'text-anchor="middle"') +
+              tx(383 + i * 98, 474, l, t.accent, 15, 'text-anchor="middle"')
+          )
+        )
+        .join(''),
+  },
+  welcome: {
+    group: 'Website pages',
+    name: 'Sign up',
+    title: 'Create your account',
+    people: [
+      [200, 575, 440, 'RoboDanceWB'],
+      [780, 575, 440, 'WalkingWB', 1],
+    ],
+    back: (t: Colors) =>
+      board(340, 80, 280, 370, t) +
+      c(480, 150, 36, t.accent) +
+      c(480, 140, 13, '#ffffff') +
+      p('M458 172q22 -22 44 0', '#ffffff', 9) +
+      [0, 1]
+        .map(
+          (i) =>
+            r(370, 215 + i * 62, 220, 44, t.soft, 10) +
+            anim('ss-fill', i * 0.5, r(386, 233 + i * 62, 130, 8, t.text, 4))
+        )
+        .join('') +
+      anim('ss-pulse', 0, r(370, 355, 220, 50, t.accent, 25)) +
+      tx(480, 387, 'Sign up', '#fff', 20, 'text-anchor="middle"') +
+      anim('ss-pop', 1.2, check(620, 80, t)),
+  },
 }
 
 export const THEMES: Record<SceneTheme, Colors> = {
@@ -651,6 +1016,7 @@ const HEX = /^#[0-9a-f]{6}$/i
 const has = (o: object, k: unknown): k is string => typeof k === 'string' && Object.hasOwn(o, k)
 
 export const BLANK: SceneState = {
+  size: 'scene',
   scene: 'standup',
   shuffle: 0,
   theme: null,
@@ -672,6 +1038,7 @@ export function toValues(s: SceneState): Record<string, string> {
     h: s.title === '' ? '1' : '',
     m: s.motion ? '' : '0',
     x: s.transparent ? '1' : '',
+    z: s.size === 'scene' ? '' : s.size,
     p: s.edits.some(Boolean) ? JSON.stringify(s.edits) : '',
   }
 }
@@ -713,6 +1080,7 @@ export function cleanState(get: (key: string) => string | null, parts: Parts): S
     title: get('h') === '1' ? '' : get('t') ? get('t')!.slice(0, 42) : null,
     motion: get('m') !== '0',
     transparent: get('x') === '1',
+    size: has(SIZES, get('z')) ? (get('z') as SizeKey) : 'scene',
     edits,
   }
 }
@@ -729,10 +1097,10 @@ export function cast(state: SceneState, parts: Parts): Person[] {
   const rnd = rand(hash(state.scene + state.shuffle))
   const any = <T>(list: readonly T[]) => list[Math.floor(rnd() * list.length)]
   const hairs = Object.keys(parts.hair).filter((h) => !h.startsWith('Gray'))
-  return SCENES[state.scene].people.map(([, , , pose, flip], i) => ({
+  return SCENES[state.scene].people.map(([, , , pose, flip, face], i) => ({
     pose,
     flip: !!flip,
-    face: any(['Smile', 'Smile', 'Calm', 'Cute']),
+    face: face ?? any(['Smile', 'Smile', 'Calm', 'Cute']),
     hair: any(hairs),
     beard: rnd() < 0.2 ? any(['Chin', 'FullMedium', 'Goatee', 'MoustacheThin']) : 'None',
     glasses: rnd() < 0.25 ? any(['GlassRound', 'GlassRoundThick', 'GlassClubmaster']) : 'None',
@@ -796,5 +1164,16 @@ export function renderScene(
     })
     .join('')
   const title = (state.title ?? sc.title).slice(0, 42)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="${sc.name} illustration">${state.motion ? `<style>${CSS}</style>` : ''}${state.transparent ? '' : r(0, 0, 960, 600, t.bg, 0)}${sc.tiles ? '' : r(0, 548, 960, 52, t.soft, 0)}${sc.back(t)}${people}${sc.front ? sc.front(t) : ''}${title ? tx(40, 46, escape(title), t.text, 30) : ''}</svg>`
+  const { w, h } = SIZES[state.size]
+  const wide = w / h > 1.6
+  const vw = wide ? 600 * (w / h) : 960
+  const vh = wide ? 600 : 960 / (w / h)
+  const vx = (960 - vw) / 2
+  const vy = (600 - vh) / 2
+  const backdrop = state.transparent
+    ? ''
+    : r(vx, vy, vw, vh, t.bg, 0) + (sc.tiles ? '' : r(vx, 548, vw, vy + vh - 548, t.soft, 0))
+  const style = state.motion ? `<style>${CSS}</style>` : ''
+  // the inner svg crops people who stand behind a table, whatever the outer size
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}" width="${w}" height="${h}" role="img" aria-label="${sc.name} illustration">${style}${backdrop}<svg x="0" y="0" width="960" height="600" viewBox="0 0 960 600">${sc.back(t)}${people}${sc.front ? sc.front(t) : ''}${title ? tx(40, 46, escape(title), t.text, 30) : ''}</svg></svg>`
 }

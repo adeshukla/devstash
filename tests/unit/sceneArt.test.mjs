@@ -8,7 +8,8 @@ const parts = JSON.parse(readFileSync(new URL('../../lib/lab/sceneParts.json', i
 test('every scene draws in both themes with no unfilled slot', () => {
   for (const scene of Object.keys(SCENES))
     for (const theme of ['light', 'dark']) {
-      const svg = renderScene({ ...BLANK, scene }, parts, theme)
+      const size = theme === 'light' ? 'square' : 'og'
+      const svg = renderScene({ ...BLANK, scene, size }, parts, theme)
       assert.doesNotMatch(svg, /__I|__B|undefined|NaN/, `${scene} ${theme}`)
     }
 })
