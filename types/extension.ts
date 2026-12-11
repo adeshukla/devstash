@@ -33,8 +33,6 @@ export interface Extension {
   /** Honest limits worth stating up front (platform, scope). */
   limits?: string[]
   faqs: { question: string; answer: string }[]
-  /** Facts shown as chips in the explorer. Each must be in the listing. */
-  chips: string[]
 }
 
 export const marketplaceUrl = (e: Pick<Extension, 'itemName'>) =>
