@@ -11,7 +11,7 @@ export const siteConfig = {
   // exists — every page builds its own via buildOgImageUrl(), so this is only
   // a last-resort fallback and must point at something that actually resolves.
   ogImage: '/api/og',
-  twitterHandle: '@devstash_me',
+  twitterHandle: '@adeshukla',
   author: {
     name: 'Adesh Shukla',
     email: 'hello@devstash.me',
