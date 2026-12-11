@@ -144,6 +144,14 @@ function buildRouteSet() {
     if (lab) routes.add(`/projects/${slug}`) // redirects to the Lab case study
   }
 
+  // Extensions → /extensions/<slug>. Read as text: this script cannot import TypeScript.
+  const extensions = path.join(CWD, 'content', 'metadata', 'extensions.ts')
+  if (fs.existsSync(extensions)) {
+    for (const [, slug] of fs.readFileSync(extensions, 'utf8').matchAll(/\bslug: '([^']+)'/g)) {
+      routes.add(`/extensions/${slug}`)
+    }
+  }
+
   return { routes, posts }
 }
 
