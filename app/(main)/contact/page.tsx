@@ -34,7 +34,7 @@ const SOCIAL_LINKS: { label: string; href: string; handle: string; icon: IconNam
   {
     label: 'LinkedIn',
     href: siteConfig.author.linkedin,
-    handle: 'Adesh Shukla',
+    handle: '@adeshukla',
     icon: 'linkedin',
   },
   {
