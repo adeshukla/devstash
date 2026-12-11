@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Extension } from '@/types/extension'
 import './ExtensionsBuild.css'
 
 type Key = 'run' | 'db' | 'format' | 'theme' | 'phone'
@@ -12,9 +13,6 @@ const SWITCHES: {
   logo: string
   action: string
   short: string
-  name: string
-  windows?: boolean
-  accent: string
   say: string
 }[] = [
   {
@@ -22,9 +20,6 @@ const SWITCHES: {
     logo: 'php-server',
     action: 'Run it',
     short: 'Run',
-    name: 'PHP Server',
-    windows: true,
-    accent: '#3fbfa0',
     say: 'your folder is now running at my-shop.localhost.',
   },
   {
@@ -32,9 +27,6 @@ const SWITCHES: {
     logo: 'databases',
     action: 'Add data',
     short: 'Data',
-    name: 'Databases',
-    windows: true,
-    accent: '#b18ee6',
     say: 'products arrive from a local MySQL database.',
   },
   {
@@ -42,8 +34,6 @@ const SWITCHES: {
     logo: 'minify-format',
     action: 'Tidy up',
     short: 'Tidy',
-    name: 'Minify & Format',
-    accent: '#f2a640',
     say: 'the code is formatted and the layout lines up.',
   },
   {
@@ -51,8 +41,6 @@ const SWITCHES: {
     logo: 'theme',
     action: 'Restyle',
     short: 'Style',
-    name: 'Theme',
-    accent: '#7aa7ff',
     say: 'a new look. The real one restyles your editor.',
   },
   {
@@ -60,18 +48,26 @@ const SWITCHES: {
     logo: 'live-server',
     action: 'Open on phone',
     short: 'Phone',
-    name: 'Live Server',
-    accent: '#5fd0c0',
     say: 'scan a code and the site is on your phone.',
   },
 ]
 const ALL = SWITCHES.map((s) => s.k)
 
+export type ExtensionLook = Pick<Extension, 'slug' | 'name' | 'windowsOnly' | 'flavour' | 'accent'>
+
+/** The bubbles from the extension videos. Fixed numbers, so server and client agree. */
+const BUBBLES = Array.from({ length: 22 }, (_, i) => ({
+  left: `${(i * 37 + 5) % 100}%`,
+  size: 7 + ((i * 11) % 22),
+  seconds: 11 + ((i * 5) % 11),
+  delay: -((i * 7) % 17),
+}))
+
 /** Product drawings. `id` keeps gradient ids apart between the browser and the phone. */
 function art(id: string) {
   return [
     {
-      name: 'Stoneware mug',
+      name: 'Mug',
       price: '₹ 320',
       art: (
         <>
@@ -98,7 +94,7 @@ function art(id: string) {
       ),
     },
     {
-      name: 'Cloth notebook',
+      name: 'Notebook',
       price: '₹ 180',
       art: (
         <>
@@ -119,7 +115,7 @@ function art(id: string) {
       ),
     },
     {
-      name: 'Canvas tote',
+      name: 'Tote bag',
       price: '₹ 450',
       art: (
         <>
@@ -199,7 +195,8 @@ function Shop({ id, cart, onAdd }: { id: string; cart: number; onAdd: () => void
  * folder of PHP files into a shop. Plays itself once when scrolled into view;
  * any click stops that.
  */
-export function ExtensionsBuild() {
+export function ExtensionsBuild({ looks }: { looks: ExtensionLook[] }) {
+  const switches = SWITCHES.map((s) => ({ ...s, ...looks.find((l) => l.slug === s.logo)! }))
   const [on, setOn] = useState<Key[]>([])
   const [last, setLast] = useState<Key | null>(null)
   const [cart, setCart] = useState(0)
@@ -212,13 +209,13 @@ export function ExtensionsBuild() {
   }, [])
 
   // Everything needs the site to be running, so "run" comes on with the first switch.
-  const flip = useCallback((k: Key) => {
+  const flip = (k: Key) => {
     setLast(k)
     setOn((was) => {
       if (!was.includes(k)) return [...new Set<Key>([...was, 'run', k])]
       return k === 'run' ? [] : was.filter((x) => x !== k)
     })
-  }, [])
+  }
 
   useEffect(() => {
     const play = autoplay.current
@@ -245,23 +242,42 @@ export function ExtensionsBuild() {
 
   const full = on.length === ALL.length
   const running = on.includes('run')
-  const said = SWITCHES.find((s) => s.k === last && on.includes(s.k))
+  const said = switches.find((s) => s.k === last && on.includes(s.k))
   const add = () => {
     stop()
     setCart((n) => n + 1)
   }
 
   return (
-    <section className="xb cv-auto" aria-labelledby="home-extensions-heading">
+    <section
+      className="xb border-ds-border bg-ds-bg cv-auto border-t"
+      aria-labelledby="home-extensions-heading"
+    >
+      <div className="fizz" aria-hidden="true">
+        {BUBBLES.map((b, i) => (
+          <span
+            key={i}
+            style={
+              {
+                left: b.left,
+                '--size': `${b.size}px`,
+                '--c': switches[i % switches.length].accent,
+                animationDuration: `${b.seconds}s`,
+                animationDelay: `${b.delay}s`,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
       <div
         ref={root}
         className={['wrap max-w-site mx-auto px-6', ...on.map((k) => `on-${k}`)].join(' ')}
       >
         <div className="intro">
-          <h2 id="home-extensions-heading">
+          <h2 id="home-extensions-heading" className="text-ds-text font-bold tracking-tight">
             <span>Flip five switches.</span> <span>Watch a folder become a site.</span>
           </h2>
-          <p>Each switch is one of my free VS Code extensions.</p>
+          <p className="text-ds-muted mt-3">Each switch is one of my free VS Code extensions.</p>
         </div>
 
         {/* A drawing of a site, not page content: keep it out of search snippets. */}
@@ -296,6 +312,10 @@ export function ExtensionsBuild() {
                 </svg>
                 <span>{running ? 'my-shop.localhost' : 'C:\\sites\\my-shop'}</span>
               </div>
+              <span className="onphone">
+                <Image src="/images/extensions/live-server.png" alt="" width={18} height={18} />
+                <span>On your phone</span>
+              </span>
             </div>
             <div className="view">
               <div className="editor" aria-hidden="true">
@@ -325,10 +345,6 @@ export function ExtensionsBuild() {
                 <span className="hint">Nothing is running yet</span>
               </div>
               <Shop id="xb-big" cart={cart} onAdd={add} />
-              <span className="onphone">
-                <Image src="/images/extensions/live-server.png" alt="" width={20} height={20} />
-                Also on your phone
-              </span>
             </div>
           </div>
 
@@ -354,14 +370,14 @@ export function ExtensionsBuild() {
         </div>
 
         <div className="switches">
-          {SWITCHES.map((s) => (
+          {switches.map((s) => (
             <button
               key={s.k}
               type="button"
               className="sw"
               aria-pressed={on.includes(s.k)}
-              aria-label={`${s.action}: ${s.name}${s.windows ? ', Windows only' : ''}`}
-              style={{ '--a': s.accent } as CSSProperties}
+              aria-label={`${s.action}: ${s.name}${s.windowsOnly ? ', Windows only' : ''}`}
+              style={{ '--a': s.accent, '--f': s.flavour } as CSSProperties}
               onClick={() => {
                 stop()
                 flip(s.k)
@@ -374,7 +390,7 @@ export function ExtensionsBuild() {
               </b>
               <small>
                 {s.name}
-                {s.windows && ' · Windows'}
+                {s.windowsOnly && ' · Windows'}
               </small>
               <span className="toggle" aria-hidden="true" />
             </button>
@@ -411,8 +427,13 @@ export function ExtensionsBuild() {
         </div>
 
         <div className="cta">
-          <Link href="/extensions">Get the extensions →</Link>
-          <p>PHP Server and Databases are Windows only.</p>
+          <Link
+            href="/extensions"
+            className="keycap bg-ds-cta inline-flex min-h-12 items-center justify-center rounded-xl px-6 text-[15px] font-semibold text-white [--edge:var(--color-ds-cta-edge)]"
+          >
+            Get the extensions →
+          </Link>
+          <p className="text-ds-muted">PHP Server and Databases are Windows only.</p>
         </div>
       </div>
     </section>

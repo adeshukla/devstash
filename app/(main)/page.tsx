@@ -12,6 +12,7 @@ import { Reveal, Button, CardTilt } from '@/components/ui'
 import { CopyEmail } from '@/components/ui/CopyEmail'
 import { LabTeaser } from '@/components/lab/LabTeaser'
 import { siteConfig } from '@/content/metadata/site.config'
+import { extensions } from '@/content/metadata/extensions'
 import { Icon } from '@/components/icons/Icon'
 import { IntroVideo } from '@/components/ui/IntroVideo'
 import { getAllProjects, getFeaturedProjects } from '@/lib/markdown/projects'
@@ -125,7 +126,15 @@ export default function HomePage() {
 
       {/* VS Code extensions, shown working. Also the home page's link to /extensions. */}
       <Reveal>
-        <ExtensionsBuild />
+        <ExtensionsBuild
+          looks={extensions.map(({ slug, name, windowsOnly, flavour, accent }) => ({
+            slug,
+            name,
+            windowsOnly,
+            flavour,
+            accent,
+          }))}
+        />
       </Reveal>
 
       {/* Testimonials: built (components/sections/Testimonials.tsx +
