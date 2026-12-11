@@ -15,7 +15,7 @@ const FAQ = [
   {
     question: 'What can I change?',
     answer:
-      'In people scenes: each person (pose, expression, hair, beard, glasses, direction and colours), the scene colours, headline, theme, animation and download size. In tech covers: the colours, headline, theme, animation and size.',
+      'In people scenes: the script, each person (movement, position, size, pose, expression, hair, glasses and colours), how many people there are, the words and colours in the picture, headline, theme and size. In tech covers: the words in the drawing, its size and position, headline, second line, background, animation speed, colours, theme and size.',
   },
   {
     question: 'Can I use the pictures commercially?',
@@ -75,7 +75,8 @@ export default function IllustrationGeneratorPage() {
               site&apos;s own blog and project cards, recoloured through the same colour tokens. The
               animation is CSS inside the SVG, so it keeps moving where you paste it, and it stops
               for people who ask for reduced motion. It does not draw from a description: you pick a
-              scene and change it.
+              scene and change it. In talking scenes the mouth, head and one pointing arm move in
+              time with your script; legs and bodies stay in their pose.
             </p>
           </div>
         </section>

@@ -101,7 +101,42 @@ export function coverVars(theme: SceneTheme, c: Record<CoverColor, string>) {
   }
 }
 
-export interface CoverState {
+export const PATTERNS = {
+  none: 'Plain',
+  dots: 'Dots',
+  grid: 'Grid',
+  stripes: 'Stripes',
+  rings: 'Rings',
+} as const
+export type Pattern = keyof typeof PATTERNS
+
+/** Everything a visitor can change about the layout; saved together under one key. */
+export interface CoverLayout {
+  scale: number
+  x: number
+  y: number
+  titleScale: number
+  titleTop: boolean
+  subtitle: string
+  pattern: Pattern
+  speed: number
+  /** replaced words in the drawing, by position */
+  words: Record<number, string>
+}
+
+export const LAYOUT: CoverLayout = {
+  scale: 1,
+  x: 0,
+  y: 0,
+  titleScale: 1,
+  titleTop: false,
+  subtitle: '',
+  pattern: 'none',
+  speed: 1,
+  words: {},
+}
+
+export interface CoverState extends CoverLayout {
   art: CoverKey
   theme: SceneTheme | null
   colors: Partial<Record<CoverColor, string>>
@@ -111,6 +146,7 @@ export interface CoverState {
 }
 
 export const COVER_BLANK: CoverState = {
+  ...LAYOUT,
   art: 'frontend',
   theme: null,
   colors: {},
@@ -120,7 +156,13 @@ export const COVER_BLANK: CoverState = {
 }
 
 export function coverValues(s: CoverState): Record<string, string> {
+  const layout = Object.fromEntries(
+    (Object.keys(LAYOUT) as (keyof CoverLayout)[])
+      .filter((k) => JSON.stringify(s[k]) !== JSON.stringify(LAYOUT[k]))
+      .map((k) => [k, s[k]])
+  )
   return {
+    k: Object.keys(layout).length ? JSON.stringify(layout) : '',
     tab: 'covers',
     a: s.art === COVER_BLANK.art ? '' : s.art,
     th: s.theme ?? '',
@@ -128,6 +170,37 @@ export function coverValues(s: CoverState): Record<string, string> {
     t: s.title,
     z: s.size === COVER_BLANK.size ? '' : s.size,
     m: s.motion ? '' : '0',
+  }
+}
+
+function cleanLayout(json: string | null): CoverLayout {
+  let raw: Record<string, unknown> = {}
+  try {
+    raw = JSON.parse(json ?? '') ?? {}
+  } catch {
+    // not a saved layout
+  }
+  const num = (key: 'scale' | 'x' | 'y' | 'titleScale' | 'speed', min: number, max: number) => {
+    const v = raw[key]
+    return typeof v === 'number' && Number.isFinite(v)
+      ? Math.min(max, Math.max(min, v))
+      : LAYOUT[key]
+  }
+  const words: CoverLayout['words'] = {}
+  for (const [k, v] of Object.entries((raw.words as object | null) ?? {}))
+    if (/^[1-3]?\d$/.test(k) && typeof v === 'string') words[Number(k)] = v.slice(0, 30)
+  return {
+    scale: num('scale', 0.5, 1.6),
+    x: num('x', -200, 200),
+    y: num('y', -120, 120),
+    titleScale: num('titleScale', 0.6, 1.8),
+    titleTop: raw.titleTop === true,
+    subtitle: typeof raw.subtitle === 'string' ? raw.subtitle.slice(0, 60) : '',
+    pattern: Object.hasOwn(PATTERNS, String(raw.pattern))
+      ? (raw.pattern as Pattern)
+      : LAYOUT.pattern,
+    speed: num('speed', 0.25, 3),
+    words,
   }
 }
 
@@ -148,6 +221,7 @@ export function cleanCover(get: (key: string) => string | null): CoverState {
     if (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) colors[k] = v
   }
   return {
+    ...cleanLayout(get('k')),
     art: art && Object.hasOwn(COVERS, art) ? (art as CoverKey) : COVER_BLANK.art,
     theme: theme === 'light' || theme === 'dark' ? theme : null,
     colors,
@@ -158,14 +232,15 @@ export function cleanCover(get: (key: string) => string | null): CoverState {
 }
 
 /** The art is 320x195 around (200, 112); the frame grows to the chosen shape. */
-export function coverFrame(size: SizeKey, title: string) {
+export function coverFrame(size: SizeKey, title: string, subtitle = '', top = false) {
   const { w, h } = SIZES[size]
-  const room = title ? 46 : 0
+  const room = (title ? 46 : 0) + (subtitle ? 24 : 0)
   const vw = Math.max(330, (205 + room) * (w / h))
   const vh = vw / (w / h)
   return {
     x: 200 - vw / 2,
-    y: 112.5 + room / 2 - vh / 2,
+    // the text takes its room above or below the drawing
+    y: 112.5 + (top ? -room : room) / 2 - vh / 2,
     w: vw,
     h: vh,
     titleSize: Math.min(20, (vw - 30) / (title.length * 0.58 || 1)),

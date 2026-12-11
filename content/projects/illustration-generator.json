@@ -2,7 +2,7 @@
   "slug": "illustration-generator",
   "title": "SVG Illustration Generator",
   "description": "Animated SVG scenes with editable people and recolourable tech covers, with SVG and PNG download.",
-  "longDescription": "A free illustration maker that runs in the browser. Pick one of 24 animated scenes, from a daily stand-up to a 404 page, or one of 49 tech covers drawn for this site's blog. In people scenes you can change each person (pose, expression, hair, beard, glasses, direction and colours), the six scene colours and the headline. Light and dark redraw the picture itself. Export an animated SVG or a PNG still, copy a link that reopens the scene, or keep it as a session on the device. The people are Open Peeps artwork by Pablo Stanley (CC0); the props, layouts, recolouring and animation were built for this tool.",
+  "longDescription": "A free illustration maker that runs in the browser. Pick one of 28 animated scenes, including talking stories you can script,, from a daily stand-up to a 404 page, or one of 49 tech covers drawn for this site's blog. In people scenes you can change each person (pose, expression, hair, beard, glasses, direction and colours), the six scene colours and the headline. Light and dark redraw the picture itself. Export an animated SVG or a PNG still, copy a link that reopens the scene, or keep it as a session on the device. The people are Open Peeps artwork by Pablo Stanley (CC0); the props, layouts, recolouring and animation were built for this tool.",
   "status": "live",
   "featured": true,
   "order": 7,
@@ -13,7 +13,7 @@
   "startDate": "2026-07-03",
   "year": 2026,
   "highlights": [
-    "24 people scenes: meetings, corporate, marketing, AI, industries and website pages",
+    "28 people scenes: talking stories, meetings, corporate, marketing, AI, industries and website pages",
     "Every person is editable: pose, expression, hair, beard, glasses, direction, skin, hair, top and trouser colours",
     "Six scene colours, plus light and dark versions of every picture",
     "49 tech covers reused from the site's own cards, recoloured through the same colour tokens",
@@ -31,7 +31,7 @@
     ],
     "outcome": "// TODO: No usage data yet — this is a self-initiated sample tool, not a deployed internal tool."
   },
-  "coverStats": ["24 scenes", "49 tech covers", "SVG + PNG"],
+  "coverStats": ["28 scenes", "49 tech covers", "SVG + PNG"],
   "relatedPosts": ["building-devstash-with-nextjs"],
   "labTool": true
 }

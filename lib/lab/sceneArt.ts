@@ -2,6 +2,10 @@
 // The SVG string is put into the page as HTML, so every value from a visitor goes through
 // cleanState first.
 
+import { ACTS, always, run, show, spansOf, swing, wrap, type Act, type Line } from './sceneStory.ts'
+
+export { ACTS, type Act, type Line }
+
 type N = number
 type S = string
 
@@ -34,6 +38,12 @@ export interface Person {
   top: string | null
   legs: string | null
   topRole: 'accent' | 'accent2' | 'panel'
+  /** moved from the scene's own spot, in picture units */
+  dx: number
+  dy: number
+  size: number
+  hidden: boolean
+  act: Act
 }
 export type PersonEdit = Partial<
   Omit<Person, 'topRole' | 'top' | 'legs'> & { top: string; legs: string }
@@ -60,6 +70,15 @@ export interface SceneState {
   motion: boolean
   transparent: boolean
   edits: PersonEdit[]
+  /** people added to the scene's own cast */
+  added: number
+  /** null plays the scene's own script */
+  script: Line[] | null
+  /** seconds each line stays on screen */
+  pace: number
+  props: boolean
+  /** replaced words in the drawing, by position */
+  words: Record<number, string>
 }
 
 type Spot = [x: number, y: number, h: number, pose: string, flip?: number, face?: string]
@@ -69,6 +88,9 @@ export interface SceneDef {
   title: string
   people: Spot[]
   tiles?: [number, number][]
+  script?: [number, string][]
+  /** board points revealed one after another */
+  points?: number
   back: (t: Colors) => string
   front?: (t: Colors) => string
 }
@@ -241,10 +263,112 @@ const flow = (d: S, t: Colors) =>
   p(d, t.accent, 5, 'none', 'stroke-dasharray="10 12" class="ss-flow"')
 
 export const SCENES: Record<string, SceneDef> = {
+  lesson: {
+    group: 'Stories',
+    name: 'Whiteboard lesson',
+    title: 'How we build it',
+    people: [
+      [175, 575, 450, 'PointingFingerWB'],
+      [830, 575, 390, 'CrossedLegs', 1],
+    ],
+    points: 3,
+    script: [
+      [0, 'Here is the plan.'],
+      [0, 'First we listen to users.'],
+      [1, 'How long will it take?'],
+      [0, 'Two weeks, then we ship.'],
+      [1, 'Great, count me in.'],
+    ],
+    back: (t: Colors) =>
+      board(350, 80, 380, 300, t) +
+      tx(374, 125, 'Our three steps', t.text, 26) +
+      p('M374 145h250', t.accent2, 6, 'none', 'class="ss-draw"') +
+      anim('ss-pt0', 0, c(390, 200 - 7, 9, t.accent) + tx(412, 200, 'Listen', t.text, 22)) +
+      anim('ss-pt1', 0, c(390, 255 - 7, 9, t.accent) + tx(412, 255, 'Design', t.text, 22)) +
+      anim('ss-pt2', 0, c(390, 310 - 7, 9, t.accent) + tx(412, 310, 'Ship', t.text, 22)) +
+      r(775, 455, 100, 93, t.soft, 14) +
+      plant(60, 575, t),
+  },
+  teamtalk: {
+    group: 'Stories',
+    name: 'Team meeting',
+    title: 'Planning meeting',
+    people: [
+      [170, 575, 460, 'PointingFingerWB'],
+      [470, 730, 420, 'RestingWB'],
+      [640, 730, 420, 'CrossedArmsWB', 1],
+      [800, 730, 420, 'ShirtPantsWB', 1],
+    ],
+    script: [
+      [0, 'Sales grew this month.'],
+      [2, 'What drove it?'],
+      [0, 'The new landing page.'],
+      [1, 'Can we test a second one?'],
+      [3, 'I can build it Friday.'],
+      [0, 'Done. Next topic.'],
+    ],
+    back: (t: Colors) =>
+      board(360, 60, 380, 210, t) +
+      tx(385, 98, 'This month', t.text, 20) +
+      bars(390, 245, [40, 62, 55, 88, 104, 128], 38, t),
+    front: (t: Colors) => table(465, t) + laptop(520, 465, t) + mug(730, 465, t),
+  },
+  demo: {
+    group: 'Stories',
+    name: 'Product demo',
+    title: 'Live product demo',
+    people: [
+      [190, 575, 450, 'PointingFingerWB'],
+      [750, 575, 420, 'CrossedArmsWB', 1],
+      [865, 575, 420, 'EasingWB', 1],
+    ],
+    points: 3,
+    script: [
+      [0, 'One click creates a report.'],
+      [1, 'Can I export it?'],
+      [0, 'Yes, as a sheet or PDF.'],
+      [2, 'That saves us hours.'],
+    ],
+    back: (t: Colors) =>
+      board(350, 80, 330, 330, t) +
+      r(350, 80, 330, 44, t.text, 14) +
+      c(378, 102, 7, t.accent2) +
+      c(402, 102, 7, t.accent) +
+      anim('ss-pt0', 0, r(374, 146, 282, 70, t.soft, 10) + tx(394, 188, 'New report', t.text, 20)) +
+      anim('ss-pt1', 0, bars(384, 360, [50, 80, 66, 110], 44, t)) +
+      anim('ss-pt2', 0, r(610, 300, 56, 56, t.accent, 28) + p('M626 328l9 10 16 -18', '#fff', 7)),
+  },
+  onetoone: {
+    group: 'Stories',
+    name: 'One to one',
+    title: 'Weekly check-in',
+    people: [
+      [260, 730, 450, 'PointingFingerWB'],
+      [700, 730, 440, 'RestingWB', 1],
+    ],
+    script: [
+      [0, 'How was your week?'],
+      [1, 'Busy, but good.'],
+      [0, 'Anything blocking you?'],
+      [1, 'I need design feedback.'],
+      [0, 'Let us do it today.'],
+    ],
+    back: (t: Colors) =>
+      board(420, 80, 140, 150, t) +
+      c(490, 140, 32, t.accent2) +
+      lines(445, 190, [90, 60], t.soft) +
+      plant(880, 465, t),
+    front: (t: Colors) => table(465, t) + mug(380, 465, t) + mug(590, 465, t) + laptop(450, 465, t),
+  },
   standup: {
     group: 'Meetings',
     name: 'Daily stand-up',
     title: 'Daily stand-up',
+    script: [
+      [1, 'What is left today?'],
+      [0, 'Just the login page.'],
+      [2, 'I will review it.'],
+    ],
     people: [
       [190, 575, 430, 'CrossedArmsWB'],
       [455, 575, 450, 'PointingFingerWB'],
@@ -274,6 +398,11 @@ export const SCENES: Record<string, SceneDef> = {
     group: 'Meetings',
     name: 'Boardroom review',
     title: 'Quarterly review',
+    script: [
+      [0, 'Here is the revenue plan.'],
+      [1, 'Is Q3 realistic?'],
+      [0, 'Yes, with two hires.'],
+    ],
     people: [
       [175, 575, 460, 'PointingFingerWB'],
       [480, 730, 420, 'RestingWB'],
@@ -291,6 +420,12 @@ export const SCENES: Record<string, SceneDef> = {
     group: 'Meetings',
     name: 'Video call',
     title: 'Remote team call',
+    script: [
+      [0, 'Can everyone hear me?'],
+      [1, 'Loud and clear.'],
+      [2, 'Sharing my screen now.'],
+      [3, 'Looks great.'],
+    ],
     people: [
       [275, 655, 540, 'RestingWB'],
       [685, 655, 540, 'CrossedArmsWB', 1],
@@ -632,6 +767,11 @@ export const SCENES: Record<string, SceneDef> = {
     group: 'Meetings',
     name: 'Job interview',
     title: 'Interview day',
+    script: [
+      [1, 'Tell me about yourself.'],
+      [0, 'I build web apps.'],
+      [1, 'Show me one.'],
+    ],
     people: [
       [250, 730, 440, 'RestingWB'],
       [690, 730, 440, 'ShirtPantsWB', 1],
@@ -1010,12 +1150,20 @@ export const SKINS = ['#ffe0c7', '#f1c27d', '#e0a070', '#c68642', '#8d5524', '#5
 export const HAIRS = ['#17181f', '#3b2418', '#7a4a21', '#c98a3c', '#a8321f', '#8b8f99']
 
 const CSS =
-  '.ss-who{animation:ss-br 3.6s ease-in-out infinite alternate}.ss-float{animation:ss-fl 3s ease-in-out infinite alternate}.ss-pop{animation:ss-po .55s cubic-bezier(.34,1.4,.64,1) both}.ss-pulse{animation:ss-pu 1.8s ease-in-out infinite alternate}.ss-blink{animation:ss-bl 1.4s ease-in-out infinite alternate}.ss-grow{animation:ss-gr .8s ease-out both;transform-box:fill-box;transform-origin:bottom}.ss-fill{animation:ss-fi 3s ease-out infinite;transform-box:fill-box;transform-origin:left}.ss-flow{animation:ss-fw 1s linear infinite}.ss-draw{animation:ss-dr 2.4s ease-out both}.ss-fall{animation:ss-fa 4s linear infinite}@keyframes ss-br{to{transform:translateY(-5px)}}@keyframes ss-fl{to{transform:translateY(-12px)}}@keyframes ss-po{from{opacity:0;transform:translateY(22px)}}@keyframes ss-pu{to{opacity:.45}}@keyframes ss-bl{to{opacity:.2}}@keyframes ss-gr{from{transform:scaleY(0)}}@keyframes ss-fi{from{transform:scaleX(0)}}@keyframes ss-fw{to{stroke-dashoffset:-22}}@keyframes ss-dr{from{opacity:0}}@keyframes ss-fa{from{transform:translateY(-70px);opacity:0}15%{opacity:1}to{transform:translateY(260px);opacity:0}}@media (prefers-reduced-motion:reduce){[class^=ss-]{animation:none!important}}'
+  '.ss-who{animation:ss-br 3.6s ease-in-out infinite alternate}.ss-float{animation:ss-fl 3s ease-in-out infinite alternate}.ss-pop{animation:ss-po .55s cubic-bezier(.34,1.4,.64,1) both}.ss-pulse{animation:ss-pu 1.8s ease-in-out infinite alternate}.ss-blink{animation:ss-bl 1.4s ease-in-out infinite alternate}.ss-grow{animation:ss-gr .8s ease-out both;transform-box:fill-box;transform-origin:bottom}.ss-fill{animation:ss-fi 3s ease-out infinite;transform-box:fill-box;transform-origin:left}.ss-flow{animation:ss-fw 1s linear infinite}.ss-draw{animation:ss-dr 2.4s ease-out both}.ss-fall{animation:ss-fa 4s linear infinite}.ss-mouth{animation:ss-mo .24s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes ss-mo{from{transform:scaleY(.2)}}@keyframes ss-br{to{transform:translateY(-5px)}}@keyframes ss-fl{to{transform:translateY(-12px)}}@keyframes ss-po{from{opacity:0;transform:translateY(22px)}}@keyframes ss-pu{to{opacity:.45}}@keyframes ss-bl{to{opacity:.2}}@keyframes ss-gr{from{transform:scaleY(0)}}@keyframes ss-fi{from{transform:scaleX(0)}}@keyframes ss-fw{to{stroke-dashoffset:-22}}@keyframes ss-dr{from{opacity:0}}@keyframes ss-fa{from{transform:translateY(-70px);opacity:0}15%{opacity:1}to{transform:translateY(260px);opacity:0}}@media (prefers-reduced-motion:reduce){[class^=ss-]{animation:none!important}}'
+
+export const MAX_PEOPLE = 6
+export const MAX_LINES = 8
 
 const HEX = /^#[0-9a-f]{6}$/i
 const has = (o: object, k: unknown): k is string => typeof k === 'string' && Object.hasOwn(o, k)
 
 export const BLANK: SceneState = {
+  added: 0,
+  script: null,
+  pace: 2.8,
+  props: true,
+  words: {},
   size: 'scene',
   scene: 'standup',
   shuffle: 0,
@@ -1040,6 +1188,11 @@ export function toValues(s: SceneState): Record<string, string> {
     x: s.transparent ? '1' : '',
     z: s.size === 'scene' ? '' : s.size,
     p: s.edits.some(Boolean) ? JSON.stringify(s.edits) : '',
+    a: s.added ? String(s.added) : '',
+    l: s.script ? JSON.stringify(s.script.map((x) => [x.p, x.say])) : '',
+    g: s.pace === BLANK.pace ? '' : String(s.pace),
+    pr: s.props ? '' : '0',
+    w: Object.keys(s.words).length ? JSON.stringify(s.words) : '',
   }
 }
 
@@ -1063,16 +1216,44 @@ export function cleanState(get: (key: string) => string | null, parts: Parts): S
     if (typeof v === 'string' && HEX.test(v)) colors[k] = v
   }
   const rawEdits = parse(get('p'))
-  const edits = (Array.isArray(rawEdits) ? rawEdits.slice(0, 4) : []).map((raw) => {
-    const edit: Record<string, string | boolean> = {}
+  const edits = (Array.isArray(rawEdits) ? rawEdits.slice(0, MAX_PEOPLE) : []).map((raw) => {
+    const edit: Record<string, string | boolean | number> = {}
     const e = (raw ?? {}) as Record<string, unknown>
     for (const k of PART_KEYS) if (has(parts[k], e[k])) edit[k] = e[k] as string
     for (const k of PERSON_COLORS)
       if (typeof e[k] === 'string' && HEX.test(e[k] as string)) edit[k] = e[k] as string
     if (typeof e.flip === 'boolean') edit.flip = e.flip
+    if (typeof e.hidden === 'boolean') edit.hidden = e.hidden
+    if (has(ACTS, e.act)) edit.act = e.act as string
+    for (const [k, min, max] of [
+      ['dx', -900, 900],
+      ['dy', -600, 600],
+      ['size', 0.5, 1.6],
+    ] as const)
+      if (typeof e[k] === 'number' && Number.isFinite(e[k]))
+        edit[k] = Math.min(max, Math.max(min, e[k] as number))
     return edit as PersonEdit
   })
+  const rawScript = parse(get('l'))
+  const script = Array.isArray(rawScript)
+    ? rawScript.slice(0, MAX_LINES).flatMap((row): Line[] => {
+        const [p, say] = Array.isArray(row) ? row : []
+        return Number.isInteger(p) && p >= 0 && p < MAX_PEOPLE && typeof say === 'string'
+          ? [{ p, say: say.slice(0, 60) }]
+          : []
+      })
+    : null
+  const words: SceneState['words'] = {}
+  for (const [k, v] of Object.entries((parse(get('w')) as object | null) ?? {}))
+    if (/^1?\d$/.test(k) && typeof v === 'string') words[Number(k)] = v.slice(0, 30)
+  const added = Number(get('a'))
+  const pace = Number(get('g'))
   return {
+    added: Number.isInteger(added) && added > 0 && added < MAX_PEOPLE ? added : 0,
+    script,
+    pace: pace >= 1.5 && pace <= 6 ? pace : BLANK.pace,
+    props: get('pr') !== '0',
+    words,
     scene: has(SCENES, scene) ? scene : BLANK.scene,
     shuffle: Number.isInteger(n) && n > 0 && n < 1e6 ? n : 0,
     theme: theme === 'light' || theme === 'dark' ? theme : null,
@@ -1092,12 +1273,42 @@ const rand = (seed: number) => () =>
 const paint = (svg: string, ink: string, fill: string) =>
   svg.replaceAll('__I', ink).replaceAll('__B', fill)
 
+const EXTRA: Spot[] = [
+  [480, 575, 420, 'ShirtPantsWB'],
+  [330, 575, 420, 'EasingWB'],
+  [640, 575, 420, 'CrossedArmsWB', 1],
+  [420, 575, 420, 'RestingWB'],
+  [560, 575, 420, 'WalkingWB', 1],
+]
+/** The scene's own places, then places for added people. Video call tiles are fixed. */
+export const spots = (state: SceneState): Spot[] => {
+  const own = SCENES[state.scene].people
+  const more = SCENES[state.scene].tiles ? 0 : Math.min(state.added, MAX_PEOPLE - own.length)
+  return [...own, ...EXTRA.slice(0, more)]
+}
+
+export const scriptOf = (state: SceneState): Line[] =>
+  state.script ?? (SCENES[state.scene].script ?? []).map(([p, say]) => ({ p, say }))
+
+const TEXT = /(<text[^>]*>)([^<]*)(<\/text>)/g
+/** The words written in the scene's drawing, in order, so the page can offer them for editing. */
+export function sceneWords(scene: string) {
+  const sc = SCENES[scene]
+  const art = sc.back(THEMES.light) + (sc.front?.(THEMES.light) ?? '')
+  return [...art.matchAll(TEXT)].map((m) => m[2])
+}
+
 /** The people of a scene: picked from the shuffle number, then the visitor's edits. */
 export function cast(state: SceneState, parts: Parts): Person[] {
   const rnd = rand(hash(state.scene + state.shuffle))
   const any = <T>(list: readonly T[]) => list[Math.floor(rnd() * list.length)]
   const hairs = Object.keys(parts.hair).filter((h) => !h.startsWith('Gray'))
-  return SCENES[state.scene].people.map(([, , , pose, flip, face], i) => ({
+  return spots(state).map(([, , , pose, flip, face], i) => ({
+    dx: 0,
+    dy: 0,
+    size: 1,
+    hidden: false,
+    act: 'auto' as const,
     pose,
     flip: !!flip,
     face: face ?? any(['Smile', 'Smile', 'Calm', 'Cute']),
@@ -1113,7 +1324,15 @@ export function cast(state: SceneState, parts: Parts): Person[] {
   }))
 }
 
-function person(who: Person, t: Colors, id: string, parts: Parts) {
+// The raised forearm of the pointing pose, cut at the elbow. Tenths of the pose box, like MASK.
+const ARM = {
+  PointingFingerWB: {
+    cut: '7.05,1.98 8.3,1.05 8.5,.45 9.3,.15 10.4,.4 10.5,1.9 9.4,2.2 8.2,3.1 7.08,2.78',
+    elbow: [7.08, 2.38],
+  },
+} as const
+
+function person(who: Person, t: Colors, id: string, parts: Parts, i: number, moves: Moves) {
   const part = parts.pose[who.pose]
   const [bx, by, bw, bh] = part.box
   const m = MASK[who.pose as keyof typeof MASK]
@@ -1135,34 +1354,155 @@ function person(who: Person, t: Colors, id: string, parts: Parts) {
   const move = part.svg.match(/^<g[^>]*>/)?.[0] || '<g>'
   const at = (name: string, path: string, fill: string) =>
     `<g clip-path="url(#${id}-${name})">${move}${paint(path, fill, fill)}</g></g>`
-  const head = `<g transform="translate(225 0)">${paint(parts.hair[who.hair], who.hairColor, who.skin)}<g transform="translate(159 186)">${paint(parts.face[who.face], t.ink, who.skin)}</g><g transform="translate(123 338)">${paint(parts.beard[who.beard], who.hairColor, who.skin)}</g><g transform="translate(47 241)">${paint(parts.glasses[who.glasses], t.ink, who.skin)}</g></g>`
-  return `<defs>${clip('s', m.skin)}${clip('l', [m.legs])}${clip('f', m.feet)}</defs>${move}${paint(silhouette, t.ink, top)}</g>${at('l', silhouette, legs)}${at('f', silhouette, '#ffffff')}${at('s', silhouette, who.skin)}${move}${paint(drawing, t.ink, top)}</g>${at('l', drawing, legs)}${head}`
+  const mouth = moves.mouth
+    ? `<g class="ss-m${i}" opacity="0"><ellipse class="ss-mouth" cx="160" cy="230" rx="34" ry="24" fill="${t.ink}"/></g>`
+    : ''
+  const head = `<g transform="translate(225 0)">${paint(parts.hair[who.hair], who.hairColor, who.skin)}<g transform="translate(159 186)">${paint(parts.face[who.face], t.ink, who.skin)}${mouth}</g><g transform="translate(123 338)">${paint(parts.beard[who.beard], who.hairColor, who.skin)}</g><g transform="translate(47 241)">${paint(parts.glasses[who.glasses], t.ink, who.skin)}</g></g>`
+  const defs = `${clip('s', m.skin)}${clip('l', [m.legs])}${clip('f', m.feet)}`
+  const body = `${move}${paint(silhouette, t.ink, top)}</g>${at('l', silhouette, legs)}${at('f', silhouette, '#ffffff')}${at('s', silhouette, who.skin)}${move}${paint(drawing, t.ink, top)}</g>${at('l', drawing, legs)}`
+  const top3 = moves.head
+    ? `<g class="ss-h${i}" style="transform-origin:475px ${by + 20}px">${head}</g>`
+    : head
+  const arm = moves.arm ? ARM[who.pose as keyof typeof ARM] : undefined
+  if (!arm) return `<defs>${defs}</defs>${body}${top3}`
+  const ex = (bx + (arm.elbow[0] * bw) / 10).toFixed(0)
+  const ey = (by + (arm.elbow[1] * bh) / 10).toFixed(0)
+  const cut = pts(arm.cut)
+  const hole = `M-2000 -2000H4000V5000H-2000ZM${cut.replaceAll(' ', 'L')}Z`
+  return `<defs>${defs}<clipPath id="${id}-rest"><path clip-rule="evenodd" d="${hole}"/></clipPath><clipPath id="${id}-arm"><polygon points="${cut}"/></clipPath></defs><circle cx="${ex}" cy="${ey}" r="66" fill="${top}" stroke="${t.ink}" stroke-width="12"/><g clip-path="url(#${id}-rest)">${body}</g><g class="ss-a${i}" style="transform-origin:${ex}px ${ey}px"><g clip-path="url(#${id}-arm)">${body}</g></g>${top3}`
+}
+
+interface Moves {
+  mouth: boolean
+  head: boolean
+  arm: boolean
+}
+
+/** What one person does over the loop: the CSS for it, and which layers need to move. */
+function motion(i: number, who: Person, lines: Line[], seconds: number) {
+  const mine = spansOf(lines, i)
+  const spans = {
+    mouth: who.act === 'talk' ? always(seconds) : who.act === 'auto' ? mine : [],
+    arm:
+      who.act === 'point'
+        ? always(seconds)
+        : who.act === 'auto'
+          ? lines.length
+            ? mine
+            : always(seconds)
+          : [],
+    head:
+      who.act === 'nod' || (who.act === 'auto' && lines.length > 0 && !mine.length)
+        ? always(seconds)
+        : who.act === 'auto' || who.act === 'talk'
+          ? mine
+          : [],
+  }
+  if (who.act === 'talk') spans.head = always(seconds)
+  const nodding = who.act === 'nod' || !mine.length
+  let css = ''
+  if (spans.mouth.length) css += show(`ss-m${i}`, spans.mouth) + run(`ss-m${i}`, seconds)
+  if (spans.head.length)
+    css +=
+      swing(`ss-h${i}`, spans.head, nodding && who.act !== 'talk' ? [4, 0, 3] : [-3, 2, -2]) +
+      run(`ss-h${i}`, seconds)
+  if (spans.arm.length)
+    css += swing(`ss-a${i}`, spans.arm, [-11, 3, -8, 2]) + run(`ss-a${i}`, seconds)
+  return {
+    css,
+    layers: { mouth: !!spans.mouth.length, head: !!spans.head.length, arm: !!spans.arm.length },
+  }
 }
 
 const escape = (s: string) =>
   s.replace(/[<>&"]/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[ch]!)
 
-/** A standalone 960x600 SVG. `pickable` marks the people so the page can select them. */
+/**
+ * A standalone SVG. `pickable` marks the people so the page can select them; `frame` is the
+ * script line shown when the picture is not moving.
+ */
 export function renderScene(
   state: SceneState,
   parts: Parts,
   siteTheme: SceneTheme,
-  pickable = false
+  pickable = false,
+  frame = 0
 ) {
   const sc = SCENES[state.scene]
   const t: Colors = { ...THEMES[state.theme ?? siteTheme], ...state.colors }
   const who = cast(state, parts)
-  const people = sc.people
+  const places = spots(state)
+  const lines = scriptOf(state).filter((l) => who[l.p] && !who[l.p].hidden && l.say.trim())
+  const seconds = Math.max(6, lines.length * state.pace)
+  const shown = Math.min(frame, lines.length - 1)
+  let moving = ''
+  const heads: [x: number, y: number][] = []
+  const people = places
     .map(([x, y, h], i) => {
-      const s = h / 2950
+      if (who[i].hidden) return ''
+      const s = (h * who[i].size) / 2950
       const [, by, , bh] = parts.pose[who[i].pose].box
-      const g = `<g class="ss-who" style="animation-delay:-${i * 1.3}s"><g transform="translate(${x} ${y}) scale(${who[i].flip ? -s : s} ${s}) translate(-470 ${-(by + bh)})">${person(who[i], t, 'ss-p' + i, parts)}</g></g>`
-      const pick = pickable ? ` data-person="${i}" style="cursor:pointer"` : ''
+      const px = x + who[i].dx
+      const py = y + who[i].dy
+      heads[i] = [px, py - (by + bh) * s]
+      const act = state.motion ? motion(i, who[i], lines, seconds) : null
+      if (act) moving += act.css
+      const layers = act?.layers ?? { mouth: false, head: false, arm: false }
+      const cls = who[i].act === 'still' ? '' : ' class="ss-who"'
+      const g = `<g${cls} style="animation-delay:-${i * 1.3}s"><g transform="translate(${px} ${py}) scale(${who[i].flip ? -s : s} ${s}) translate(-470 ${-(by + bh)})">${person(who[i], t, 'ss-p' + i, parts, i, layers)}</g></g>`
+      const pick = pickable ? ` data-person="${i}" style="cursor:grab"` : ''
       if (!sc.tiles) return `<g${pick}>${g}</g>`
       const [tileX, tileY] = sc.tiles[i]
       return `<g${pick}><clipPath id="ss-tile${i}"><rect x="${tileX}" y="${tileY}" width="390" height="210" rx="14"/></clipPath>${r(tileX, tileY, 390, 210, i % 2 ? t.soft : t.panel, 14)}<g clip-path="url(#ss-tile${i})">${g}</g></g>`
     })
     .join('')
+
+  const bubbles = lines
+    .map((line, i) => {
+      const rows = wrap(line.say)
+      const w = Math.max(90, Math.max(...rows.map((row) => row.length)) * 10.5 + 32)
+      const h = rows.length * 24 + 20
+      const [hx, hy] = heads[line.p]
+      const tile = sc.tiles?.[line.p]
+      // beside the head in a call tile, above it everywhere else
+      const x = Math.min(952 - w, Math.max(8, tile ? tile[0] + 390 - w - 10 : hx - w / 2))
+      const y = tile ? tile[1] + 12 : Math.max(62, hy - h - 20)
+      const body =
+        r(x, y, w, h, t.text, 16) +
+        rows
+          .map((row, k) =>
+            tx(x + w / 2, y + 30 + k * 24, escape(row), t.bg, 19, 'text-anchor="middle"')
+          )
+          .join('')
+      const tail = tile
+        ? ''
+        : p(
+            `M${Math.min(x + w - 40, Math.max(x + 24, hx - 8))} ${y + h - 2}l8 16 12 -16`,
+            t.text,
+            2,
+            t.text
+          )
+      return `<g class="ss-b${i}" opacity="${i === shown ? 1 : 0}" pointer-events="none">${body}${tail}</g>`
+    })
+    .join('')
+  if (state.motion) {
+    lines.forEach((_, i) => {
+      moving +=
+        show(`ss-b${i}`, [[i / lines.length, (i + 1) / lines.length]]) + run(`ss-b${i}`, seconds)
+    })
+    for (let i = 0; i < (sc.points ?? 0); i++)
+      moving += show(`ss-pt${i}`, [[(i + 0.4) / (sc.points! + 1), 1]]) + run(`ss-pt${i}`, seconds)
+  }
+
+  let word = 0
+  const retext = (art: string) =>
+    art.replace(TEXT, (_, open, text, close) => {
+      const own = state.words[word++]
+      return open + (own === undefined ? text : escape(own)) + close
+    })
+  const back = retext(sc.back(t))
+  const front = retext(sc.front?.(t) ?? '')
+
   const title = (state.title ?? sc.title).slice(0, 42)
   const { w, h } = SIZES[state.size]
   const wide = w / h > 1.6
@@ -1173,7 +1513,7 @@ export function renderScene(
   const backdrop = state.transparent
     ? ''
     : r(vx, vy, vw, vh, t.bg, 0) + (sc.tiles ? '' : r(vx, 548, vw, vy + vh - 548, t.soft, 0))
-  const style = state.motion ? `<style>${CSS}</style>` : ''
+  const style = state.motion ? `<style>${CSS}${moving}</style>` : ''
   // the inner svg crops people who stand behind a table, whatever the outer size
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}" width="${w}" height="${h}" role="img" aria-label="${sc.name} illustration">${style}${backdrop}<svg x="0" y="0" width="960" height="600" viewBox="0 0 960 600">${sc.back(t)}${people}${sc.front ? sc.front(t) : ''}${title ? tx(40, 46, escape(title), t.text, 30) : ''}</svg></svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}" width="${w}" height="${h}" role="img" aria-label="${sc.name} illustration">${style}${backdrop}<svg x="0" y="0" width="960" height="600" viewBox="0 0 960 600">${state.props ? back : ''}${people}${state.props ? front : ''}${title ? tx(40, 46, escape(title), t.text, 30) : ''}${bubbles}</svg></svg>`
 }

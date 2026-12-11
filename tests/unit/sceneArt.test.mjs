@@ -44,3 +44,36 @@ test('every pose a visitor can pick can be drawn', () => {
     assert.ok(!/undefined|NaN/.test(svg), pose)
   }
 })
+
+test('a script, added people and new words survive a share link', () => {
+  const state = {
+    ...BLANK,
+    scene: 'lesson',
+    added: 1,
+    pace: 4,
+    props: false,
+    words: { 0: 'Plan <b>' },
+    script: [{ p: 2, say: 'Hello "all" <script>' }],
+    edits: [{ dx: 40, size: 1.2, act: 'nod' }],
+  }
+  const values = toValues(state)
+  const back = cleanState((k) => values[k] || null, parts)
+  assert.deepEqual(back.script, state.script)
+  assert.deepEqual(
+    [back.added, back.pace, back.props, back.edits[0]],
+    [1, 4, false, state.edits[0]]
+  )
+  const svg = renderScene({ ...back, props: true }, parts, 'light')
+  assert.ok(!/<script|<b>|undefined|NaN/.test(svg))
+})
+
+test('only the speaker gets a bubble at rest, and removed people say nothing', () => {
+  const state = { ...BLANK, scene: 'lesson', motion: false }
+  assert.equal(renderScene(state, parts, 'light').match(/class="ss-b\d" opacity="1"/g).length, 1)
+  const gone = renderScene(
+    { ...state, edits: [{ hidden: true }, { hidden: true }] },
+    parts,
+    'light'
+  )
+  assert.ok(!gone.includes('ss-b'))
+})

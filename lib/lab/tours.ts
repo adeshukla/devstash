@@ -206,12 +206,12 @@ export const TOURS: Record<string, TourStepData[]> = {
     {
       target: '[aria-label=Scenes]',
       title: 'Pick a scene',
-      body: '24 scenes with people in six groups. The Tech covers tab above holds drawings for posts and docs.',
+      body: '28 scenes with people. Stories talk: edit their lines in the script. The Tech covers tab above holds drawings for posts and docs.',
     },
     {
       target: 'text:Edit a person',
       title: 'Change the people',
-      body: 'Click a person in the picture, then change their pose, face, hair, glasses and colours. Shuffle people gives you a new group.',
+      body: 'Click or drag a person in the picture, then change their movement, size, pose, face, hair, glasses and colours. Shuffle people gives you a new group.',
     },
     {
       target: 'text:Download SVG',

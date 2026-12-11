@@ -27,7 +27,26 @@ const watchTheme = (changed: () => void) => {
 const readTheme = (): SceneTheme =>
   document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
 
-const SHARE_KEYS = ['tab', 's', 'a', 'n', 'th', 'c', 't', 'h', 'm', 'x', 'p', 'z']
+const SHARE_KEYS = [
+  'tab',
+  's',
+  'a',
+  'n',
+  'th',
+  'c',
+  't',
+  'h',
+  'm',
+  'x',
+  'p',
+  'z',
+  'a',
+  'l',
+  'g',
+  'pr',
+  'w',
+  'k',
+]
 
 export function IllustrationStudio() {
   const [tab, setTab] = useState<Tab>('people')

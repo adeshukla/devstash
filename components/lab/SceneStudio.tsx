@@ -1,11 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui'
 import {
+  ACTS,
   BLANK,
   COLOR_KEYS,
   HAIRS,
+  MAX_PEOPLE,
   PART_KEYS,
   SCENES,
   SIZES,
@@ -14,7 +16,11 @@ import {
   cast,
   cleanState,
   renderScene,
+  sceneWords,
+  scriptOf,
+  spots,
   toValues,
+  type Act,
   type ColorKey,
   type Parts,
   type PersonEdit,
@@ -23,6 +29,7 @@ import {
   type SizeKey,
 } from '@/lib/lab/sceneArt'
 import { buildSearch } from '@/lib/lab/urlState'
+import { ScriptEditor } from './ScriptEditor'
 import { SessionsBar } from './SessionsBar'
 import { ShareLinkButton } from './ShareLinkButton'
 import { saveBlob } from './saveFile'
@@ -57,6 +64,37 @@ const pill = (on: boolean) =>
 const field = 'border-ds-border2 bg-ds-surface2 text-ds-text w-full min-w-0 rounded-lg border'
 const box = 'border-ds-border2 flex min-w-0 flex-col gap-3 rounded-xl border p-3'
 
+function Slider({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  onChange,
+}: {
+  label: string
+  value: number
+  min: number
+  max: number
+  step?: number
+  onChange: (n: number) => void
+}) {
+  return (
+    <label className="text-ds-muted grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-2 text-xs">
+      {label}
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="w-full min-w-0"
+      />
+    </label>
+  )
+}
+
 function Swatch({
   label,
   value,
@@ -90,6 +128,11 @@ export function SceneStudio({
   const [parts, setParts] = useState<Parts | null>(null)
   const [state, setState] = useState<SceneState>(BLANK)
   const [selected, setSelected] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [replay, setReplay] = useState(0)
+  // the script line shown in a still picture
+  const [frame, setFrame] = useState(0)
+  const drag = useRef<{ i: number; x: number; y: number; dx: number; dy: number; k: number }>(null)
 
   // The character art is large, so only this tool downloads it.
   useEffect(() => {
@@ -120,20 +163,48 @@ export function SceneStudio({
   const who = people[Math.min(selected, people.length - 1)]
   const colors = { ...THEMES[state.theme ?? siteTheme], ...state.colors }
   const set = (patch: Partial<SceneState>) => setState((s) => ({ ...s, ...patch }))
-  const edit = (patch: PersonEdit) =>
+  const editAt = (at: number, patch: PersonEdit) =>
     setState((s) => {
       const edits = [...s.edits]
-      for (let i = 0; i < selected; i++) edits[i] ??= {}
-      edits[selected] = { ...edits[selected], ...patch }
+      for (let i = 0; i < at; i++) edits[i] ??= {}
+      edits[at] = { ...edits[at], ...patch }
       return { ...s, edits }
     })
+  const edit = (patch: PersonEdit) => editAt(selected, patch)
+  const lines = scriptOf(state)
+  const present = people.flatMap((p, i) => (p.hidden ? [] : [i]))
+  const words = sceneWords(state.scene)
+  const room = !scene.tiles && spots(state).length < MAX_PEOPLE
 
-  const open = (key: string) => {
-    set({ scene: key, edits: [], title: null })
-    setSelected(0)
+  function dragStart(e: React.PointerEvent<HTMLDivElement>) {
+    const hit = (e.target as Element).closest('[data-person]')
+    if (!hit) return
+    const i = Number(hit.getAttribute('data-person'))
+    setSelected(i)
+    // a finger scrolls the page, so on touch the sliders move people instead
+    const svg = e.currentTarget.querySelector('svg')
+    if (e.pointerType === 'touch' || !svg) return
+    e.preventDefault()
+    e.currentTarget.setPointerCapture(e.pointerId)
+    const k = svg.viewBox.baseVal.width / svg.getBoundingClientRect().width
+    drag.current = { i, x: e.clientX, y: e.clientY, dx: people[i].dx, dy: people[i].dy, k }
+  }
+  function dragMove(e: React.PointerEvent) {
+    const d = drag.current
+    if (!d) return
+    editAt(d.i, {
+      dx: Math.round(d.dx + (e.clientX - d.x) * d.k),
+      dy: Math.round(d.dy + (e.clientY - d.y) * d.k),
+    })
   }
 
-  const still = () => renderScene({ ...state, motion: false }, parts!, siteTheme)
+  const open = (key: string) => {
+    set({ scene: key, edits: [], title: null, added: 0, script: null, words: {} })
+    setSelected(0)
+    setFrame(0)
+  }
+
+  const still = () => renderScene({ ...state, motion: false }, parts!, siteTheme, false, frame)
 
   function downloadSvg() {
     saveBlob(
@@ -205,14 +276,17 @@ export function SceneStudio({
         <div className="order-first min-w-0 md:col-span-2 xl:order-none xl:col-span-1">
           {parts ? (
             <div
+              key={replay}
               data-testid="scene"
-              className="border-ds-border overflow-hidden rounded-xl border [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
-              onClick={(e) => {
-                const hit = (e.target as Element).closest('[data-person]')
-                if (hit) setSelected(Number(hit.getAttribute('data-person')))
-              }}
+              className={`border-ds-border overflow-hidden rounded-xl border select-none [&_svg]:block [&_svg]:h-auto [&_svg]:w-full ${paused ? '[&_*]:[animation-play-state:paused]!' : ''}`}
+              onPointerDown={dragStart}
+              onPointerMove={dragMove}
+              onPointerUp={() => (drag.current = null)}
+              onPointerCancel={() => (drag.current = null)}
               // Safe: every visitor value is checked or escaped in lib/lab/sceneArt
-              dangerouslySetInnerHTML={{ __html: renderScene(state, parts, siteTheme, true) }}
+              dangerouslySetInnerHTML={{
+                __html: renderScene(state, parts, siteTheme, true, frame),
+              }}
             />
           ) : (
             <p
@@ -222,6 +296,33 @@ export function SceneStudio({
               Loading the characters…
             </p>
           )}
+
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            {state.motion && (
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPaused(!paused)}
+                >
+                  {paused ? 'Play' : 'Pause'}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setPaused(false)
+                    setReplay(replay + 1)
+                  }}
+                >
+                  Restart
+                </Button>
+              </>
+            )}
+            <span className="text-ds-muted text-xs">Drag a person to move them.</span>
+          </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <label htmlFor="headline" className="text-ds-text text-sm">
@@ -300,7 +401,25 @@ export function SceneStudio({
               />
               No background
             </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={state.props}
+                onChange={(e) => set({ props: e.target.checked })}
+              />
+              Scene props
+            </label>
           </div>
+
+          <ScriptEditor
+            lines={lines}
+            people={present}
+            pace={state.pace}
+            changed={state.script !== null}
+            onLines={(script) => set({ script })}
+            onPace={(pace) => set({ pace })}
+            onFocusLine={setFrame}
+          />
         </div>
 
         <div className="flex min-w-0 flex-col gap-3">
@@ -309,7 +428,7 @@ export function SceneStudio({
             {who && parts && (
               <>
                 <div className="flex flex-wrap gap-1.5">
-                  {people.map((_, i) => (
+                  {present.map((i) => (
                     <button
                       key={i}
                       type="button"
@@ -321,6 +440,85 @@ export function SceneStudio({
                     </button>
                   ))}
                 </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {room && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        set({ added: spots(state).length - scene.people.length + 1 })
+                        setSelected(people.length)
+                      }}
+                    >
+                      Add person
+                    </Button>
+                  )}
+                  {present.length > 1 && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        edit({ hidden: true })
+                        setSelected(present.find((i) => i !== selected)!)
+                      }}
+                    >
+                      Remove
+                    </Button>
+                  )}
+                  {present.length < people.length && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
+                        set({ edits: state.edits.map((e) => ({ ...e, hidden: undefined })) })
+                      }
+                    >
+                      Bring back
+                    </Button>
+                  )}
+                </div>
+                <label className="text-ds-muted grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-2 text-xs">
+                  Movement
+                  <select
+                    aria-label="Movement"
+                    value={who.act}
+                    onChange={(e) => edit({ act: e.target.value as Act })}
+                    className={`${field} px-2 py-1.5 text-sm`}
+                  >
+                    {Object.entries(ACTS).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <Slider
+                  label="Size"
+                  value={who.size}
+                  min={0.5}
+                  max={1.6}
+                  step={0.05}
+                  onChange={(size) => edit({ size })}
+                />
+                <Slider
+                  label="Left / right"
+                  value={who.dx}
+                  min={-900}
+                  max={900}
+                  step={5}
+                  onChange={(dx) => edit({ dx })}
+                />
+                <Slider
+                  label="Up / down"
+                  value={who.dy}
+                  min={-600}
+                  max={600}
+                  step={5}
+                  onChange={(dy) => edit({ dy })}
+                />
                 {PART_KEYS.map((k) => (
                   <label
                     key={k}
@@ -392,6 +590,22 @@ export function SceneStudio({
               </>
             )}
           </fieldset>
+
+          {words.length > 0 && state.props && (
+            <fieldset className={box}>
+              <legend className="text-ds-muted px-1 text-xs font-bold">Words in the picture</legend>
+              {words.map((word, i) => (
+                <input
+                  key={i}
+                  aria-label={`Word ${i + 1}: ${word}`}
+                  maxLength={30}
+                  value={state.words[i] ?? word}
+                  onChange={(e) => set({ words: { ...state.words, [i]: e.target.value } })}
+                  className={`${field} px-3 py-1.5 text-sm`}
+                />
+              ))}
+            </fieldset>
+          )}
 
           <fieldset className={box}>
             <legend className="text-ds-muted px-1 text-xs font-bold">Scene colours</legend>

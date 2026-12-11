@@ -24,3 +24,22 @@ test('the frame matches the chosen shape', () => {
   const square = coverFrame('square', '')
   assert.equal(square.w, square.h)
 })
+
+test('layout changes survive a link and are kept inside limits', () => {
+  const state = {
+    ...COVER_BLANK,
+    scale: 1.4,
+    subtitle: 'Part two',
+    pattern: 'grid',
+    words: { 1: 'Hi' },
+  }
+  const values = coverValues(state)
+  assert.deepEqual(
+    cleanCover((k) => values[k] || null),
+    state
+  )
+  const wild = cleanCover((k) =>
+    k === 'k' ? '{"scale":99,"pattern":"__proto__","speed":-4}' : null
+  )
+  assert.deepEqual([wild.scale, wild.pattern, wild.speed], [1.6, 'none', 0.25])
+})

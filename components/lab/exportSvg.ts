@@ -60,13 +60,20 @@ function keyframes(names: Set<string>) {
   return [...found.values()].join('')
 }
 
-export function exportSvg(svg: SVGSVGElement, width: number, height: number, motion: boolean) {
+export function exportSvg(
+  svg: SVGSVGElement,
+  width: number,
+  height: number,
+  motion: boolean,
+  speed = 1
+) {
   const live = [svg, ...svg.querySelectorAll<SVGElement>('*')]
   // read the animations first, then the resting values with animation switched off
   const moves = live.map((el) => {
     const s = getComputedStyle(el)
     return s.animationName === 'none' ? '' : s.animation
   })
+  const lengths = live.map((el) => parseFloat(getComputedStyle(el).animationDuration))
   const names = new Set<string>()
   live.forEach((el, i) => {
     if (moves[i]) names.add(getComputedStyle(el).animationName)
@@ -86,7 +93,7 @@ export function exportSvg(svg: SVGSVGElement, width: number, height: number, mot
       .map(([p, v]) =>
         // the site's fonts do not travel with the file, so end each stack with a generic one
         p === 'font-family' && !/(serif|monospace)$/.test(v)
-          ? `${p}:${v}, sans-serif`
+          ? `${p}:${v}, ${/mono/i.test(v) ? 'monospace' : 'sans-serif'}`
           : `${p}:${colour(v)}`
       )
     // "none" matters for paint: an element without it would turn black
@@ -95,10 +102,14 @@ export function exportSvg(svg: SVGSVGElement, width: number, height: number, mot
     if (motion && moves[i])
       parts.push(
         `animation:${moves[i]}`,
+        `animation-duration:${+(lengths[i] / speed).toFixed(2)}s`,
         `transform-origin:${s.transformOrigin}`,
         `transform-box:${s.getPropertyValue('transform-box')}`
       )
     copies[i].removeAttribute('class')
+    // the style below carries the resolved font
+    copies[i].removeAttribute('font-family')
+    copies[i].removeAttribute('data-word')
     copies[i].setAttribute('style', parts.join(';'))
   })
   svg.removeAttribute('data-exporting')
