@@ -742,7 +742,7 @@
 
   @media (max-width: 699px) {
     padding-block: 28px;
-    contain-intrinsic-size: auto 690px;
+    contain-intrinsic-size: auto 670px;
 
     .wrap {
       grid-template-columns: minmax(0, 1fr);
@@ -760,16 +760,17 @@
       gap: 6px;
     }
     .sw {
-      padding: 8px 2px;
-      border-radius: 12px;
+      row-gap: 5px;
+      padding: 7px 2px;
+      border-radius: 10px;
     }
     .sw img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
     }
     .sw b {
-      font-size: 12px;
+      font-size: 11px;
     }
     .sw .long,
     .sw small {
