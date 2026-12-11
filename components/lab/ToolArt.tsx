@@ -280,14 +280,32 @@ const ART: Record<string, ReactNode> = {
   ),
   'illustration-generator': (
     <Win title="Illustration">
-      <rect className="card" x="22" y="40" width="196" height="20" rx="6" />
-      <text className="tx" x="32" y="54">
-        quarterly sales dashboard
-      </text>
-      <path className="sa k-draw" pathLength="100" d="M22 122C58 70 92 70 122 100S182 128 218 78" />
-      <circle className="fp k-pop d1" cx="62" cy="84" r="6" />
-      <circle className="fa k-pop d2" cx="170" cy="116" r="5" />
-      <rect className="fs k-pop d3" x="186" y="68" width="9" height="9" rx="2" />
+      <rect className="card" x="76" y="38" width="90" height="56" rx="6" />
+      {[
+        [88, 18],
+        [108, 30],
+        [128, 24],
+        [148, 40],
+      ].map(([x, h], i) => (
+        <rect
+          className={`fa k-pop d${i + 1}`}
+          key={x}
+          x={x}
+          y={88 - h}
+          width="10"
+          height={h}
+          rx="2"
+        />
+      ))}
+      {[
+        [44, 'fp'],
+        [198, 'fs'],
+      ].map(([x, c]) => (
+        <g key={c} className={`${c} k-pop d2`}>
+          <circle cx={x} cy="72" r="10" />
+          <path d={`M${Number(x) - 17} 128v-26q0 -16 17 -16t17 16v26z`} />
+        </g>
+      ))}
     </Win>
   ),
   'ai-content-pipeline': (

@@ -33,7 +33,7 @@ const TOOLS: { tab: string; line: string; body: ReactNode }[] = [
   },
   {
     tab: 'CSS and SVG',
-    line: 'Drag a shape or roll an illustration. Copy the code.',
+    line: 'Drag a shape or edit an illustration. Take the code.',
     body: (
       <>
         <div className="lt-shapes">

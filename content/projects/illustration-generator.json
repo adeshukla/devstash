@@ -1,8 +1,8 @@
 {
   "slug": "illustration-generator",
   "title": "SVG Illustration Generator",
-  "description": "Composes a unique animated SVG from a text description — procedural layout and finish built from motif primitives, not a preset list you pick from.",
-  "longDescription": "Two generation styles plus a legacy matcher. Abstract style hashes your description into a seed that deterministically composes a layout from six motif primitives (geometric, network, bars, terminal, organic, connectors) — auto-picked by keyword but fully overridable. Character style builds flat-icon corporate scenes — modeled on how modular illustration kits like unDraw and Humaaans assemble people from separate head/hair/clothing/pose layers rather than one fixed drawing — with real clothing detail (blazer, lapels, collar, tie, shoes, cuffs), a masculine/feminine figure-style toggle, independently customizable skin tone and outfit palette, and 7 scenes including a boardroom presentation with a presenter, seated attendees, a table, a growing bar chart, and a handshake/deal scene. Both styles support density/palette/motion controls, a shuffle button, and — since a preview panel is now clickable — output a standalone SVG with the *actual* light or dark theme's literal colors baked in, matching whichever preview you clicked. A separate tab keeps the original workflow — transparent keyword matching against the exact SCENE_KEYWORDS index that decides which of the site's 16 hand-built scenes a real blog post or project gets, outputting a copy-ready SLUG_SCENE_OVERRIDES line.",
+  "description": "Animated SVG scenes with editable people for meetings, office work, marketing and AI, with SVG and PNG download.",
+  "longDescription": "A free illustration maker that runs in the browser. Pick one of twelve animated scenes, from a daily stand-up to a model training run, then change each person (pose, expression, hair, beard, glasses, direction and colours), the six scene colours and the headline. Light and dark redraw the picture itself. Export an animated SVG or a PNG still, copy a link that reopens the scene, or keep it as a session on the device. The people are Open Peeps artwork by Pablo Stanley (CC0); the props, layouts, recolouring and animation were built for this tool.",
   "status": "live",
   "featured": true,
   "order": 7,
@@ -13,24 +13,24 @@
   "startDate": "2026-07-03",
   "year": 2026,
   "highlights": [
-    "Two generation styles — Abstract (six motif primitives) and Character (flat-icon corporate scenes with real clothing: blazer, lapels, collar, optional tie, cuffed sleeves, shoes) — not a fixed list of pre-drawn illustrations",
-    "7 character scenes — wave hello, solo presenting, a full boardroom presentation (presenter, seated attendees, table, growing bar chart), team, handshake/deal, celebrating, idea — each with independent skin tone, masculine/feminine figure style, and outfit palette",
-    "Click either the light or dark preview to make the copyable SVG use that theme's actual literal colors, instead of one generic export regardless of which preview you were looking at",
-    "Description auto-picks motifs or a character scene by keyword, fully overridable — plus density, palette (auto/accent-purple/warm/cool/mono), and per-style animation controls",
-    "Deterministic but reshuffleable — same input always gives the same layout, and a Shuffle button reseeds a new arrangement without touching the text",
-    "A separate tab keeps the original scene-matcher workflow for the site's real 16 hand-built CategoryIllustration scenes, output as a copy-ready SLUG_SCENE_OVERRIDES line"
+    "Twelve scenes in four groups: meetings, corporate, marketing and AI",
+    "Every person is editable: pose, expression, hair, beard, glasses, direction, skin, hair, top and trouser colours",
+    "Six scene colours, plus light and dark versions of every picture",
+    "Animated SVG and 1920×1200 PNG export, share links and saved sessions",
+    "Character artwork is CC0 (Open Peeps), so the pictures can be used commercially",
+    "Links and imported files are checked before anything reaches the picture, with a test for hostile input"
   ],
   "caseStudy": {
-    "problem": "The first character pass shipped 5 scenes built from bare colored rectangles for limbs and torso — no clothing, no hair variety, and the copyable SVG always used dark-theme fallback colors even when previewing light mode, so the exported code didn't actually match what you were looking at.",
-    "approach": "Looked at how modular illustration kits (unDraw, Humaaans) actually construct people — layered, swappable components (head, hair, clothing, pose) sharing consistent proportions, not one fixed drawing per scene — and rebuilt the person primitive around that: a base shirt, two blazer panels with lapel notches, an optional tie, cuffed sleeves, shoes, and two hairstyle families (short/professional vs. bun-and-side-volume) selected by a real masculine/feminine style control. Added a proper boardroom scene as the centerpiece — presenter, seated attendees, conference table, growing bar chart, window — since that was the specific gap. Reworked color handling so every shape resolves through a shared token system that can be evaluated for either theme, not just rendered with one CSS custom property fallback.",
+    "problem": "The first version drew abstract shapes, bars and networks from a description, so a prompt about a doctor appointment and one about bank fraud looked much the same. Its hand-coded people were not good enough to switch on, yet the page still described them.",
+    "approach": "Replaced code-drawn figures with artist-drawn, layered characters (Open Peeps), and replaced guessing from text with scenes a person chooses and edits. Each body arrives as one silhouette and one line drawing, so small masks traced per pose let skin, top and trousers be coloured separately.",
     "decisions": [
-      "Kept the figures flat and stylized rather than attempting anatomical realism — hand-authored SVG paths can't credibly fake photorealism, and flat-icon proportions are also how every reference illustration kit in this space actually works.",
-      "Split color resolution into a token layer (components/lab/designTokens.ts) used by both the live preview (CSS custom properties, theme-reactive) and the export step (literal hex per theme), instead of baking one fallback color in at generation time.",
-      "Made the boardroom scene reuse the same growing-bar-chart primitive as the solo presenting scene rather than drawing a second, separate chart implementation."
+      "Dropped the describe-it box: a chosen scene that looks right beats a guessed one that does not.",
+      "Pre-drew the character parts into a data file that only this page downloads, instead of adding a library to the site.",
+      "Prefixed every animation class, because styles inside an inline SVG apply to the whole page."
     ],
     "outcome": "// TODO: No usage data yet — this is a self-initiated sample tool, not a deployed internal tool."
   },
-  "coverStats": ["7 character scenes", "2 styles", "copyable SVG"],
+  "coverStats": ["12 scenes", "editable people", "SVG + PNG"],
   "relatedPosts": ["building-devstash-with-nextjs"],
   "labTool": true
 }

@@ -1322,7 +1322,7 @@ test.describe('My sessions on the other tools', () => {
     }
   })
 
-  test('surface glass and scene match keep their settings after a reload', async ({ page }) => {
+  test('surface glass keeps its settings after a reload', async ({ page }) => {
     await page.goto('/lab/css-shapes-playground')
     const glass = bar(page, 'Glass sessions')
     await glass.scrollIntoViewIfNeeded()
@@ -1331,26 +1331,18 @@ test.describe('My sessions on the other tools', () => {
     await page.reload()
     await bar(page, 'Glass sessions').scrollIntoViewIfNeeded()
     await expect(page.getByRole('slider', { name: /^Blur [0-9]+px$/ })).toHaveValue('30')
-
-    await page.goto('/lab/illustration-generator')
-    await page.getByRole('button', { name: 'Match a site scene' }).click()
-    await page.locator('#topic').fill('speed up a slow phone')
-    await wait(page, 'devstash-draft-illustration-match')
-    await page.reload()
-    await page.getByRole('button', { name: 'Match a site scene' }).click()
-    await expect(page.locator('#topic')).toHaveValue('speed up a slow phone')
-    await expect(bar(page, 'Scene match sessions')).toBeVisible()
   })
 
-  test('an illustration keeps its description after a reload', async ({ page }) => {
+  test('an illustration keeps its headline after a reload', async ({ page }) => {
     await page.goto('/lab/illustration-generator')
-    await page.locator('#topic').fill('quarterly sales dashboard')
-    await wait(page, 'devstash-draft-illustration')
+    await page.getByRole('button', { name: 'Campaign launch' }).click()
+    await page.locator('#headline').fill('Quarterly sales')
+    await wait(page, 'devstash-draft-scene-studio')
     await page.reload()
-    await expect(page.locator('#topic')).toHaveValue('quarterly sales dashboard')
-    const b = bar(page, 'My sessions')
-    await b.getByRole('button', { name: 'Start fresh' }).click()
-    await expect(page.locator('#topic')).toHaveValue('')
+    await expect(page.locator('#headline')).toHaveValue('Quarterly sales')
+    await expect(page.getByTestId('scene')).toContainText('Quarterly sales')
+    await bar(page, 'My sessions').getByRole('button', { name: 'Start fresh' }).click()
+    await expect(page.locator('#headline')).toHaveValue('Daily stand-up')
   })
 
   test('an OG design is saved without its pictures and a damaged file is made safe', async ({

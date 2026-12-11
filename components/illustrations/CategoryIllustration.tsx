@@ -90,9 +90,6 @@ const SLUG_SCENE_OVERRIDES: Record<string, Scene> = {
   'choosing-scalable-architecture-early': 'architecture',
   'css-shapes-playground': 'shapes',
   'utm-builder': 'link',
-  // ('house' and 'megaphone' overrides removed with the real-estate-listing and
-  // marketing-lead-gen project entries. Both scenes stay in ALL_SCENES — the
-  // illustration generator offers them as pickable scenes on their own.)
   // These four all share the 'frontend'/'automation' category bucket with at
   // least one other post, so without an override they'd render the exact
   // same scene as something else on the same /blog grid.
@@ -172,9 +169,6 @@ interface CategoryIllustrationProps {
    * tint, slight rotation), and looked up against SLUG_SCENE_OVERRIDES for
    * a topic-specific scene instead of the generic category one. */
   seed?: string
-  /** Force a specific scene regardless of category/slug — used by the
-   * illustration generator tool for live preview. */
-  sceneOverride?: Scene
   className?: string
 }
 
@@ -195,14 +189,13 @@ export function CategoryIllustration({
   category,
   kind,
   seed,
-  sceneOverride,
   className,
 }: CategoryIllustrationProps) {
   const categoryScene =
     kind === 'blog'
       ? BLOG_SCENE[category as BlogCategory]
       : PROJECT_SCENE[category as ProjectCategory]
-  const scene = sceneOverride ?? (seed ? SLUG_SCENE_OVERRIDES[seed] : undefined) ?? categoryScene
+  const scene = (seed ? SLUG_SCENE_OVERRIDES[seed] : undefined) ?? categoryScene
 
   const hash = hashSeed(seed ?? category)
   const bgTint = BG_TINTS[hash % BG_TINTS.length]
@@ -230,9 +223,7 @@ export function CategoryIllustration({
   )
 }
 
-// Exported so the illustration-generator tool can render any scene directly
-// by key, without needing a fake category/kind pairing to route through.
-export function SceneContent({ scene }: { scene: Scene }) {
+function SceneContent({ scene }: { scene: Scene }) {
   switch (scene) {
     case 'frontend':
       return <FrontendScene />
@@ -337,220 +328,6 @@ export function SceneContent({ scene }: { scene: Scene }) {
     case 'devstash-stack':
       return <DevstashStackScene />
   }
-}
-
-// Every scene key, in display order — used by the illustration generator's
-// keyword index and its "browse all" fallback.
-export const ALL_SCENES: Scene[] = [
-  'frontend',
-  'automation',
-  'performance',
-  'ai-workflows',
-  'devtools',
-  'tutorials',
-  'career',
-  'clone',
-  'open-source',
-  'accessibility',
-  'architecture',
-  'shapes',
-  'link',
-  'house',
-  'megaphone',
-  'design',
-  'trust',
-  'decision',
-  'local-chip',
-  'assistant',
-  'agent-browser',
-  'calendar',
-  'test-shield',
-  'mainstream',
-  'agent-router',
-  'css-tokens',
-  'protocol-plug',
-  'editor-split',
-  'compiler-atom',
-  'suspense-boundary',
-  'recall-cards',
-  'svg-canvas',
-  'social-card',
-  'component-parts',
-  'motion-timeline',
-  'asset-shrink',
-  'promise-params',
-  'class-debug',
-  'template-vs-custom',
-  'slow-phone',
-  'ads-checklist',
-  'split-rows',
-  'naming-rules',
-  'easing-curve',
-  'qr-static',
-  'app-router-tree',
-  'web-vitals-trio',
-  'sheet-to-inbox',
-  'prompt-chain',
-  'solo-hats',
-  'devstash-stack',
-]
-
-// Keyword index — maps a scene to the words a topic string is checked
-// against. Used by the illustration generator to pick a scene from free
-// text. Kept here (not in the generator) so new scenes and their keywords
-// stay defined in one place.
-export const SCENE_KEYWORDS: Record<Scene, string[]> = {
-  frontend: ['frontend', 'react', 'ui', 'component', 'browser', 'web app', 'interface'],
-  automation: ['automation', 'workflow', 'n8n', 'pipeline', 'gear', 'script', 'cron'],
-  performance: ['performance', 'speed', 'vitals', 'lcp', 'optimization', 'benchmark', 'fast'],
-  'ai-workflows': ['ai', 'llm', 'groq', 'model', 'agent', 'prompt', 'neural', 'machine learning'],
-  devtools: ['devtools', 'terminal', 'cli', 'tool', 'utility', 'developer tool', 'command'],
-  tutorials: ['tutorial', 'guide', 'learn', 'how to', 'course', 'lesson', 'book'],
-  career: ['career', 'job', 'launch', 'growth', 'promotion', 'rocket', 'hiring'],
-  clone: ['clone', 'duplicate', 'copy', 'fork project', 'mirror'],
-  'open-source': ['open source', 'github', 'repository', 'contribution', 'branch', 'pull request'],
-  accessibility: ['accessibility', 'a11y', 'screen reader', 'aria', 'wcag', 'inclusive'],
-  architecture: ['architecture', 'scalability', 'system design', 'structure', 'foundation'],
-  shapes: ['css', 'shapes', 'animation', 'color', 'gradient', 'style', 'border'],
-  link: ['link', 'url', 'utm', 'tracking', 'redirect', 'chain'],
-  house: ['real estate', 'property', 'listing', 'house', 'home', 'rental'],
-  megaphone: ['marketing', 'audit', 'campaign', 'ads', 'lead gen', 'announcement', 'conversion'],
-  design: ['figma', 'design', 'handoff', 'artboard', 'mockup', 'ui design', 'prototype'],
-  trust: ['trust', 'verify', 'review', 'vibe coding', 'reliability', 'skepticism'],
-  decision: ['decide', 'when to automate', 'tradeoff', 'fork', 'choice', 'evaluate'],
-  'local-chip': ['ollama', 'local llm', 'self-hosted', 'offline', 'on-device', 'privacy'],
-  assistant: ['copilot', 'cursor', 'claude code', 'coding assistant', 'pair programming'],
-  'agent-browser': ['agentic browsing', 'ai agent', 'crawler', 'llms.txt', 'browsing'],
-  calendar: ['meeting', 'calendar', 'notes', 'scheduling', 'recap', 'transcription'],
-  'test-shield': ['testing', 'unit test', 'qa', 'coverage', 'verification', 'trust code'],
-  mainstream: ['consumer', 'mainstream', 'photo editor', 'video editor', 'finance app'],
-  'agent-router': ['app router', 'routing', 'agent-driven', 'next.js', 'navigation'],
-  'css-tokens': ['tailwind', 'css', 'theme', 'design tokens', 'utility classes', 'config'],
-  'protocol-plug': [
-    'mcp',
-    'model context protocol',
-    'protocol',
-    'standard',
-    'connector',
-    'tool calling',
-  ],
-  'editor-split': ['cursor', 'claude code', 'editor', 'ide', 'compare', 'coding agent'],
-  'compiler-atom': [
-    'react compiler',
-    'memoization',
-    'usememo',
-    'usecallback',
-    'build time',
-    'react',
-  ],
-  'suspense-boundary': [
-    'suspense',
-    'build error',
-    'boundary',
-    'prerender',
-    'fallback',
-    'debugging',
-  ],
-  'recall-cards': [
-    'spaced repetition',
-    'flashcard',
-    'quiz',
-    'interview prep',
-    'recall',
-    'revision',
-    'study',
-  ],
-  'svg-canvas': ['svg', 'vector', 'illustration', 'bezier', 'path', 'canvas', 'artboard'],
-  'social-card': ['meta tags', 'open graph', 'og image', 'social preview', 'twitter card', 'share'],
-  'motion-timeline': [
-    'motion',
-    'animation',
-    'scroll',
-    'gsap',
-    'webgl',
-    'parallax',
-    'landing page',
-    'easing',
-  ],
-  'asset-shrink': [
-    'image optimization',
-    'compress',
-    'avif',
-    'webp',
-    'minify',
-    'font subset',
-    'page weight',
-  ],
-  'promise-params': ['params', 'promise', 'await', 'dynamic route', 'slug', 'undefined', 'async'],
-  'class-debug': [
-    'classes not working',
-    'tailwind',
-    'utility class',
-    'debugging',
-    'missing styles',
-    'checklist',
-  ],
-  'template-vs-custom': [
-    'custom website',
-    'template',
-    'wordpress',
-    'wix',
-    'small business',
-    'pricing',
-  ],
-  'slow-phone': ['slow website', 'mobile speed', 'pagespeed', 'core web vitals', 'lcp', 'phone'],
-  'ads-checklist': [
-    'google ads',
-    'ppc',
-    'landing page',
-    'checklist',
-    'message match',
-    'conversion',
-  ],
-  'split-rows': [
-    'ga4',
-    'duplicate campaigns',
-    'split rows',
-    'merge rows',
-    'capital letters',
-    'utm report',
-  ],
-  'naming-rules': [
-    'utm naming',
-    'naming convention',
-    'campaign naming',
-    'utm rules',
-    'tracking links',
-  ],
-  'easing-curve': [
-    'easing',
-    'cubic-bezier',
-    'timing function',
-    'css transition',
-    'animation curve',
-  ],
-  'component-parts': [
-    'component library',
-    'ui components',
-    'design system',
-    'configurator',
-    'accessible components',
-    'shadcn',
-    'registry',
-  ],
-  'qr-static': ['qr code', 'static qr', 'never expires', 'print', 'scan'],
-  'app-router-tree': [
-    'app router',
-    'file routing',
-    'generateStaticParams',
-    'server components',
-    'nextjs',
-  ],
-  'web-vitals-trio': ['core web vitals', 'lcp', 'cls', 'inp', 'landing page speed'],
-  'sheet-to-inbox': ['google sheets', 'gmail', 'cold email', 'job applications', 'n8n'],
-  'prompt-chain': ['prompt chaining', 'structured output', 'rate limit', 'llm workflow', 'groq'],
-  'solo-hats': ['solo developer', 'one-person team', 'vibe coding', 'roles', 'career'],
-  'devstash-stack': ['devstash', 'site build', 'tech stack', 'tailwind tokens', 'seo layer'],
 }
 
 // ── Frontend — browser window + a cursor click ripple ──────────────────────

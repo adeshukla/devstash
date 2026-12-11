@@ -60,7 +60,7 @@ const TOOLS: Demo[] = [
     slug: 'illustration-generator',
     name: 'SVG Illustration Generator',
     blurb:
-      'Composes a unique, theme-aware animated SVG from a text description — procedural generation, not a fixed list of presets.',
+      'Animated scenes with people for meetings, office, marketing and AI. Change characters and colours, then download SVG or PNG.',
     tag: 'Generative',
   },
   {
@@ -294,10 +294,10 @@ const COPY: Record<string, { gives: string; gets: string; keywords: string }> = 
       'css shape generator border radius generator box shadow generator animated border css blob glassmorphism gradient generator cubic bezier easing button animation',
   },
   'illustration-generator': {
-    gives: 'A few words describing a scene.',
-    gets: 'An animated illustration as SVG.',
+    gives: 'A scene you pick and edit.',
+    gets: 'An animated illustration as SVG or PNG.',
     keywords:
-      'svg illustration generator animated svg generator free svg art blog illustration hero illustration procedural svg png export',
+      'illustration maker svg illustration generator animated svg free illustrations with people meeting marketing ai corporate png export',
   },
   'ai-content-pipeline': {
     gives: 'A topic for a blog post.',
@@ -326,7 +326,7 @@ const USE_WHEN: Record<string, string> = {
     'you want customers to tap a link and start a WhatsApp chat with a message already typed. The QR is an extra.',
   'css-shapes-playground':
     'you want a CSS shape, border or shadow and would rather see it than write it.',
-  'illustration-generator': 'you want a quick animated illustration for a page from a few words.',
+  'illustration-generator': 'you need a picture of people at work for a slide, post or page.',
   'ai-content-pipeline':
     'you want a blog draft that marks the parts only you can write, instead of inventing them.',
 }

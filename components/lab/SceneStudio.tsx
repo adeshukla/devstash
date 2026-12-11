@@ -1,0 +1,394 @@
+'use client'
+
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { Button } from '@/components/ui'
+import {
+  BLANK,
+  COLOR_KEYS,
+  HAIRS,
+  PART_KEYS,
+  SCENES,
+  SKINS,
+  THEMES,
+  cast,
+  cleanState,
+  renderScene,
+  toValues,
+  type ColorKey,
+  type Parts,
+  type PersonEdit,
+  type SceneState,
+  type SceneTheme,
+} from '@/lib/lab/sceneArt'
+import { SessionsBar } from './SessionsBar'
+import { ShareLinkButton } from './ShareLinkButton'
+import { saveBlob } from './saveFile'
+import { useUrlSync } from './useUrlSync'
+import { trackLab } from './track'
+
+const PART_LABELS = {
+  pose: 'Pose',
+  face: 'Expression',
+  hair: 'Hair',
+  beard: 'Beard',
+  glasses: 'Glasses',
+} as const
+
+const COLOR_LABELS: Record<ColorKey, string> = {
+  bg: 'Background',
+  panel: 'Boards',
+  soft: 'Soft shapes',
+  accent: 'Main',
+  accent2: 'Highlight',
+  text: 'Text and lines',
+}
+
+const GROUPS = [...new Set(Object.values(SCENES).map((s) => s.group))]
+const nice = (s: string) => s.replace(/WB$/, '').replace(/([a-z])([A-Z])/g, '$1 $2')
+
+// The picture follows the site's light/dark switch until the visitor picks one.
+const watchTheme = (changed: () => void) => {
+  const seen = new MutationObserver(changed)
+  seen.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+  return () => seen.disconnect()
+}
+const readTheme = (): SceneTheme =>
+  document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
+
+const pill = (on: boolean) =>
+  `rounded-lg border px-3 py-1.5 text-sm transition-colors ${
+    on
+      ? 'border-transparent bg-ds-cta text-white'
+      : 'border-ds-border2 text-ds-text hover:border-ds-accent'
+  }`
+const field = 'border-ds-border2 bg-ds-surface2 text-ds-text w-full min-w-0 rounded-lg border'
+const box = 'border-ds-border2 flex min-w-0 flex-col gap-3 rounded-xl border p-3'
+
+function Swatch({
+  label,
+  value,
+  onChange,
+}: {
+  label: string
+  value: string
+  onChange: (hex: string) => void
+}) {
+  return (
+    <label className="text-ds-muted flex items-center gap-2 text-xs">
+      <input
+        type="color"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="border-ds-border2 h-8 w-9 shrink-0 cursor-pointer rounded border bg-transparent"
+      />
+      {label}
+    </label>
+  )
+}
+
+export function SceneStudio() {
+  const [parts, setParts] = useState<Parts | null>(null)
+  const [state, setState] = useState<SceneState>(BLANK)
+  const [selected, setSelected] = useState(0)
+  const siteTheme = useSyncExternalStore(watchTheme, readTheme, () => 'dark' as const)
+
+  // The character art is large, so only this tool downloads it.
+  useEffect(() => {
+    import('@/lib/lab/sceneParts.json').then((m) => setParts(m.default as Parts))
+  }, [])
+
+  const values = toValues(state)
+  // A shared link or a saved session can arrive before the art does, so keep the raw values.
+  const [pending, setPending] = useState<Record<string, string> | null>(null)
+  const apply = (get: (key: string) => string | null) => {
+    setSelected(0)
+    setPending(Object.fromEntries(Object.keys(values).map((k) => [k, get(k) ?? ''])))
+  }
+  const getShareUrl = useUrlSync(values, apply)
+  if (pending && parts) {
+    setPending(null)
+    setState(cleanState((k) => pending[k] || null, parts))
+  }
+
+  const scene = SCENES[state.scene]
+  const people = parts ? cast(state, parts) : []
+  const who = people[Math.min(selected, people.length - 1)]
+  const colors = { ...THEMES[state.theme ?? siteTheme], ...state.colors }
+  const set = (patch: Partial<SceneState>) => setState((s) => ({ ...s, ...patch }))
+  const edit = (patch: PersonEdit) =>
+    setState((s) => {
+      const edits = [...s.edits]
+      for (let i = 0; i < selected; i++) edits[i] ??= {}
+      edits[selected] = { ...edits[selected], ...patch }
+      return { ...s, edits }
+    })
+
+  const still = () => renderScene({ ...state, motion: false }, parts!, siteTheme)
+
+  function downloadSvg() {
+    saveBlob(
+      new Blob([renderScene(state, parts!, siteTheme)], { type: 'image/svg+xml' }),
+      `${state.scene}.svg`
+    )
+    trackLab('illustration-generator', 'download_svg')
+  }
+
+  function downloadPng() {
+    const img = new Image()
+    img.onload = () => {
+      const canvas = Object.assign(document.createElement('canvas'), { width: 1920, height: 1200 })
+      canvas.getContext('2d')?.drawImage(img, 0, 0, 1920, 1200)
+      canvas.toBlob((blob) => blob && saveBlob(blob, `${state.scene}.png`), 'image/png')
+    }
+    // A data: URL, not blob: — the site's CSP does not allow blob: images.
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(still())}`
+    trackLab('illustration-generator', 'download_png')
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <SessionsBar
+        tool="scene-studio"
+        label="illustration"
+        data={values}
+        blank={toValues(BLANK)}
+        onApply={(d) => apply((k) => (typeof d[k] === 'string' ? (d[k] as string) : null))}
+      />
+
+      <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-[13rem_minmax(0,1fr)_19rem]">
+        <nav aria-label="Scenes" className="flex min-w-0 flex-col gap-3">
+          {GROUPS.map((group) => (
+            <div key={group}>
+              <p className="text-ds-muted mb-1.5 text-xs font-bold">{group}</p>
+              <div className="flex flex-wrap gap-1.5 xl:flex-col">
+                {Object.entries(SCENES)
+                  .filter(([, s]) => s.group === group)
+                  .map(([key, s]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={key === state.scene}
+                      onClick={() => {
+                        set({ scene: key, edits: [], title: null })
+                        setSelected(0)
+                      }}
+                      className={`${pill(key === state.scene)} text-left`}
+                    >
+                      {s.name}
+                    </button>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </nav>
+
+        <div className="order-first min-w-0 md:col-span-2 xl:order-none xl:col-span-1">
+          {parts ? (
+            <div
+              data-testid="scene"
+              className="border-ds-border overflow-hidden rounded-xl border [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
+              onClick={(e) => {
+                const hit = (e.target as Element).closest('[data-person]')
+                if (hit) setSelected(Number(hit.getAttribute('data-person')))
+              }}
+              // Safe: every visitor value is checked or escaped in lib/lab/sceneArt
+              dangerouslySetInnerHTML={{ __html: renderScene(state, parts, siteTheme, true) }}
+            />
+          ) : (
+            <p
+              role="status"
+              className="border-ds-border text-ds-muted flex aspect-[8/5] items-center justify-center rounded-xl border text-sm"
+            >
+              Loading the characters…
+            </p>
+          )}
+
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <label htmlFor="headline" className="text-ds-text text-sm">
+              Headline
+            </label>
+            <input
+              id="headline"
+              maxLength={42}
+              value={state.title ?? scene.title}
+              onChange={(e) => set({ title: e.target.value })}
+              className={`${field} flex-1 basis-40 px-3 py-1.5 text-sm`}
+            />
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => set({ shuffle: state.shuffle + 1, edits: [] })}
+            >
+              Shuffle people
+            </Button>
+            <Button type="button" size="sm" disabled={!parts} onClick={downloadSvg}>
+              Download SVG
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!parts}
+              onClick={downloadPng}
+            >
+              Download PNG
+            </Button>
+            <ShareLinkButton getUrl={getShareUrl} tool="illustration-generator" />
+          </div>
+          <div className="text-ds-text mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <div role="group" aria-label="Picture theme" className="flex gap-1.5">
+              {(['light', 'dark'] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={(state.theme ?? siteTheme) === t}
+                  onClick={() => set({ theme: t, colors: {} })}
+                  className={pill((state.theme ?? siteTheme) === t)}
+                >
+                  {t === 'light' ? 'Light' : 'Dark'}
+                </button>
+              ))}
+            </div>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={state.motion}
+                onChange={(e) => set({ motion: e.target.checked })}
+              />
+              Animate
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={state.transparent}
+                onChange={(e) => set({ transparent: e.target.checked })}
+              />
+              No background
+            </label>
+          </div>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-3">
+          <fieldset className={box}>
+            <legend className="text-ds-muted px-1 text-xs font-bold">Edit a person</legend>
+            {who && parts && (
+              <>
+                <div className="flex flex-wrap gap-1.5">
+                  {people.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-pressed={i === selected}
+                      onClick={() => setSelected(i)}
+                      className={pill(i === selected)}
+                    >
+                      Person {i + 1}
+                    </button>
+                  ))}
+                </div>
+                {PART_KEYS.map((k) => (
+                  <label
+                    key={k}
+                    className="text-ds-muted grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-2 text-xs"
+                  >
+                    {PART_LABELS[k]}
+                    <select
+                      aria-label={PART_LABELS[k]}
+                      value={who[k]}
+                      onChange={(e) => edit({ [k]: e.target.value })}
+                      className={`${field} px-2 py-1.5 text-sm`}
+                    >
+                      {Object.keys(parts[k]).map((n) => (
+                        <option key={n} value={n}>
+                          {nice(n)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+                {(
+                  [
+                    ['skin', 'Skin', SKINS],
+                    ['hairColor', 'Hair colour', HAIRS],
+                  ] as const
+                ).map(([key, label, list]) => (
+                  <div key={key} className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-ds-muted w-20 text-xs">{label}</span>
+                    {list.map((hex) => (
+                      <button
+                        key={hex}
+                        type="button"
+                        aria-label={`${label} ${hex}`}
+                        aria-pressed={who[key] === hex}
+                        onClick={() => edit({ [key]: hex })}
+                        style={{ background: hex }}
+                        className={`border-ds-border2 h-6 w-6 rounded-full border ${who[key] === hex ? 'ring-ds-accent ring-2' : ''}`}
+                      />
+                    ))}
+                    <input
+                      type="color"
+                      aria-label={`Custom ${label.toLowerCase()}`}
+                      value={who[key]}
+                      onChange={(e) => edit({ [key]: e.target.value })}
+                      className="border-ds-border2 h-6 w-8 cursor-pointer rounded border bg-transparent"
+                    />
+                  </div>
+                ))}
+                <div className="flex flex-wrap gap-4">
+                  <Swatch
+                    label="Top"
+                    value={who.top ?? colors[who.topRole]}
+                    onChange={(top) => edit({ top })}
+                  />
+                  <Swatch
+                    label="Trousers"
+                    value={who.legs ?? colors.legs}
+                    onChange={(legs) => edit({ legs })}
+                  />
+                </div>
+                <label className="text-ds-text flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={who.flip}
+                    onChange={(e) => edit({ flip: e.target.checked })}
+                  />
+                  Face the other way
+                </label>
+              </>
+            )}
+          </fieldset>
+
+          <fieldset className={box}>
+            <legend className="text-ds-muted px-1 text-xs font-bold">Scene colours</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {COLOR_KEYS.map((k) => (
+                <Swatch
+                  key={k}
+                  label={COLOR_LABELS[k]}
+                  value={colors[k]}
+                  onChange={(hex) => set({ colors: { ...state.colors, [k]: hex } })}
+                />
+              ))}
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() =>
+                set({
+                  colors: {},
+                  edits: state.edits.map((e) => ({ ...e, top: undefined, legs: undefined })),
+                })
+              }
+            >
+              Reset colours
+            </Button>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  )
+}

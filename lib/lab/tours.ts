@@ -204,19 +204,19 @@ export const TOURS: Record<string, TourStepData[]> = {
   ],
   'illustration-generator': [
     {
-      target: '#topic',
-      title: 'Say what it is for',
-      body: 'Type a few words, such as "analytics dashboard" or "team onboarding". The picture is built from your words, so the same text always gives the same picture.',
+      target: '[aria-label=Scenes]',
+      title: 'Pick a scene',
+      body: 'Twelve scenes in four groups: meetings, corporate, marketing and AI.',
     },
     {
-      target: 'text:Shuffle layout',
-      title: 'Not quite right? Shuffle',
-      body: 'Shuffle keeps your words and rearranges the shapes, charts and lines. Try it a few times until one fits.',
+      target: 'text:Edit a person',
+      title: 'Change the people',
+      body: 'Click a person in the picture, then change their pose, face, hair, glasses and colours. Shuffle people gives you a new group.',
     },
     {
       target: 'text:Download SVG',
       title: 'Download or share it',
-      body: 'Save the picture as an SVG or a PNG, or copy a link that reopens this exact illustration.',
+      body: 'Save an animated SVG or a PNG still, or copy a link that reopens your scene.',
     },
   ],
 }
