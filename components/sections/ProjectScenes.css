@@ -1,0 +1,557 @@
+/* Project cover scenes. Colours come from the site tokens, so light and dark both
+   work; code panels stay dark in either. Same playing rule as every cover: one
+   pass, a loop on hover or focus, always a loop on touch screens. */
+.cv {
+  --n: 1;
+  position: absolute;
+  inset: 8px 8px 42px;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.ac:is(:hover, :focus-within) .cv {
+  --n: infinite;
+}
+@media (hover: none) {
+  .cv {
+    --n: infinite;
+  }
+}
+.cv-fit {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.cv svg {
+  overflow: hidden;
+}
+.cv-fit > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Narrow cover: a window one panel wide, showing panel A then panel B. */
+@container (max-width: 460px) {
+  .cv-fit {
+    width: min(100cqw, calc(100cqh * var(--w) / 222));
+    height: auto;
+    aspect-ratio: var(--w) / 222;
+  }
+  .cv-fit > svg {
+    width: calc(560 / var(--w) * 100%);
+    height: auto;
+  }
+  .cv .pA {
+    transform: translateX(var(--a));
+    opacity: 0;
+  }
+  .cv .pB {
+    transform: translateX(var(--b));
+  }
+}
+
+.cv text {
+  fill: var(--color-ds-text);
+  font: 12px var(--font-sans, system-ui, sans-serif);
+}
+.cv text.h {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.cv text.s {
+  font-size: 11.5px;
+}
+.cv text.mu {
+  fill: var(--color-ds-muted);
+  font-size: 11px;
+}
+.cv text.m,
+.cv text.d,
+.cv text.kw,
+.cv text.co {
+  font: 500 11.5px var(--font-mono, ui-monospace, monospace);
+}
+.cv text.d {
+  font-size: 10px;
+}
+.cv text.kw {
+  fill: #7cc4ff;
+}
+.cv text.co {
+  fill: #e5e7eb;
+}
+.cv text.big {
+  font-weight: 800;
+  font-size: 58px;
+  fill: var(--brand);
+}
+.cv text.on {
+  fill: #fff;
+}
+.cv .pn {
+  fill: var(--color-ds-bg);
+  stroke: var(--color-ds-border2);
+}
+.cv .tr {
+  fill: var(--color-ds-surface2);
+}
+.cv .ask {
+  fill: var(--color-ds-bg);
+  stroke: var(--brand);
+}
+.cv .code {
+  fill: #0d1117;
+  stroke: var(--color-ds-border2);
+}
+.cv .off {
+  fill: none;
+  stroke: #475569;
+}
+.cv .br {
+  fill: color-mix(in srgb, var(--brand) 68%, #000);
+}
+.cv .soft {
+  fill: color-mix(in srgb, var(--brand) 34%, transparent);
+}
+.cv .dz {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.cv .bad {
+  fill: color-mix(in srgb, var(--color-ds-error) 16%, transparent);
+  stroke: var(--color-ds-error);
+}
+.cv .good {
+  fill: color-mix(in srgb, var(--color-ds-success) 16%, transparent);
+  stroke: var(--color-ds-success);
+}
+.cv .ln {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv .knob {
+  fill: var(--color-ds-muted);
+}
+.cv .grow {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+/* At rest only the last technique shows. */
+.cv .seg:not(.s4) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cv .a20 {
+    animation: cv-a20 9s var(--n);
+  }
+  @keyframes cv-a20 {
+    0%,
+    20% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    25%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a25 {
+    animation: cv-a25 9s var(--n);
+  }
+  @keyframes cv-a25 {
+    0%,
+    25% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    30%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a35 {
+    animation: cv-a35 9s var(--n);
+  }
+  @keyframes cv-a35 {
+    0%,
+    35% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    40%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a40 {
+    animation: cv-a40 9s var(--n);
+  }
+  @keyframes cv-a40 {
+    0%,
+    40% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    45%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a50 {
+    animation: cv-a50 9s var(--n);
+  }
+  @keyframes cv-a50 {
+    0%,
+    50% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    55%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a55 {
+    animation: cv-a55 9s var(--n);
+  }
+  @keyframes cv-a55 {
+    0%,
+    55% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    60%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a65 {
+    animation: cv-a65 9s var(--n);
+  }
+  @keyframes cv-a65 {
+    0%,
+    65% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    70%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a70 {
+    animation: cv-a70 9s var(--n);
+  }
+  @keyframes cv-a70 {
+    0%,
+    70% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    75%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a80 {
+    animation: cv-a80 9s var(--n);
+  }
+  @keyframes cv-a80 {
+    0%,
+    80% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    85%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .a85 {
+    animation: cv-a85 9s var(--n);
+  }
+  @keyframes cv-a85 {
+    0%,
+    85% {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    90%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .cv .g25 {
+    animation: cv-g25 9s var(--n);
+  }
+  @keyframes cv-g25 {
+    0%,
+    25% {
+      transform: scaleX(0);
+    }
+    41%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  .cv .g35 {
+    animation: cv-g35 9s var(--n);
+  }
+  @keyframes cv-g35 {
+    0%,
+    35% {
+      transform: scaleX(0);
+    }
+    51%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  .cv .g40 {
+    animation: cv-g40 9s var(--n);
+  }
+  @keyframes cv-g40 {
+    0%,
+    40% {
+      transform: scaleX(0);
+    }
+    56%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  .cv .g55 {
+    animation: cv-g55 9s var(--n);
+  }
+  @keyframes cv-g55 {
+    0%,
+    55% {
+      transform: scaleX(0);
+    }
+    71%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  .cv .g65 {
+    animation: cv-g65 9s var(--n);
+  }
+  @keyframes cv-g65 {
+    0%,
+    65% {
+      transform: scaleX(0);
+    }
+    81%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  .cv .g70 {
+    animation: cv-g70 9s var(--n);
+  }
+  @keyframes cv-g70 {
+    0%,
+    70% {
+      transform: scaleX(0);
+    }
+    86%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  .cv .s0 {
+    animation: cv-s0 9s var(--n);
+  }
+  @keyframes cv-s0 {
+    2%,
+    18% {
+      opacity: 1;
+    }
+    20%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .cv .s1 {
+    animation: cv-s1 9s var(--n);
+  }
+  @keyframes cv-s1 {
+    0%,
+    20% {
+      opacity: 0;
+    }
+    22%,
+    38% {
+      opacity: 1;
+    }
+    40%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .cv .s2 {
+    animation: cv-s2 9s var(--n);
+  }
+  @keyframes cv-s2 {
+    0%,
+    40% {
+      opacity: 0;
+    }
+    42%,
+    58% {
+      opacity: 1;
+    }
+    60%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .cv .s3 {
+    animation: cv-s3 9s var(--n);
+  }
+  @keyframes cv-s3 {
+    0%,
+    60% {
+      opacity: 0;
+    }
+    62%,
+    78% {
+      opacity: 1;
+    }
+    80%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .cv .s4 {
+    animation: cv-s4 9s var(--n);
+  }
+  @keyframes cv-s4 {
+    0%,
+    80% {
+      opacity: 0;
+    }
+    82%,
+    98% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  .cv .drop {
+    animation: cv-drop 9s var(--n);
+  }
+  .cv .scrub {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: cv-scrub 9s linear var(--n);
+  }
+  .cv .spin {
+    transform-origin: 195px 108px;
+    animation: cv-spin 4.5s linear var(--n);
+  }
+  .cv text.big {
+    transform-origin: 195px 95px;
+    animation: cv-type 4.5s ease-in-out var(--n);
+  }
+  .cv .slide {
+    animation: cv-slide 4.5s linear var(--n);
+  }
+  .cv .drawp {
+    stroke-dasharray: 1;
+    animation: cv-draw 9s ease-in-out var(--n);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @container (max-width: 460px) {
+    .cv .pA {
+      animation: cv-first 9s var(--n);
+    }
+    .cv .pB {
+      animation: cv-second 9s var(--n);
+    }
+  }
+}
+
+@keyframes cv-first {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes cv-second {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  52%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes cv-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+  10%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cv-scrub {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes cv-spin {
+  50% {
+    transform: rotate(180deg) scale(0.7);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cv-type {
+  50% {
+    transform: skewX(-14deg) scale(1.15);
+  }
+}
+@keyframes cv-slide {
+  to {
+    transform: translateX(-246px);
+  }
+}
+@keyframes cv-draw {
+  0%,
+  80% {
+    stroke-dashoffset: 1;
+  }
+  96%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
