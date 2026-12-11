@@ -16,7 +16,7 @@ import { IntroVideo } from '@/components/ui/IntroVideo'
 
 const title = 'About Adesh Shukla — UI Developer'
 const description =
-  'UI developer, 6+ years — 200+ PPC landing pages for US clients, plus CSS, responsive layout, accessibility and page-speed work. Based in India, working remotely. Open to UI roles.'
+  'UI developer, 6+ years — 200+ PPC landing pages for US clients, plus responsive, accessible, fast CSS. Remote from India, open to UI roles.'
 
 export const metadata: Metadata = buildMetadata({
   title,

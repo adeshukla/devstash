@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { getAllPosts, getAllCategories, getIndexableTags } from '@/lib/markdown/blog'
+import { getAllPosts, getAllCategories } from '@/lib/markdown/blog'
 import { getAllProjects, projectPath } from '@/lib/markdown/projects'
 import { extensions } from '@/content/metadata/extensions'
 
@@ -102,28 +102,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  // Category/tag archives are real, indexable, internally-linked pages
-  // (app/(main)/blog/category/[category], app/(main)/blog/tag/[tag]) that
-  // were never listed here — crawlers could still reach them via on-page
-  // links, but leaving them out of the sitemap is a discovery gap for no
-  // reason, since both listings are already computed for the blog list page.
+  // Category archives are listed. Tag archives are noindex (they repeat the category
+  // pages), so they are left out.
   const categoryRoutes: MetadataRoute.Sitemap = getAllCategories().map(({ category }) => ({
     url: `${BASE_URL}/blog/category/${category}`,
     lastModified: newestUpdate(allPosts.filter((p) => p.category === category)),
     changeFrequency: 'weekly',
     priority: 0.5,
-  }))
-
-  // Only tags with enough posts to be a real archive (see
-  // MIN_POSTS_FOR_INDEXABLE_TAG). A single-post tag page duplicates the post
-  // it links to; those pages stay live and crawlable but are marked
-  // noindex,follow and left out of the sitemap rather than padding it with
-  // thin URLs that compete with the posts themselves.
-  const tagRoutes: MetadataRoute.Sitemap = getIndexableTags().map(({ tag }) => ({
-    url: `${BASE_URL}/blog/tag/${tag}`,
-    lastModified: newestUpdate(allPosts.filter((p) => p.tags.includes(tag))),
-    changeFrequency: 'weekly',
-    priority: 0.4,
   }))
 
   // Every /lab/* page is a real, working tool.
@@ -145,14 +130,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  return [
-    ...staticRoutes,
-    ...blogRoutes,
-    ...projectRoutes,
-    ...categoryRoutes,
-    ...tagRoutes,
-    ...labToolRoutes,
-  ]
+  return [...staticRoutes, ...blogRoutes, ...projectRoutes, ...categoryRoutes, ...labToolRoutes]
 }
 
 // Re-render daily so a post scheduled for today (future createdAt, see

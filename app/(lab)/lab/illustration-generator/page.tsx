@@ -13,7 +13,7 @@ const FAQ = [
       'No. People scenes use Open Peeps characters by Pablo Stanley with props drawn for this tool. The tech covers are drawn for this site, and charts, mockups and diagrams are drawn from what you type. There is no image-generation model.',
   },
   {
-    question: 'What can I change?',
+    question: 'What can I change in an illustration?',
     answer:
       'In people scenes: the script, each person (movement, position, size, pose, expression, hair, glasses and colours), how many people there are, the words and colours in the picture, headline, theme and size. In tech covers: the words in the drawing, its size and position, headline, second line, background, animation speed, colours, theme and size. Charts, device mockups and process diagrams take your own numbers, screenshot or steps, and every preset can be changed.',
   },

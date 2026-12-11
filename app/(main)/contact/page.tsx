@@ -13,7 +13,7 @@ import type { IconName } from '@/components/icons/Icon'
 
 const title = 'Contact Adesh Shukla — Frontend Developer'
 const description =
-  'Get in touch with Adesh Shukla about frontend roles, freelance projects, or collaboration. Based in India, working remotely with teams and clients in the US and worldwide.'
+  'Get in touch with Adesh Shukla about frontend roles, freelance projects, or collaboration. Based in India, working remotely worldwide.'
 
 export const metadata: Metadata = buildMetadata({
   title,

@@ -9,7 +9,7 @@ import { buildBreadcrumbSchema } from '@/lib/schema/builders'
 import { Breadcrumb } from '@/components/layout'
 import { BlogList } from '@/components/blog/BlogList'
 import { BlogLayout } from '@/components/blog/BlogLayout'
-import { getAllPosts, getPostsByTag, getAllTags, isTagIndexable } from '@/lib/markdown/blog'
+import { getAllPosts, getPostsByTag, getAllTags } from '@/lib/markdown/blog'
 
 // Real post titles make each archive's description unique instead of boilerplate.
 function archiveDescription(label: string, titles: string[]) {
@@ -39,10 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: desc,
     canonical: `/blog/tag/${tag}`,
     type: 'website',
-    // A one-post tag archive duplicates the post it links to, so it's kept
-    // live and crawlable for navigation but excluded from the index (and
-    // from the sitemap) — see MIN_POSTS_FOR_INDEXABLE_TAG in lib/markdown/blog.
-    noIndex: !isTagIndexable(tag),
+    // A tag archive is a slice of the category pages with no text of its own, so it
+    // stays for visitors and links but is kept out of the index and the sitemap.
+    noIndex: true,
     ogImage: buildOgImageUrl({
       title: `#${tag} — Blog`,
       description: desc,

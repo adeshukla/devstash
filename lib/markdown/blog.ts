@@ -151,18 +151,6 @@ export function getAllTags(): { tag: string; count: number }[] {
 // marked noindex,follow and dropped from the sitemap, so link equity still
 // flows through them to the posts.
 
-export const MIN_POSTS_FOR_INDEXABLE_TAG = 2
-
-/** Tags with enough posts for the archive to be worth indexing on its own. */
-export function getIndexableTags(): { tag: string; count: number }[] {
-  return getAllTags().filter(({ count }) => count >= MIN_POSTS_FOR_INDEXABLE_TAG)
-}
-
-/** Whether a single tag archive should be indexable (see above). */
-export function isTagIndexable(tag: string): boolean {
-  return getPostsByTag(tag).length >= MIN_POSTS_FOR_INDEXABLE_TAG
-}
-
 export function getFeaturedPosts(limit = 3): BlogPost[] {
   return getAllPosts()
     .filter((p) => p.featured)
