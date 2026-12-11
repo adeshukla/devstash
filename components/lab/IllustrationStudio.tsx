@@ -12,9 +12,17 @@ const CoverStudio = dynamic(() => import('./CoverStudio').then((m) => m.CoverStu
   loading: () => <p className="text-ds-muted text-sm">Loading the covers…</p>,
 })
 
+const loading = () => <p className="text-ds-muted text-sm">Loading…</p>
+const ChartStudio = dynamic(() => import('./NewStudios').then((m) => m.ChartStudio), { loading })
+const MockupStudio = dynamic(() => import('./NewStudios').then((m) => m.MockupStudio), { loading })
+const FlowStudio = dynamic(() => import('./NewStudios').then((m) => m.FlowStudio), { loading })
+
 const TABS = [
   { id: 'people' as const, label: 'People scenes' },
   { id: 'covers' as const, label: 'Tech covers' },
+  { id: 'charts' as const, label: 'Charts' },
+  { id: 'mockups' as const, label: 'Device mockups' },
+  { id: 'diagrams' as const, label: 'Process diagrams' },
 ]
 type Tab = (typeof TABS)[number]['id']
 
@@ -57,8 +65,17 @@ export function IllustrationStudio() {
   useUrlSync({}, (get) => {
     if (!SHARE_KEYS.some((k) => get(k) !== null)) return
     setShared(Object.fromEntries(SHARE_KEYS.map((k) => [k, get(k) ?? ''])))
-    if (get('tab') === 'covers') setTab('covers')
+    const wanted = TABS.find((t) => t.id === get('tab'))
+    if (wanted) setTab(wanted.id)
   })
+
+  const Studio = {
+    people: SceneStudio,
+    covers: CoverStudio,
+    charts: ChartStudio,
+    mockups: MockupStudio,
+    diagrams: FlowStudio,
+  }[tab]
 
   function change(next: Tab) {
     setShared(null)
@@ -75,11 +92,7 @@ export function IllustrationStudio() {
         prefix="art"
       />
       <div {...tabPanelProps('art', tab)}>
-        {tab === 'people' ? (
-          <SceneStudio shared={shared} siteTheme={siteTheme} />
-        ) : (
-          <CoverStudio shared={shared} siteTheme={siteTheme} />
-        )}
+        <Studio shared={shared} siteTheme={siteTheme} />
       </div>
     </div>
   )

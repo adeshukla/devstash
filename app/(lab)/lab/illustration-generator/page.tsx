@@ -10,12 +10,12 @@ const FAQ = [
   {
     question: 'Is this AI image generation?',
     answer:
-      'No. People scenes use Open Peeps characters by Pablo Stanley with props drawn for this tool. The tech covers are drawn for this site. There is no image-generation model.',
+      'No. People scenes use Open Peeps characters by Pablo Stanley with props drawn for this tool. The tech covers are drawn for this site, and charts, mockups and diagrams are drawn from what you type. There is no image-generation model.',
   },
   {
     question: 'What can I change?',
     answer:
-      'In people scenes: the script, each person (movement, position, size, pose, expression, hair, glasses and colours), how many people there are, the words and colours in the picture, headline, theme and size. In tech covers: the words in the drawing, its size and position, headline, second line, background, animation speed, colours, theme and size.',
+      'In people scenes: the script, each person (movement, position, size, pose, expression, hair, glasses and colours), how many people there are, the words and colours in the picture, headline, theme and size. In tech covers: the words in the drawing, its size and position, headline, second line, background, animation speed, colours, theme and size. Charts, device mockups and process diagrams take your own numbers, screenshot or steps, and every preset can be changed.',
   },
   {
     question: 'Can I use the pictures commercially?',
@@ -36,7 +36,7 @@ const FAQ = [
 export const metadata: Metadata = buildMetadata({
   title: 'Free Illustration Maker with SVG Scenes',
   description:
-    'Free animated illustrations: people scenes for work, marketing, AI and web pages, plus tech blog covers. Recolour and download SVG or PNG.',
+    'Free animated illustrations: people scenes, tech covers, charts, device mockups and process diagrams. Edit them and download SVG or PNG.',
   canonical: '/lab/illustration-generator',
 })
 
@@ -51,8 +51,8 @@ export default function IllustrationGeneratorPage() {
             <p className="text-ds-accent mb-4 font-mono text-sm">ILLUSTRATION GENERATOR</p>
             <h1 className={`${H1_HEADLINE}`}>Pick a scene, make it yours.</h1>
             <p className="text-ds-muted mt-4 text-lg leading-relaxed">
-              Animated scenes with people, and code and tech covers for posts. Change the people and
-              colours, then download SVG or PNG.
+              People scenes, tech covers, charts, device mockups and process diagrams. Make one
+              yours, then download SVG or PNG.
             </p>
             <LabTour slug="illustration-generator" />
           </div>
