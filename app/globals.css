@@ -1074,6 +1074,19 @@ html[data-hero-intro] .hero-ov-design {
   position: relative;
   height: 520px;
 }
+/* The surface the stack stands on */
+.deck::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -18px;
+  width: min(430px, 92%);
+  height: 46px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+  pointer-events: none;
+}
 .deck-card {
   --w: min(360px, 84vw);
   --h: 440px;
@@ -1083,7 +1096,8 @@ html[data-hero-intro] .hero-ov-design {
   width: var(--w);
   height: var(--h);
   margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
-  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+  transform: translate(var(--x, 0px), var(--y, 0px)) perspective(1100px) rotateY(var(--ry, 0deg))
+    rotate(var(--r, 0deg)) scale(var(--s, 1));
   transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
   perspective: 1400px;
   touch-action: pan-y;
@@ -1092,6 +1106,20 @@ html[data-hero-intro] .hero-ov-design {
 }
 .deck-card:not([data-top]) {
   pointer-events: none;
+}
+/* Cards further back sink into the page */
+.deck-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-ds-bg);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.deck-card:not([data-top])::after {
+  opacity: 0.38;
 }
 .deck-card[data-state='dragging'] {
   transition: none;
@@ -1111,7 +1139,23 @@ html[data-hero-intro] .hero-ov-design {
     color-mix(in srgb, var(--brand) 38%, transparent),
     color-mix(in srgb, var(--brand) 6%, transparent) 70%
   );
+  box-shadow: inset 0 3px 18px color-mix(in srgb, var(--brand) 30%, transparent);
   pointer-events: none;
+}
+/* Layers inside the card move against each other as it tilts */
+.deck-art > * {
+  scale: 1.06;
+  translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -12px);
+  transition: translate 0.3s var(--ds-ease-smooth);
+}
+.deck-face :is(h3, .deck-art + div) {
+  translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 5px);
+  transition: translate 0.3s var(--ds-ease-smooth);
+}
+@media (hover: hover) {
+  .deck-art + div > :first-child {
+    filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.4));
+  }
 }
 .deck-wob,
 .deck-inner {
@@ -1132,11 +1176,20 @@ html[data-hero-intro] .hero-ov-design {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(
-    280px circle at var(--gx, 50%) var(--gy, 30%),
-    color-mix(in srgb, var(--brand) 16%, transparent),
-    transparent 70%
-  );
+  background:
+    linear-gradient(
+        115deg,
+        transparent 38%,
+        rgb(255 255 255 / 0.1) 48%,
+        rgb(255 255 255 / 0.02) 56%,
+        transparent 62%
+      )
+      calc(50% - var(--px, 0) * 130%) 0 / 260% 100%,
+    radial-gradient(
+      300px circle at var(--gx, 50%) var(--gy, 30%),
+      color-mix(in srgb, var(--brand) 20%, transparent),
+      transparent 70%
+    );
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -1166,6 +1219,11 @@ html[data-hero-intro] .hero-ov-design {
   }
 }
 .deck-face {
+  --edge: color-mix(in srgb, var(--brand) 34%, #070a12);
+  --tint: 17%;
+  --drop: 0 44px 60px -30px rgb(0 0 0 / 0.75);
+  /* the thickness shows on the side turned away from the light */
+  --ex: calc(var(--px, 0) * -3px);
   position: absolute;
   inset: 0;
   display: flex;
@@ -1173,36 +1231,49 @@ html[data-hero-intro] .hero-ov-design {
   overflow: hidden;
   padding: 16px;
   border-radius: var(--radius-card);
-  border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--color-ds-border2));
+  border: 1px solid transparent;
   /* Each card's body is faintly its project's colour, so even the cards
-     behind read as different products, not six copies. */
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--brand) 12%, var(--color-ds-surface)),
-    var(--color-ds-surface) 55%
-  );
+     behind read as different products. The border catches light at the top. */
+  background:
+    linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--brand) var(--tint), var(--color-ds-surface)),
+        var(--color-ds-surface) 58%
+      )
+      padding-box,
+    linear-gradient(
+        158deg,
+        color-mix(in srgb, var(--brand) 55%, white),
+        color-mix(in srgb, var(--brand) 28%, var(--color-ds-border2)) 34%,
+        var(--color-ds-border2) 68%,
+        color-mix(in srgb, var(--brand) 60%, var(--color-ds-border2))
+      )
+      border-box;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.55);
-  transition:
-    box-shadow 0.5s ease,
-    border-color 0.5s ease;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    var(--ex) 1px 0 var(--edge),
+    calc(var(--ex) * 2) 2px 0 var(--edge),
+    calc(var(--ex) * 3) 3px 0 var(--edge),
+    calc(var(--ex) * 4) 4px 0 var(--edge),
+    calc(var(--ex) * 5) 5px 0 var(--edge),
+    calc(var(--ex) * 6) 6px 0 var(--edge),
+    var(--drop);
 }
 /* --brand is each project's own colour (components/icons/ProjectMark.tsx). */
 .deck-face::before {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: var(--brand);
+  inset: 0 8% auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand) 30% 70%, transparent);
 }
-/* Light cast below the card (like a lit object on a table), not a halo all
-   round it — reads as depth rather than glow. */
+/* Light cast below the top card (like a lit object on a table), not a halo. */
 .deck-card[data-top] .deck-face {
-  border-color: color-mix(in srgb, var(--brand) 50%, var(--color-ds-border2));
-  box-shadow:
-    0 30px 60px -28px rgb(0 0 0 / 0.55),
-    0 26px 50px -30px color-mix(in srgb, var(--brand) 45%, transparent);
+  --drop:
+    0 44px 60px -30px rgb(0 0 0 / 0.75),
+    0 34px 60px -32px color-mix(in srgb, var(--brand) 75%, transparent);
 }
 .deck-back {
   transform: rotateY(180deg);
@@ -1239,29 +1310,26 @@ html[data-hero-intro] .hero-ov-design {
   .deck-art *::after {
     animation: none !important;
   }
-  .deck-face,
-  .deck-card[data-top] .deck-face,
-  [data-theme='light'] .deck-face,
-  [data-theme='light'] .deck-card[data-top] .deck-face {
-    box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.45);
+  .deck .deck-card .deck-face {
+    --drop: 0 10px 16px -10px rgb(0 0 0 / 0.5);
   }
 }
 [data-theme='light'] .deck-face {
-  box-shadow: 0 24px 48px -26px rgb(15 23 42 / 0.3);
+  --edge: color-mix(in srgb, var(--brand) 38%, #cbd3e1);
+  --tint: 9%;
+  --drop: 0 34px 50px -28px rgb(15 23 42 / 0.32);
 }
-[data-theme='light'] .deck-card[data-top] .deck-face {
-  box-shadow:
-    0 24px 48px -26px rgb(15 23 42 / 0.3),
-    0 24px 46px -28px color-mix(in srgb, var(--brand) 38%, transparent);
+[data-theme='light'] .deck::after {
+  background: radial-gradient(closest-side, rgb(15 23 42 / 0.22), transparent);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) .deck-face {
-    box-shadow: 0 24px 48px -26px rgb(15 23 42 / 0.3);
+    --edge: color-mix(in srgb, var(--brand) 38%, #cbd3e1);
+    --tint: 9%;
+    --drop: 0 34px 50px -28px rgb(15 23 42 / 0.32);
   }
-  :root:not([data-theme='dark']) .deck-card[data-top] .deck-face {
-    box-shadow:
-      0 24px 48px -26px rgb(15 23 42 / 0.3),
-      0 24px 46px -28px color-mix(in srgb, var(--brand) 38%, transparent);
+  :root:not([data-theme='dark']) .deck::after {
+    background: radial-gradient(closest-side, rgb(15 23 42 / 0.22), transparent);
   }
 }
 

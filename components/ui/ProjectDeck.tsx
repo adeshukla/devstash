@@ -27,26 +27,26 @@ interface ProjectDeckProps {
   label: string
 }
 
-// [x, y, rotate, scale] per stack position. Every card stays visible — the
+// [x, y, rotate, scale, turn] per stack position; turn is the 3D rotateY. Every card stays visible — the
 // one sent to the back has to be seen landing there, or it just vanishes.
 // Decks with more cards than poses reuse the last one.
-type Pose = readonly [number, number, number, number]
+type Pose = readonly [number, number, number, number, number]
 const REST: readonly Pose[] = [
-  [0, 0, 0, 1],
-  [16, -12, 4, 0.96],
-  [-13, -22, -5, 0.92],
-  [9, -31, 3, 0.88],
-  [-7, -39, -3, 0.84],
-  [0, -46, 1, 0.8],
+  [0, 0, 0, 1, 0],
+  [28, -18, 3.5, 0.95, -12],
+  [-27, -33, -4, 0.9, 12],
+  [14, -43, 2, 0.85, -9],
+  [-10, -54, -2, 0.81, 8],
+  [0, -64, 0, 0.77, 0],
 ]
 // Fanned out while a mouse is over the deck. x is scaled down on narrow decks.
 const FAN: readonly Pose[] = [
-  [0, -12, 0, 1.03],
-  [-170, 14, -11, 0.9],
-  [170, 14, 11, 0.9],
-  [-95, -26, -6, 0.84],
-  [95, -26, 6, 0.84],
-  [0, -46, 0, 0.8],
+  [0, -14, 0, 1.04, 0],
+  [-188, 8, -5, 0.9, 32],
+  [188, 8, 5, 0.9, -32],
+  [-105, -34, -3, 0.8, 22],
+  [105, -34, 3, 0.8, -22],
+  [0, -56, 0, 0.76, 0],
 ]
 const THROW_PX = 90 // drag further than this and the card goes to the back
 const TAP_PX = 6 // moved less than this = a tap, which flips the card
@@ -106,12 +106,13 @@ export function ProjectDeck({ cards, label }: ProjectDeckProps) {
     order.forEach((ci, pos) => {
       const el = cardRefs.current[ci]
       if (!el) return
-      const [x, y, r, s] = poses[Math.min(pos, poses.length - 1)]
+      const [x, y, r, s, turn] = poses[Math.min(pos, poses.length - 1)]
       el.dataset.state = ''
       el.style.setProperty('--x', `${x * k}px`)
       el.style.setProperty('--y', `${y}px`)
       el.style.setProperty('--r', `${r}deg`)
       el.style.setProperty('--s', String(s))
+      el.style.setProperty('--ry', `${turn}deg`)
       el.style.zIndex = String(n - pos)
     })
   }, [order, fanned, n])
@@ -128,7 +129,8 @@ export function ProjectDeck({ cards, label }: ProjectDeckProps) {
       el.dataset.state = 'dragging'
       el.style.setProperty('--x', `${-out}px`)
       el.style.setProperty('--y', '-24px')
-      el.style.setProperty('--r', '-12deg')
+      el.style.setProperty('--r', '-8deg')
+      el.style.setProperty('--ry', '38deg')
       busy.current = true
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
@@ -237,7 +239,8 @@ export function ProjectDeck({ cards, label }: ProjectDeckProps) {
     el.dataset.state = 'tucking'
     el.style.setProperty('--x', `${dir * out}px`)
     el.style.setProperty('--y', '-24px')
-    el.style.setProperty('--r', `${dir * 12}deg`)
+    el.style.setProperty('--r', `${dir * 8}deg`)
+    el.style.setProperty('--ry', `${dir * -38}deg`)
     window.setTimeout(() => {
       busy.current = false
       reorder()
@@ -277,8 +280,8 @@ export function ProjectDeck({ cards, label }: ProjectDeckProps) {
     setNudging(false)
   }
 
-  // Mouse hover on the top card: a small lean toward the cursor (±5°/±6°)
-  // plus a faint highlight in the project's colour where the light "hits".
+  // Mouse hover on the top card: it leans toward the cursor, the layers inside
+  // shift against each other, and a highlight follows where the light "hits".
   // Set on .deck-wob, so it composes with the stack pose and the flip.
   function setTilt(el: HTMLDivElement, e?: PointerEvent<HTMLDivElement>) {
     const wob = el.firstElementChild as HTMLElement | null
@@ -286,13 +289,17 @@ export function ProjectDeck({ cards, label }: ProjectDeckProps) {
     if (!e) {
       wob.style.setProperty('--tx', '0deg')
       wob.style.setProperty('--ty', '0deg')
+      wob.style.setProperty('--px', '0')
+      wob.style.setProperty('--py', '0')
       return
     }
     const r = el.getBoundingClientRect()
     const px = (e.clientX - r.left) / r.width
     const py = (e.clientY - r.top) / r.height
-    wob.style.setProperty('--tx', `${(py - 0.5) * 10}deg`)
-    wob.style.setProperty('--ty', `${(0.5 - px) * 12}deg`)
+    wob.style.setProperty('--tx', `${(py - 0.5) * 14}deg`)
+    wob.style.setProperty('--px', String(px - 0.5))
+    wob.style.setProperty('--py', String(py - 0.5))
+    wob.style.setProperty('--ty', `${(0.5 - px) * 18}deg`)
     wob.style.setProperty('--gx', `${px * 100}%`)
     wob.style.setProperty('--gy', `${py * 100}%`)
   }
@@ -369,7 +376,7 @@ export function ProjectDeck({ cards, label }: ProjectDeckProps) {
         {cards.map((card, i) => {
           const pos = order.indexOf(i)
           const isTop = pos === 0
-          const [x, y, r, s] = REST[Math.min(i, REST.length - 1)]
+          const [x, y, r, s, turn] = REST[Math.min(i, REST.length - 1)]
           return (
             <div
               key={card.slug}
@@ -385,6 +392,7 @@ export function ProjectDeck({ cards, label }: ProjectDeckProps) {
                   '--y': `${y}px`,
                   '--r': `${r}deg`,
                   '--s': s,
+                  '--ry': `${turn}deg`,
                   '--brand': card.brandColor,
                   zIndex: n - i,
                 } as CSSProperties
