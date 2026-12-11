@@ -1,0 +1,249 @@
+/* Home page Lab teaser: four tools, four seconds each. Text is never faded (it
+   switches with visibility and slides), so contrast holds throughout. */
+.lt {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-ds-border);
+  border-radius: 12px;
+  background: var(--color-ds-surface2);
+}
+.lt-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--color-ds-border);
+}
+.lt-tabs li {
+  padding: 10px 4px;
+  border-bottom: 3px solid transparent;
+  color: var(--color-ds-muted);
+  font: 500 12px/1.25 var(--font-mono, monospace);
+  text-align: center;
+}
+.lt-tabs li:first-child {
+  color: var(--color-ds-text);
+  border-bottom-color: var(--color-ds-accent);
+}
+@media (max-width: 480px) {
+  .lt-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .lt .lt-scene {
+    padding: 12px;
+  }
+}
+
+/* all scenes share one cell, so the box is as tall as the tallest and never jumps */
+.lt-stage {
+  display: grid;
+}
+.lt-scene {
+  grid-area: 1 / 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  visibility: hidden;
+}
+.lt-scene:first-child {
+  visibility: visible;
+}
+.lt-scene p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.lt-line {
+  margin-top: auto;
+  color: var(--color-ds-text);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.lt-field,
+.lt-serp {
+  width: 100%;
+  border: 1px solid var(--color-ds-border2);
+  border-radius: 8px;
+  background: var(--color-ds-bg);
+  padding: 10px 12px;
+  color: var(--color-ds-text);
+  font: 500 13px/1.4 var(--font-mono, monospace);
+}
+.lt-code {
+  border-radius: 6px;
+  background: #0d1117;
+  padding: 6px 10px;
+  color: #e5e7eb;
+  font: 500 12px/1.4 var(--font-mono, monospace);
+}
+.lt-chip {
+  border: 1px solid var(--color-ds-success);
+  border-radius: 6px;
+  background: var(--color-ds-bg);
+  padding: 4px 10px;
+  color: var(--color-ds-text);
+  font: 600 12px/1.4 var(--font-mono, monospace);
+}
+.lt-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lt-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--color-ds-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.lt-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lt-steps span {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-ds-cta);
+  color: #fff;
+  font-size: 11px;
+}
+.lt-serp {
+  display: grid;
+  gap: 5px;
+}
+.lt-serp small {
+  color: var(--color-ds-muted);
+}
+.lt-serp b {
+  color: var(--color-ds-accent-strong);
+  font: 600 15px/1.3 var(--font-sans, sans-serif);
+}
+.lt-serp i {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-ds-border2);
+}
+.lt-serp i:last-child {
+  width: 62%;
+}
+.lt-shapes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.lt-shapes svg {
+  width: 90px;
+  height: 60px;
+  fill: none;
+  stroke: var(--color-ds-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.lt-blob {
+  width: 58px;
+  height: 58px;
+  border-radius: 42% 58% 63% 37% / 47% 42% 58% 53%;
+  background: var(--color-ds-accent);
+}
+.lt-ring {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--color-ds-purple);
+  background: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lt-scene,
+  .lt-scene:first-child {
+    visibility: hidden;
+    animation: lt-turn 16s step-end infinite;
+    animation-delay: calc(var(--i) * 4s);
+  }
+  .lt-tabs li,
+  .lt-tabs li:first-child {
+    color: var(--color-ds-muted);
+    border-bottom-color: transparent;
+    animation: lt-tab 16s step-end infinite;
+    animation-delay: calc(var(--i) * 4s);
+  }
+  .lt-in {
+    animation: lt-in 16s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    animation-delay: calc(var(--i) * 4s + var(--t));
+  }
+  .lt-type {
+    display: inline-block;
+    animation: lt-type 16s steps(28) infinite backwards;
+    animation-delay: calc(var(--i) * 4s + 0.2s);
+  }
+  .lt-blob {
+    animation: lt-morph 4s ease-in-out infinite alternate;
+  }
+  .lt-shapes path {
+    stroke-dasharray: 1;
+    animation: lt-draw 4s ease-in-out infinite;
+  }
+}
+
+@keyframes lt-turn {
+  0% {
+    visibility: visible;
+  }
+  25%,
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes lt-tab {
+  0% {
+    color: var(--color-ds-text);
+    border-bottom-color: var(--color-ds-accent);
+  }
+  25%,
+  100% {
+    color: var(--color-ds-muted);
+    border-bottom-color: transparent;
+  }
+}
+/* scale, not visibility: a child that sets itself visible shows through a hidden scene */
+@keyframes lt-in {
+  0% {
+    transform: translateY(8px) scale(0);
+  }
+  2.5%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes lt-type {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  7%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes lt-morph {
+  to {
+    border-radius: 63% 37% 41% 59% / 38% 61% 39% 62%;
+    transform: rotate(18deg);
+  }
+}
+@keyframes lt-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}

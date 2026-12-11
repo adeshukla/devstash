@@ -9,7 +9,7 @@ import { WhatIDoBento } from '@/components/sections/WhatIDoBento'
 import Link from 'next/link'
 import { Reveal, Button, CardTilt } from '@/components/ui'
 import { CopyEmail } from '@/components/ui/CopyEmail'
-import { LabPreview } from '@/components/lab/LabPreview'
+import { LabTeaser } from '@/components/lab/LabTeaser'
 import { siteConfig } from '@/content/metadata/site.config'
 import { Icon } from '@/components/icons/Icon'
 import { IntroVideo } from '@/components/ui/IntroVideo'
@@ -100,21 +100,21 @@ export default function HomePage() {
                 href="/lab"
                 className="group focus-visible:ring-ds-accent focus-visible:ring-offset-ds-bg block rounded-2xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                <div className="border-ds-border bg-ds-surface card-spotlight card-glow grid items-center gap-8 rounded-2xl border p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+                <div className="border-ds-border bg-ds-surface card-spotlight card-glow grid items-center gap-8 rounded-2xl border p-4 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
                   <div>
                     <p className="text-ds-accent font-mono text-sm">{'// lab'}</p>
                     <h2 className="text-ds-text mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
                       Play with what I&apos;ve built
                     </h2>
                     <p className="text-ds-muted mt-3 max-w-xl leading-relaxed">
-                      A live AI content pipeline, CSS and SVG generators, a meta tag previewer and a
-                      UTM builder — all running in your browser, no signup.
+                      An AI content pipeline, CSS and SVG generators, a meta tag previewer, a UTM
+                      builder and more. Free to use, no signup.
                     </p>
                     <span className="keycap bg-ds-cta mt-6 inline-flex min-h-12 items-center rounded-xl px-6 text-[15px] font-semibold text-white [--edge:var(--color-ds-cta-edge)]">
                       Explore the Lab →
                     </span>
                   </div>
-                  <LabPreview kind="pipeline" />
+                  <LabTeaser />
                 </div>
               </Link>
             </CardTilt>
