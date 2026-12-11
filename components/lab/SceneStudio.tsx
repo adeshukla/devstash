@@ -261,7 +261,7 @@ export function SceneStudio({
               aria-label="Download size"
               value={state.size}
               onChange={(e) => set({ size: e.target.value as SizeKey })}
-              className="border-ds-border2 bg-ds-surface2 text-ds-text rounded-lg border px-2 py-1.5 text-sm"
+              className="border-ds-border2 bg-ds-surface2 text-ds-text max-w-full min-w-0 rounded-lg border px-2 py-1.5 text-sm"
             >
               {Object.entries(SIZES).map(([key, s]) => (
                 <option key={key} value={key}>

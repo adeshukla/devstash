@@ -152,7 +152,7 @@ export function CoverStudio({
               aria-label="Download size"
               value={state.size}
               onChange={(e) => set({ size: e.target.value as SizeKey })}
-              className={field}
+              className={`${field} max-w-full min-w-0`}
             >
               {Object.entries(SIZES).map(([key, s]) => (
                 <option key={key} value={key}>
