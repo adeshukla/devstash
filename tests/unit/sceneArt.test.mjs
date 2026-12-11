@@ -37,3 +37,10 @@ test('edits survive a round trip through a share link', () => {
   const back = cleanState((k) => values[k] || null, parts)
   assert.deepEqual([back.scene, back.title, back.edits[0].top], ['launch', 'Ours', '#ff0000'])
 })
+
+test('every pose a visitor can pick can be drawn', () => {
+  for (const pose of Object.keys(parts.pose)) {
+    const svg = renderScene({ ...BLANK, edits: [{ pose }] }, parts, 'dark')
+    assert.ok(!/undefined|NaN/.test(svg), pose)
+  }
+})
