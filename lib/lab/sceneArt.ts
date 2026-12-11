@@ -4,10 +4,28 @@
 
 import { ACTS, always, run, show, spansOf, swing, wrap, type Act, type Line } from './sceneStory.ts'
 
-export { ACTS, type Act, type Line }
+import { INDUSTRY_SCENES } from './industryScenes.ts'
+import {
+  r,
+  c,
+  p,
+  tx,
+  anim,
+  bars,
+  lines,
+  board,
+  table,
+  laptop,
+  mug,
+  plant,
+  bubble,
+  check,
+  spark,
+  robot,
+  flow,
+} from './sceneProps.ts'
 
-type N = number
-type S = string
+export { ACTS, type Act, type Line }
 
 export interface Parts {
   pose: Record<string, { svg: string; box: number[] }>
@@ -192,76 +210,6 @@ const MASK = {
   ),
 }
 
-/* ---------- props ---------- */
-const r = (x: N, y: N, w: N, h: N, fill: S, rx = 12, extra = '') =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${extra}/>`
-const c = (x: N, y: N, rad: N, fill: S, extra = '') =>
-  `<circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" ${extra}/>`
-const p = (d: S, stroke: S, w = 6, fill = 'none', extra = '') =>
-  `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`
-const tx = (x: N, y: N, s: S, fill: S, size = 18, extra = '') =>
-  `<text x="${x}" y="${y}" font-family="system-ui,Segoe UI,sans-serif" font-size="${size}" font-weight="700" fill="${fill}" ${extra}>${s}</text>`
-const anim = (cls: S, delay: N, body: S) =>
-  `<g class="${cls}" style="animation-delay:${delay}s">${body}</g>`
-const bars = (x: N, y: N, hs: N[], w: N, t: Colors) =>
-  hs
-    .map((h, i) =>
-      anim(
-        'ss-grow',
-        i * 0.15,
-        r(x + i * (w + 12), y - h, w, h, i % 3 === 2 ? t.accent2 : t.accent, 5)
-      )
-    )
-    .join('')
-const lines = (x: N, y: N, ws: N[], fill: S) =>
-  ws.map((w, i) => r(x, y + i * 16, w, 8, fill, 4)).join('')
-const board = (x: N, y: N, w: N, h: N, t: Colors) =>
-  r(x, y, w, h, t.panel, 14, `stroke="${t.text}" stroke-width="4"`)
-const table = (y: N, t: Colors) =>
-  r(40, y, 880, 28, t.text, 10) + r(90, y + 28, 780, 600 - y, t.soft, 0)
-const laptop = (x: N, y: N, t: Colors) =>
-  r(x, y - 78, 122, 78, t.text, 8) +
-  c(x + 61, y - 40, 9, t.accent, 'class="ss-pulse"') +
-  r(x - 14, y, 150, 10, t.text, 5)
-const mug = (x: N, y: N, t: Colors) =>
-  r(x, y - 30, 26, 30, t.accent2, 5) + p(`M${x + 26} ${y - 24}q14 7 0 15`, t.accent2, 5)
-const plant = (x: N, y: N, t: Colors) =>
-  p(`M${x} ${y - 34}q-30 -22 -24 -56q26 12 24 56q2 -50 34 -62q4 40 -34 62`, t.accent, 5, t.accent) +
-  p(`M${x - 22} ${y - 36}h44l-8 36h-28z`, t.accent2, 4, t.accent2)
-const bubble = (x: N, y: N, w: N, h: N, fill: S, tail: boolean) =>
-  r(x, y, w, h, fill, 18) +
-  p(
-    tail ? `M${x + 34} ${y + h - 2}l-8 24 32 -24` : `M${x + w - 34} ${y + h - 2}l8 24 -32 -24`,
-    fill,
-    2,
-    fill
-  )
-const check = (x: N, y: N, t: Pick<Colors, 'accent'>) =>
-  c(x, y, 22, t.accent) + p(`M${x - 10} ${y}l7 8 13 -15`, '#fff', 5)
-const spark = (x: N, y: N, s: N, fill: S) =>
-  p(
-    `M${x} ${y - s}q${s / 5} ${s * 0.8} ${s} ${s}q${-s * 0.8} ${s / 5} ${-s} ${s}q${-s / 5} ${-s * 0.8} ${-s} ${-s}q${s * 0.8} ${-s / 5} ${s} ${-s}z`,
-    fill,
-    1,
-    fill
-  )
-const robot = (x: N, y: N, t: Colors) =>
-  anim(
-    'ss-float',
-    0,
-    p(`M${x} ${y - 92}v22`, t.text, 6) +
-      c(x, y - 100, 11, t.accent2, 'class="ss-pulse"') +
-      r(x - 76, y - 70, 152, 122, t.panel, 34, `stroke="${t.text}" stroke-width="6"`) +
-      r(x - 54, y - 44, 108, 62, t.text, 24) +
-      c(x - 24, y - 14, 11, t.accent, 'class="ss-blink"') +
-      c(x + 24, y - 14, 11, t.accent, 'class="ss-blink"') +
-      p(`M${x - 18} ${y + 30}q18 12 36 0`, t.text, 5) +
-      r(x - 96, y - 34, 18, 48, t.accent, 8) +
-      r(x + 78, y - 34, 18, 48, t.accent, 8)
-  )
-const flow = (d: S, t: Colors) =>
-  p(d, t.accent, 5, 'none', 'stroke-dasharray="10 12" class="ss-flow"')
-
 export const SCENES: Record<string, SceneDef> = {
   lesson: {
     group: 'Stories',
@@ -360,6 +308,7 @@ export const SCENES: Record<string, SceneDef> = {
       plant(880, 465, t),
     front: (t: Colors) => table(465, t) + mug(380, 465, t) + mug(590, 465, t) + laptop(450, 465, t),
   },
+  ...INDUSTRY_SCENES,
   standup: {
     group: 'Meetings',
     name: 'Daily stand-up',
@@ -840,7 +789,7 @@ export const SCENES: Record<string, SceneDef> = {
         .join(''),
   },
   support: {
-    group: 'Industries',
+    group: 'Retail and learning',
     name: 'Customer support',
     title: 'We are here to help',
     people: [
@@ -872,7 +821,7 @@ export const SCENES: Record<string, SceneDef> = {
         .join(''),
   },
   shopping: {
-    group: 'Industries',
+    group: 'Retail and learning',
     name: 'Online shopping',
     title: 'New season, in store',
     people: [
@@ -907,7 +856,7 @@ export const SCENES: Record<string, SceneDef> = {
       ),
   },
   payment: {
-    group: 'Industries',
+    group: 'Fintech',
     name: 'Payment done',
     title: 'Payment received',
     people: [
@@ -941,7 +890,7 @@ export const SCENES: Record<string, SceneDef> = {
         .join(''),
   },
   onlineclass: {
-    group: 'Industries',
+    group: 'Retail and learning',
     name: 'Online class',
     title: 'Lesson in progress',
     people: [
@@ -963,7 +912,7 @@ export const SCENES: Record<string, SceneDef> = {
       r(800, 455, 90, 93, t.soft, 14),
   },
   clinic: {
-    group: 'Industries',
+    group: 'Healthcare',
     name: 'Doctor visit',
     title: 'Appointment booked',
     people: [
@@ -994,8 +943,8 @@ export const SCENES: Record<string, SceneDef> = {
       ),
   },
   security: {
-    group: 'Industries',
-    name: 'Cybersecurity',
+    group: 'Cybersecurity',
+    name: 'Account security',
     title: 'Account protected',
     people: [
       [200, 575, 440, 'CrossedArmsWB'],
@@ -1150,7 +1099,7 @@ export const SKINS = ['#ffe0c7', '#f1c27d', '#e0a070', '#c68642', '#8d5524', '#5
 export const HAIRS = ['#17181f', '#3b2418', '#7a4a21', '#c98a3c', '#a8321f', '#8b8f99']
 
 const CSS =
-  '.ss-who{animation:ss-br 3.6s ease-in-out infinite alternate}.ss-float{animation:ss-fl 3s ease-in-out infinite alternate}.ss-pop{animation:ss-po .55s cubic-bezier(.34,1.4,.64,1) both}.ss-pulse{animation:ss-pu 1.8s ease-in-out infinite alternate}.ss-blink{animation:ss-bl 1.4s ease-in-out infinite alternate}.ss-grow{animation:ss-gr .8s ease-out both;transform-box:fill-box;transform-origin:bottom}.ss-fill{animation:ss-fi 3s ease-out infinite;transform-box:fill-box;transform-origin:left}.ss-flow{animation:ss-fw 1s linear infinite}.ss-draw{animation:ss-dr 2.4s ease-out both}.ss-fall{animation:ss-fa 4s linear infinite}.ss-mouth{animation:ss-mo .24s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes ss-mo{from{transform:scaleY(.2)}}@keyframes ss-br{to{transform:translateY(-5px)}}@keyframes ss-fl{to{transform:translateY(-12px)}}@keyframes ss-po{from{opacity:0;transform:translateY(22px)}}@keyframes ss-pu{to{opacity:.45}}@keyframes ss-bl{to{opacity:.2}}@keyframes ss-gr{from{transform:scaleY(0)}}@keyframes ss-fi{from{transform:scaleX(0)}}@keyframes ss-fw{to{stroke-dashoffset:-22}}@keyframes ss-dr{from{opacity:0}}@keyframes ss-fa{from{transform:translateY(-70px);opacity:0}15%{opacity:1}to{transform:translateY(260px);opacity:0}}@media (prefers-reduced-motion:reduce){[class^=ss-]{animation:none!important}}'
+  '.ss-spin{animation:ss-sp 5s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes ss-sp{to{transform:rotate(360deg)}}.ss-who{animation:ss-br 3.6s ease-in-out infinite alternate}.ss-float{animation:ss-fl 3s ease-in-out infinite alternate}.ss-pop{animation:ss-po .55s cubic-bezier(.34,1.4,.64,1) both}.ss-pulse{animation:ss-pu 1.8s ease-in-out infinite alternate}.ss-blink{animation:ss-bl 1.4s ease-in-out infinite alternate}.ss-grow{animation:ss-gr .8s ease-out both;transform-box:fill-box;transform-origin:bottom}.ss-fill{animation:ss-fi 3s ease-out infinite;transform-box:fill-box;transform-origin:left}.ss-flow{animation:ss-fw 1s linear infinite}.ss-draw{animation:ss-dr 2.4s ease-out both}.ss-fall{animation:ss-fa 4s linear infinite}.ss-mouth{animation:ss-mo .24s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes ss-mo{from{transform:scaleY(.2)}}@keyframes ss-br{to{transform:translateY(-5px)}}@keyframes ss-fl{to{transform:translateY(-12px)}}@keyframes ss-po{from{opacity:0;transform:translateY(22px)}}@keyframes ss-pu{to{opacity:.45}}@keyframes ss-bl{to{opacity:.2}}@keyframes ss-gr{from{transform:scaleY(0)}}@keyframes ss-fi{from{transform:scaleX(0)}}@keyframes ss-fw{to{stroke-dashoffset:-22}}@keyframes ss-dr{from{opacity:0}}@keyframes ss-fa{from{transform:translateY(-70px);opacity:0}15%{opacity:1}to{transform:translateY(260px);opacity:0}}@media (prefers-reduced-motion:reduce){[class^=ss-]{animation:none!important}}'
 
 export const MAX_PEOPLE = 6
 export const MAX_LINES = 8
@@ -1450,8 +1399,12 @@ export function renderScene(
       const layers = act?.layers ?? { mouth: false, head: false, arm: false }
       const cls = who[i].act === 'still' ? '' : ' class="ss-who"'
       const g = `<g${cls} style="animation-delay:-${i * 1.3}s"><g transform="translate(${px} ${py}) scale(${who[i].flip ? -s : s} ${s}) translate(-470 ${-(by + bh)})">${person(who[i], t, 'ss-p' + i, parts, i, layers)}</g></g>`
+      const shadow =
+        sc.tiles || py > 600
+          ? ''
+          : `<ellipse cx="${px}" cy="${py - 4}" rx="${(h * who[i].size) / 6}" ry="9" fill="${t.ink}" opacity=".14"/>`
       const pick = pickable ? ` data-person="${i}" style="cursor:grab"` : ''
-      if (!sc.tiles) return `<g${pick}>${g}</g>`
+      if (!sc.tiles) return `<g${pick}>${shadow}${g}</g>`
       const [tileX, tileY] = sc.tiles[i]
       return `<g${pick}><clipPath id="ss-tile${i}"><rect x="${tileX}" y="${tileY}" width="390" height="210" rx="14"/></clipPath>${r(tileX, tileY, 390, 210, i % 2 ? t.soft : t.panel, 14)}<g clip-path="url(#ss-tile${i})">${g}</g></g>`
     })
