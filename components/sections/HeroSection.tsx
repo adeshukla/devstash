@@ -258,7 +258,7 @@ const CODE: ReactNode[] = [
   <>
     {'      <'}
     {t('Status')}
-    {'>'}Available for frontend roles · Anywhere in India{'</'}
+    {'>'}Immediate joiner · Available for frontend roles · Anywhere in India{'</'}
     {t('Status')}
     {'>'}
   </>,
@@ -350,7 +350,7 @@ export function HeroSection() {
                   <span className="bg-ds-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
                   <span className="bg-ds-success relative inline-flex h-2 w-2 rounded-full" />
                 </span>
-                Available for frontend roles · Anywhere in India · Remote/Hybrid
+                Immediate joiner · Available for frontend roles · Remote/Hybrid in India
               </p>
 
               <h1 className="text-ds-text mt-5 mb-6 text-[clamp(36px,5.6vw,80px)] leading-[1.03] font-bold tracking-[-0.035em]">

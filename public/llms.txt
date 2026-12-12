@@ -8,10 +8,11 @@ DevStash is not a generic portfolio template — it's the working site of one de
 
 - Name: Adesh Shukla
 - Role: UI developer — React/Next.js, web performance, accessibility, workflow automation
+- Availability: immediate joiner, open to frontend roles (last working day at Chetu India: 30 November 2026)
 - [About](https://devstash.me/about)
 - [GitHub](https://github.com/adeshukla)
 - [LinkedIn](https://www.linkedin.com/in/adeshukla)
-- [Résumé (PDF)](https://devstash.me/resume-adesh-shukla.pdf): 6+ years; UI Developer and Team Lead on Chetu's Marketing Department web team (200+ PPC landing pages)
+- [Résumé (PDF)](https://devstash.me/resume-adesh-shukla.pdf): 6+ years; Senior UI Developer on Chetu's Marketing Department web team (200+ PPC landing pages; Team Lead for 4–5 months)
 
 ## Projects
 

@@ -60,13 +60,14 @@ const CATEGORY_ICONS: Record<string, IconName> = {
 
 const TIMELINE = [
   {
-    year: 'Jul 2021 – Present',
-    // Matches the payslip designation, so the site, the résumé and Chetu's own
-    // HR record all say the same thing. The Team Lead period is covered in the
-    // résumé bullets rather than in the title line.
-    role: 'UI Developer',
+    year: 'Jul 2021 – Nov 2026',
+    // Matches the designation on Chetu's employment confirmation letter
+    // (Senior UI Developer; joined 2021-07-22, last day 2026-11-30), so the site,
+    // the résumé and Chetu's own record all say the same thing. The 4–5 months
+    // as Team Lead are in the résumé bullets, not the title line.
+    role: 'Senior UI Developer',
     company: 'Chetu India Pvt. Ltd.',
-    desc: 'Building 200+ high-conversion PPC landing pages for US-based clients. Internal marketing web team.',
+    desc: 'Built 200+ high-conversion PPC landing pages for US-based clients. Internal marketing web team. Last working day: 30 November 2026.',
   },
   {
     // Company name and dates aligned to docs/resume.html, which was rebuilt
@@ -89,7 +90,7 @@ const CURRENTLY: { icon: IconName; text: string }[] = [
   { icon: 'automation', text: 'Automating workflows with n8n and local LLMs (Ollama)' },
   {
     icon: 'career',
-    text: 'Open to frontend roles · remote worldwide, or hybrid in India · immediate–20 days notice',
+    text: 'Immediate joiner · open to frontend roles · remote worldwide, or hybrid in India',
   },
   // TODO: Keep this section updated
 ]
@@ -127,9 +128,11 @@ export default function AboutPage() {
             <div>
               <p className="text-ds-accent font-mono text-sm">{'// about'}</p>
               <h1 className={`${H1_DISPLAY} mt-3`}>Hey, I&apos;m Adesh.</h1>
+
               <p className="text-ds-text mt-5 max-w-[30ch] text-[clamp(20px,2vw,28px)] leading-snug font-semibold tracking-tight">
                 Someone who checks the numbers, then builds the page.
               </p>
+
               <div className="text-ds-muted mt-6 flex max-w-[62ch] flex-col gap-4 text-base leading-relaxed sm:text-lg">
                 <p>
                   I started in accounts — a CA student, then tax compliance. UX is what pulled me
@@ -139,11 +142,13 @@ export default function AboutPage() {
                 <p>
                   6+ years on the web since. Most of it has been landing pages at volume — CSS,
                   responsive layout, keeping an older codebase alive, and fixing the accessibility
-                  and speed problems that show up once a page is actually live. Currently at Chetu
-                  India building landing pages for US clients, and building{' '}
-                  <span className="text-ds-accent-strong">DevStash</span> on the side.
+                  and speed problems that show up once a page is actually live. I was at Chetu India
+                  building landing pages for US clients until 30 November 2026. Now I&apos;m an
+                  immediate joiner, building <span className="text-ds-accent-strong">DevStash</span>{' '}
+                  while I look for my next role.
                 </p>
               </div>
+
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/projects">See my work</Button>
                 <Button href="/contact" variant="outline">
@@ -244,13 +249,6 @@ export default function AboutPage() {
                   <Reveal key={item.company} delay={i * 80} as="li" className="flex gap-6">
                     <div className="flex flex-col items-center">
                       <div className="relative mt-1.5 flex h-3 w-3 shrink-0 items-center justify-center">
-                        {/* Current role (newest first) gets the site's live-status ping */}
-                        {i === 0 && (
-                          <span
-                            aria-hidden="true"
-                            className="bg-ds-accent absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
-                          />
-                        )}
                         <div className="bg-ds-accent ring-ds-bg relative h-3 w-3 rounded-full ring-4" />
                       </div>
                       {i < TIMELINE.length - 1 && (
@@ -334,7 +332,8 @@ export default function AboutPage() {
                 Want to work together?
               </h2>
               <p className="text-ds-muted mt-3 text-lg">
-                I&apos;m open to frontend roles and freelance collabs. Drop me a line.
+                I&apos;m an immediate joiner, open to frontend roles and freelance collabs. Drop me
+                a line.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">

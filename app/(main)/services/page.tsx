@@ -136,7 +136,7 @@ const SERVICES: ServiceItem[] = [
 
 const FACTS = [
   ['Availability', 'Open now'],
-  ['Notice', 'Immediate to ~20 days'],
+  ['Notice', 'Immediate joiner'],
   ['Works', 'Remote, clients worldwide'],
   ['Pricing', 'Quoted per project'],
   ['Reply', 'Within 24 hours'],
@@ -204,7 +204,7 @@ const FAQ = [
   {
     question: 'Are you available for freelance or contract work?',
     answer:
-      'Yes. I am open to freelance and contract frontend work remotely for clients worldwide, including the US, with immediate to roughly 20 days notice.',
+      'Yes. I am open to freelance and contract frontend work remotely for clients worldwide, including the US, and I can start immediately.',
   },
   {
     question: 'How much does a project cost?',

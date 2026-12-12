@@ -29,7 +29,7 @@ import { getAllPosts, getFeaturedPosts } from '@/lib/markdown/blog'
 export const metadata: Metadata = buildMetadata({
   title: 'Adesh Shukla — Freelance UI Developer, India',
   description:
-    'Freelance UI developer in India, 6+ years. Custom websites and 200+ PPC landing pages for US clients — fast, accessible and SEO-ready. Open to work.',
+    'Freelance UI developer in India, 6+ years. Custom websites and 200+ PPC landing pages for US clients — fast, accessible and SEO-ready. Immediate joiner.',
 })
 
 export default function HomePage() {
@@ -150,8 +150,8 @@ export default function HomePage() {
               Let&apos;s build something
             </h2>
             <p className="text-ds-muted mt-3 text-lg">
-              Open to frontend roles and freelance collaborations. Have a project, a role, or just a
-              question? I&apos;d love to hear about it.
+              Immediate joiner, open to frontend roles and freelance collaborations. Have a project,
+              a role, or just a question? I&apos;d love to hear about it.
             </p>
             <p className="text-ds-muted mt-5 inline-flex items-center gap-2 font-mono text-xs">
               <span className="bg-ds-success h-2 w-2 rounded-full" aria-hidden="true" />

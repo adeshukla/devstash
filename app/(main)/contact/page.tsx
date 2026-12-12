@@ -153,7 +153,7 @@ export default function ContactPage() {
                     </span>
                   </h2>
                   <p className="text-ds-muted text-sm">
-                    Immediate to ~20 days notice. Open to contract and full-time.
+                    Immediate joiner. Open to contract and full-time.
                   </p>
                 </div>
 
