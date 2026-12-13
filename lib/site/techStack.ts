@@ -180,9 +180,11 @@ export function techMarkInner(skill: TechSkill): string {
 }
 
 /** A complete standalone SVG string for a skill, e.g. to paint into a texture. */
-export function techMarkSvg(skill: TechSkill): string {
+export function techMarkSvg(skill: TechSkill, light = false): string {
   const inner = techMarkInner(skill)
+  // Concept glyphs use a pale blue made for dark panels; on white they need a deeper ink.
+  const stroke = light ? '#1d4ed8' : skill.color
   return skill.brand
     ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${skill.color}">${inner}</svg>`
-    : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${skill.color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`
 }

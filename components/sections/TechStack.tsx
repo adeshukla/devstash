@@ -99,7 +99,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
     if (!host) return
     let cancelled = false
     let started = false
-    const marks = skills.map(techMarkSvg)
+    const marks = skills.map((s) => techMarkSvg(s, light))
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     async function start(el: HTMLDivElement) {
       started = true

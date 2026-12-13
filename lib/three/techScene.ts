@@ -159,8 +159,8 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
 
   const L = opts.light
   // Colours come from the page's design tokens, so the stage follows the theme.
-  const surface = cssColor(host, '--color-ds-surface2', '#161f2e')
-  const border = cssColor(host, '--color-ds-border2', '#2a3649')
+  const surface = L ? '#ffffff' : cssColor(host, '--color-ds-surface2', '#161f2e')
+  const border = L ? '#94a3b8' : cssColor(host, '--color-ds-border2', '#2a3649')
   const accent = new Color(cssColor(host, '--color-ds-accent', '#3b82f6'))
   const base = new Color(border)
   const bgCol = new Color(cssColor(host, '--color-ds-surface', L ? '#f1f5f9' : '#111827'))
@@ -346,7 +346,7 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
     const b = 0.35 + rnd() * 0.65
     col.set(
       L
-        ? [bgCol.r, bgCol.g, bgCol.b, 0.25 + 0.2 * (1 - b), 0.38 + 0.2 * (1 - b), 0.8]
+        ? [bgCol.r, bgCol.g, bgCol.b, 0.1 + 0.15 * (1 - b), 0.25 + 0.15 * (1 - b), 0.7]
         : [0, 0, 0, 0.55 * b, 0.7 * b, b],
       i * 6
     )
@@ -589,7 +589,7 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
       t.group.quaternion.copy(q)
       t.group.getWorldPosition(v)
       const front = MathUtils.clamp((v.z / (RAD * Math.max(c, 0.35)) + 1) / 2, 0, 1)
-      const opacity = 0.45 + 0.55 * front
+      const opacity = (L ? 0.7 : 0.45) + (L ? 0.3 : 0.55) * front
       t.face.opacity = opacity
       t.body.opacity = opacity
       t.body.color.lerp(on || hv ? accent : base, 0.2)

@@ -31,11 +31,13 @@
   position: relative;
   flex: 1;
   min-height: 400px;
-  background: radial-gradient(
-    55% 45% at 50% 38%,
-    color-mix(in srgb, var(--color-ds-accent) calc(var(--ts-glow) * 1%), transparent),
-    transparent 72%
-  );
+  background:
+    radial-gradient(circle at 1px 1px, var(--color-ds-border2) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(
+      55% 45% at 50% 38%,
+      color-mix(in srgb, var(--color-ds-accent) calc(var(--ts-glow) * 1%), transparent),
+      transparent 72%
+    );
 }
 .ts-canvas {
   position: absolute;
@@ -70,8 +72,9 @@
 }
 .ts-name {
   position: absolute;
-  top: 12px;
-  right: 16px;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   min-width: 150px;
   align-items: center;
