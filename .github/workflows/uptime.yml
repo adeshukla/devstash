@@ -6,8 +6,9 @@
 # per outage no matter how long it lasts.
 #
 # A single blip is not an outage: each URL gets 3 tries, 20 s apart.
-# To also watch www, add it to URLS below once www.devstash.me has a valid
-# certificate in Vercel; until then it would report down forever.
+# www is watched too (people copy that form). Redirects are followed, so a www
+# that redirects to the apex counts as up. www.devstash.me needs a valid
+# certificate in Vercel, or this reports it down until that is fixed.
 #
 # Note: GitHub runs `schedule` workflows only from the default branch (main),
 # so this starts working when it is released there.
@@ -27,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      URLS: 'https://devstash.me/'
+      URLS: 'https://devstash.me/ https://www.devstash.me/'
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TITLE: 'devstash.me is down'
@@ -39,7 +40,7 @@ jobs:
           for url in $URLS; do
             ok=0
             for try in 1 2 3; do
-              code=$(curl -s -o /dev/null -m 15 -w '%{http_code}' "$url" || true)
+              code=$(curl -sL -o /dev/null -m 15 -w '%{http_code}' "$url" || true)
               if [ "$code" = "200" ]; then ok=1; break; fi
               sleep 20
             done
