@@ -29,25 +29,25 @@ importers:
   .:
     dependencies:
       '@vercel/speed-insights':
-        specifier: ^2.0.0
+        specifier: 2.0.0
         version: 2.0.0(next@16.4.6(@babel/core@7.29.7)(@playwright/test@1.61.1)(@types/node@20.19.43)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
       clsx:
-        specifier: ^2.1.1
+        specifier: 2.1.1
         version: 2.1.1
       gray-matter:
-        specifier: ^4.0.3
+        specifier: 4.0.3
         version: 4.0.3
       iron-session:
-        specifier: ^8.0.4
+        specifier: 8.0.4
         version: 8.0.4
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.7)(@playwright/test@1.61.1)(@types/node@20.19.43)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       next-mdx-remote:
-        specifier: ^6.0.0
+        specifier: 6.0.0
         version: 6.0.0(@types/react@19.2.17)(react@19.2.7)
       qrcode-generator:
-        specifier: ^2.0.4
+        specifier: 2.0.4
         version: 2.0.4
       react:
         specifier: 19.2.7
@@ -56,98 +56,98 @@ importers:
         specifier: 19.2.7
         version: 19.2.7(react@19.2.7)
       rehype-pretty-code:
-        specifier: ^0.14.4
+        specifier: 0.14.4
         version: 0.14.4(shiki@4.2.0)
       rehype-slug:
-        specifier: ^6.0.0
+        specifier: 6.0.0
         version: 6.0.0
       remark-gfm:
-        specifier: ^4.0.1
+        specifier: 4.0.1
         version: 4.0.1
       resend:
-        specifier: ^6.17.2
+        specifier: 6.17.2
         version: 6.17.2
       schema-dts:
-        specifier: ^2.0.0
+        specifier: 2.0.0
         version: 2.0.0(typescript@5.9.3)
       tailwind-merge:
-        specifier: ^3.6.0
+        specifier: 3.6.0
         version: 3.6.0
       zod:
         specifier: '>=4.6.6'
         version: 4.6.7
     devDependencies:
       '@axe-core/playwright':
-        specifier: ^4.12.1
+        specifier: 4.12.1
         version: 4.12.1(playwright-core@1.61.1)
       '@lhci/cli':
-        specifier: ^0.15.1
+        specifier: 0.15.1
         version: 0.15.1
       '@mdx-js/mdx':
-        specifier: ^3.1.1
+        specifier: 3.1.1
         version: 3.1.1
       '@next/eslint-plugin-next':
-        specifier: ^16.4.3
+        specifier: 16.4.3
         version: 16.4.3(eslint@9.39.4(jiti@2.7.0))
       '@playwright/test':
-        specifier: ^1.61.1
+        specifier: 1.61.1
         version: 1.61.1
       '@tailwindcss/postcss':
-        specifier: ^4.3.3
+        specifier: 4.3.3
         version: 4.3.3
       '@types/mdx':
-        specifier: ^2.0.14
+        specifier: 2.0.14
         version: 2.0.14
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 20.19.43
         version: 20.19.43
       '@types/react':
-        specifier: ^19.2.17
+        specifier: 19.2.17
         version: 19.2.17
       '@types/react-dom':
-        specifier: ^19.2.3
+        specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.17)
       '@typescript-eslint/eslint-plugin':
-        specifier: ^8.64.0
+        specifier: 8.64.0
         version: 8.64.0(@typescript-eslint/parser@8.64.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)
       '@typescript-eslint/parser':
-        specifier: ^8.64.0
+        specifier: 8.64.0
         version: 8.64.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)
       '@zxing/library':
-        specifier: ^0.23.0
+        specifier: 0.23.0
         version: 0.23.0
       eslint:
-        specifier: ^9.39.4
+        specifier: 9.39.4
         version: 9.39.4(jiti@2.7.0)
       eslint-config-next:
         specifier: 16.4.6
         version: 16.4.6(@typescript-eslint/parser@8.64.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)
       husky:
-        specifier: ^9.1.7
+        specifier: 9.1.7
         version: 9.1.7
       jsqr:
-        specifier: ^1.4.0
+        specifier: 1.4.0
         version: 1.4.0
       lint-staged:
-        specifier: ^17.0.7
+        specifier: 17.0.8
         version: 17.0.8
       prettier:
-        specifier: ^3.9.5
+        specifier: 3.9.5
         version: 3.9.5
       prettier-plugin-tailwindcss:
-        specifier: ^0.8.1
+        specifier: 0.8.1
         version: 0.8.1(prettier@3.9.5)
       sharp:
         specifier: '>=0.35.5'
         version: 0.35.5(@types/node@20.19.43)
       tailwindcss:
-        specifier: ^4.3.3
+        specifier: 4.3.3
         version: 4.3.3
       typescript:
-        specifier: ^5.9.3
+        specifier: 5.9.3
         version: 5.9.3
       unified:
-        specifier: ^11.0.5
+        specifier: 11.0.5
         version: 11.0.5
 
 packages:
@@ -773,9 +773,6 @@ packages:
 
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
-
-  '@types/hast@3.0.4':
-    resolution: {integrity: sha512-WPs+bbQw5aCj+x6laNGWLH3wviHtoCv/P3+otBhbOhJgG8qtpdAMlTCxLtsTWA7LH1Oh/bFCHsBn0TPS5m30EQ==}
 
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
@@ -4625,10 +4622,6 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/hast@3.0.4':
-    dependencies:
-      '@types/unist': 3.0.3
-
   '@types/hast@3.0.5':
     dependencies:
       '@types/unist': 3.0.3
@@ -7615,7 +7608,7 @@ snapshots:
 
   rehype-pretty-code@0.14.4(shiki@4.2.0):
     dependencies:
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       hast-util-to-string: 3.0.1
       parse-numeric-range: 1.3.0
       rehype-parse: 9.0.1
@@ -7633,7 +7626,7 @@ snapshots:
 
   rehype-slug@6.0.0:
     dependencies:
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       github-slugger: 2.0.0
       hast-util-heading-rank: 3.0.0
       hast-util-to-string: 3.0.1

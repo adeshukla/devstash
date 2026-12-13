@@ -2,15 +2,19 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import jsQR from 'jsqr'
-import {
+// @zxing/library is CommonJS. Node 22 (CI) cannot see its names as named ESM
+// exports, Node 24 can, so take the default export and destructure it.
+import zxing from '@zxing/library'
+import { makeQr, qrSvg } from '../../lib/lab/qr.ts'
+
+const {
   MultiFormatReader,
   BarcodeFormat,
   DecodeHintType,
   BinaryBitmap,
   HybridBinarizer,
   RGBLuminanceSource,
-} from '@zxing/library'
-import { makeQr, qrSvg } from '../../lib/lab/qr.ts'
+} = zxing
 
 /**
  * Camera simulation. The shipped SVG (the exact string the Lab downloads) is rasterised, then
