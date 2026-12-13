@@ -530,7 +530,16 @@
     grid-template-columns: 1fr;
   }
   .ts-stagebox {
-    height: 600px;
+    height: auto;
+    min-height: 220px;
+  }
+  .ts-cloud {
+    min-height: 0;
+  }
+  .ts-view {
+    flex: none;
+    height: 340px;
+    min-height: 0;
   }
 }
 .ts-lg {
@@ -644,7 +653,6 @@
 
 @media (max-width: 420px) {
   .ts-stagebox {
-    height: 700px;
     padding: 10px;
   }
   .ts-pv {
