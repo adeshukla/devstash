@@ -1,0 +1,188 @@
+// Data for the About page "Tech I use" stage (components/sections/TechStack.tsx).
+//
+// Ordered by what can actually be defended in an interview, strongest first,
+// not by what looks most impressive in a list. Every `proof` line is a fact
+// that is true of THIS repo or of the Chetu work in the About page timeline —
+// nothing here is a claim about a client, a metric or a certification.
+//
+// Client-safe: no server-only imports. The Tailwind label comes from
+// lib/site/stack.ts (which reads package.json) and is passed in by the page.
+import { BRAND_COLORS, BRAND_MARKS, CONCEPT_MARKS } from './techIcons'
+
+/** What a skill adds to the illustrative sample page. */
+export type TechEffect =
+  | 'structure'
+  | 'style'
+  | 'utility'
+  | 'design'
+  | 'resp'
+  | 'a11y'
+  | 'seo'
+  | 'perf'
+  | 'test'
+  | 'fmt'
+  | 'pkg'
+  | 'vcs'
+
+export interface TechSkill {
+  name: string
+  /** Key into BRAND_MARKS (official logo) or CONCEPT_MARKS (drawn glyph). */
+  mark: string
+  brand: boolean
+  /** Brand colour for logos; the soft accent blue for drawn concept marks. */
+  color: string
+  effect: TechEffect
+  proof: string
+  group: number
+}
+
+export const TECH_GROUPS = [
+  'Interface',
+  'Accessibility & SEO',
+  'Performance',
+  'Design',
+  'Tooling',
+] as const
+
+/** One row of the build log; lights up when its effect is on. */
+export const TECH_LOG: { effect: TechEffect; name: string; text: string }[] = [
+  { effect: 'structure', name: 'structure', text: 'h1, landmarks' },
+  { effect: 'style', name: 'style', text: 'layout, colour, type' },
+  { effect: 'utility', name: 'utility', text: 'tokens as classes' },
+  { effect: 'design', name: 'design', text: 'spacing from spec' },
+  { effect: 'resp', name: 'responsive', text: '375 · 768 · 1440' },
+  { effect: 'a11y', name: 'a11y', text: 'contrast, focus' },
+  { effect: 'seo', name: 'seo', text: 'JSON-LD, sitemap' },
+  { effect: 'perf', name: 'perf', text: 'LCP / CLS / INP' },
+  { effect: 'test', name: 'playwright', text: '3 checks passed' },
+  { effect: 'fmt', name: 'prettier', text: 'on commit' },
+  { effect: 'pkg', name: 'pnpm', text: 'frozen lockfile' },
+  { effect: 'vcs', name: 'git', text: 'committed to dev' },
+]
+
+const CONCEPT = '#7fa8f8'
+
+export function buildTechSkills(tailwindLabel: string): TechSkill[] {
+  const brand = (
+    name: string,
+    mark: string,
+    effect: TechEffect,
+    proof: string,
+    group: number
+  ): TechSkill => ({ name, mark, brand: true, color: BRAND_COLORS[mark], effect, proof, group })
+  const concept = (
+    name: string,
+    mark: string,
+    effect: TechEffect,
+    proof: string,
+    group: number
+  ): TechSkill => ({ name, mark, brand: false, color: CONCEPT, effect, proof, group })
+
+  return [
+    // Interface
+    brand('HTML', 'html5', 'structure', '200+ landing pages for US clients at Chetu.', 0),
+    brand('CSS', 'css3', 'style', 'Hand-written CSS and SCSS behind those pages.', 0),
+    brand(
+      tailwindLabel,
+      'tailwindcss',
+      'utility',
+      'Runs this site; tokens live in globals.css @theme.',
+      0
+    ),
+    concept(
+      'Responsive Layout',
+      'resp',
+      'resp',
+      'Checked from 200px to 1440px in CI on every release.',
+      0
+    ),
+    concept('Design Systems', 'ds', 'design', 'DevStash’s own ds-* colour and type tokens.', 0),
+    // Accessibility & SEO
+    concept(
+      'WCAG 2.1 AA',
+      'wcag',
+      'a11y',
+      'The standard the accessibility tests on this site check against.',
+      1
+    ),
+    concept('axe-core', 'axe', 'a11y', 'Part of the pnpm qa accessibility suite here.', 1),
+    concept(
+      'Semantic HTML',
+      'sem',
+      'structure',
+      'One h1 and a logical heading order on every page.',
+      1
+    ),
+    concept('Structured Data', 'sd', 'seo', 'JSON-LD builders on every page of this site.', 1),
+    concept(
+      'Sitemaps',
+      'map',
+      'seo',
+      'Generated from content and submitted to Google and Bing.',
+      1
+    ),
+    // Performance
+    concept(
+      'Core Web Vitals',
+      'cwv',
+      'perf',
+      'Real-user data through Vercel Speed Insights on this site.',
+      2
+    ),
+    brand(
+      'Lighthouse',
+      'lighthouse',
+      'perf',
+      'First tool I open for a slow page; fixed LCP and CLS on PPC pages at Chetu.',
+      2
+    ),
+    concept('LCP / CLS / INP', 'lcp', 'perf', 'Fixed LCP and CLS on landing pages at Chetu.', 2),
+    concept(
+      'Perf Budgets',
+      'pb',
+      'perf',
+      'Motion Lab: every page held to a mobile Core Web Vitals budget.',
+      2
+    ),
+    // Design
+    brand('Figma', 'figma', 'design', 'Where the UX interest started; design-to-code handoff.', 3),
+    concept(
+      'UI/UX Design',
+      'ux',
+      'design',
+      'Tried designing in tools like Figma, then moved to building it.',
+      3
+    ),
+    concept(
+      'Design-to-Code Handoff',
+      'ho',
+      'design',
+      'Written up in the Figma-to-production blog post.',
+      3
+    ),
+    // Tooling
+    brand('Git', 'git', 'vcs', 'dev goes to staging, main goes to production.', 4),
+    brand('pnpm', 'pnpm', 'pkg', 'The only package manager this repo allows.', 4),
+    brand('Prettier', 'prettier', 'fmt', 'Runs on every commit here through lint-staged.', 4),
+    brand(
+      'Playwright',
+      'playwright',
+      'test',
+      'pnpm qa: responsive 200–1440px plus axe on this site.',
+      4
+    ),
+  ]
+}
+
+/** Inner SVG markup (24x24 viewBox) for a skill's mark. Trusted static strings. */
+export function techMarkInner(skill: TechSkill): string {
+  return skill.brand ? BRAND_MARKS[skill.mark] : CONCEPT_MARKS[skill.mark]
+}
+
+/** A complete standalone SVG string for a skill, e.g. to paint into a texture. */
+export function techMarkSvg(skill: TechSkill): string {
+  const inner = techMarkInner(skill)
+  return skill.brand
+    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${skill.color}">${inner}</svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${skill.color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`
+}

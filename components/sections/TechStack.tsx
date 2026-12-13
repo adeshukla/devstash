@@ -1,0 +1,351 @@
+'use client'
+
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import {
+  TECH_GROUPS,
+  TECH_LOG,
+  buildTechSkills,
+  techMarkInner,
+  techMarkSvg,
+  type TechEffect,
+  type TechSkill,
+} from '@/lib/site/techStack'
+import type { TechSceneHandle } from '@/lib/three/techScene'
+import './TechStack.css'
+
+/**
+ * About page "Tech I use". A 3D ring of skill tiles around a gem (loaded only
+ * when the section nears the viewport), a joystick to move it, and an
+ * illustrative sample page that shows what each skill adds to a page.
+ *
+ * The 3D box is decoration. The grouped list at the bottom is the real,
+ * accessible version of the same thing: every skill is a button, with the same
+ * hover/keep behaviour, and works with no WebGL, no JS-heavy 3D and no pointer.
+ */
+
+function Mark({ skill, className }: { skill: TechSkill; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      fill={skill.brand ? skill.color : 'none'}
+      stroke={skill.brand ? undefined : skill.color}
+      strokeWidth={skill.brand ? undefined : 1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      dangerouslySetInnerHTML={{ __html: techMarkInner(skill) }}
+    />
+  )
+}
+
+export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
+  const skills = useMemo(() => buildTechSkills(tailwindLabel), [tailwindLabel])
+  const [pinned, setPinned] = useState<ReadonlySet<number>>(() => new Set())
+  const [hover, setHover] = useState<number | null>(null)
+  const [last, setLast] = useState<number | null>(null)
+  const [noWebgl, setNoWebgl] = useState(false)
+
+  const pinnedRef = useRef(pinned)
+  const hoverRef = useRef(hover)
+  useEffect(() => {
+    pinnedRef.current = pinned
+    hoverRef.current = hover
+  }, [pinned, hover])
+
+  const toggle = useCallback((i: number) => {
+    setPinned((prev) => {
+      const next = new Set(prev)
+      if (next.has(i)) next.delete(i)
+      else next.add(i)
+      return next
+    })
+    setLast(i)
+  }, [])
+
+  // ── 3D scene: created the first time the box nears the viewport ──
+  const viewRef = useRef<HTMLDivElement>(null)
+  const sceneRef = useRef<TechSceneHandle | null>(null)
+  useEffect(() => {
+    const host = viewRef.current
+    if (!host) return
+    let cancelled = false
+    let started = false
+    const marks = skills.map(techMarkSvg)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    async function start(el: HTMLDivElement) {
+      started = true
+      const { mountTechScene } = await import('@/lib/three/techScene')
+      if (cancelled) return
+      const handle = mountTechScene({
+        host: el,
+        marks,
+        reducedMotion: reduced,
+        getPinned: () => pinnedRef.current,
+        getHover: () => hoverRef.current,
+        onHover: setHover,
+        onToggle: toggle,
+      })
+      if (!handle) setNoWebgl(true)
+      else sceneRef.current = handle
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0].isIntersecting
+        if (visible && !started) void start(host)
+        sceneRef.current?.setActive(visible)
+      },
+      { rootMargin: '200px' }
+    )
+    io.observe(host)
+    return () => {
+      cancelled = true
+      io.disconnect()
+      sceneRef.current?.dispose()
+      sceneRef.current = null
+    }
+  }, [skills, toggle])
+
+  // ── joystick: drag the knob; held position keeps the ring moving ──
+  const joyRef = useRef<HTMLDivElement>(null)
+  const joyMove = (e: PointerEvent<HTMLDivElement>) => {
+    const el = joyRef.current
+    if (!el || !el.classList.contains('is-held')) return
+    const r = el.getBoundingClientRect()
+    const max = r.width / 2 - 20
+    let dx = e.clientX - (r.left + r.width / 2)
+    let dy = e.clientY - (r.top + r.height / 2)
+    const d = Math.hypot(dx, dy)
+    if (d > max) {
+      dx *= max / d
+      dy *= max / d
+    }
+    el.style.setProperty('--jx', `${dx}px`)
+    el.style.setProperty('--jy', `${dy}px`)
+    sceneRef.current?.setInput(dx / max, dy / max)
+  }
+  const joyDown = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    e.currentTarget.classList.add('is-held')
+    joyMove(e)
+  }
+  const joyUp = () => {
+    const el = joyRef.current
+    if (!el) return
+    el.classList.remove('is-held')
+    el.style.setProperty('--jx', '0px')
+    el.style.setProperty('--jy', '0px')
+    sceneRef.current?.setInput(0, 0)
+  }
+  const joyKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const map: Record<string, [number, number]> = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+    }
+    const m = map[e.key]
+    if (!m) return
+    e.preventDefault()
+    sceneRef.current?.nudge(m[0], m[1])
+  }
+
+  // ── what the sample page shows: kept skills, plus whatever is hovered ──
+  const active = useMemo(() => {
+    const s = new Set<TechEffect>()
+    pinned.forEach((i) => s.add(skills[i].effect))
+    if (hover !== null) s.add(skills[hover].effect)
+    return s
+  }, [pinned, hover, skills])
+  const dataOn = [...active].join(' ')
+  const shown = hover ?? last
+  const hovered = hover !== null ? skills[hover] : null
+
+  return (
+    <div>
+      <p className="text-ds-muted mt-4 max-w-[78ch] text-sm leading-relaxed">
+        Spin the ring with the joystick or by dragging it, hover a mark to see what it adds to a
+        sample page, click to keep it. The sample page illustrates what each tool does; it is not a
+        claim about a real page. The list below is the same thing as plain buttons.
+      </p>
+
+      <div className="ts-grid mt-8">
+        {/* 3D box ─────────────────────────────────────────────── */}
+        <div className="ts-cloud" data-theme="dark">
+          <div ref={viewRef} className="ts-view">
+            <p className="ts-label">Drag or use the joystick · hover to preview · click to keep</p>
+            <div className="ts-name" aria-hidden="true">
+              <i style={hovered ? ({ '--c': hovered.color } as React.CSSProperties) : undefined} />
+              <span>{hovered ? hovered.name : ' '}</span>
+            </div>
+            {noWebgl && (
+              <div className="ts-fallback" aria-hidden="true">
+                {skills.map((s) => (
+                  <span key={s.name}>
+                    <Mark skill={s} />
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="ts-dock">
+            <div
+              ref={joyRef}
+              className="ts-joy"
+              role="application"
+              tabIndex={0}
+              aria-label="Joystick. Drag the knob, or use the arrow keys, to spin and tilt the ring."
+              onPointerDown={joyDown}
+              onPointerMove={joyMove}
+              onPointerUp={joyUp}
+              onPointerCancel={joyUp}
+              onKeyDown={joyKey}
+            >
+              <i />
+              <i />
+              <i />
+              <i />
+              <span className="ts-knob" />
+            </div>
+            <span className="ts-hint" aria-hidden="true">
+              joystick · arrow keys too
+            </span>
+          </div>
+        </div>
+
+        {/* Sample page window ─────────────────────────────────── */}
+        <div className="ts-mp" data-theme="dark">
+          <div className="ts-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <span>sample-page.html · illustration</span>
+          </div>
+          <div className="ts-meter">
+            <span aria-hidden="true">
+              {pinned.size} / {skills.length}
+            </span>
+            <u aria-hidden="true">
+              <b style={{ width: `${(pinned.size / skills.length) * 100}%` }} />
+            </u>
+            <button
+              type="button"
+              className="is-primary"
+              onClick={() => {
+                setPinned(new Set(skills.map((_, i) => i)))
+              }}
+            >
+              build all
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPinned(new Set())
+              }}
+            >
+              reset
+            </button>
+          </div>
+          <div className="ts-stagebox" aria-hidden="true">
+            <div
+              className="ts-pv"
+              data-on={dataOn}
+              style={active.has('resp') ? { maxWidth: 340 } : undefined}
+            >
+              <div className="ts-empty">&lt;empty /&gt; pick HTML first</div>
+              <div className="ts-real">
+                <div className="ts-head">
+                  <div>
+                    <h3>Landing page</h3>
+                    <p>One clear promise, one button, three reasons to trust it.</p>
+                  </div>
+                  <div className="ts-score">
+                    <svg viewBox="0 0 64 64">
+                      <circle className="bg" cx="32" cy="32" r="28" />
+                      <circle className="fg" cx="32" cy="32" r="28" />
+                    </svg>
+                    90
+                  </div>
+                </div>
+                <div className="ts-row">
+                  <button className="ts-btn" type="button" tabIndex={-1}>
+                    Get started
+                  </button>
+                  <div className="ts-cls">
+                    <i>rounded-full</i>
+                    <i>bg-ds-accent</i>
+                    <i>px-4 py-2</i>
+                  </div>
+                </div>
+                <ul>
+                  <li>Fast</li>
+                  <li>Accessible</li>
+                  <li>Tested</li>
+                </ul>
+              </div>
+              <div className="ts-fxrow">
+                <span className="ts-fx ts-fx-design">spacing 8 · 16 · 24</span>
+                <span className="ts-fx ts-fx-a11y">AA contrast · focus ring</span>
+                <span className="ts-fx ts-fx-seo">JSON-LD · sitemap.xml</span>
+                <span className="ts-fx ts-fx-perf">Lighthouse target ≥ 90</span>
+              </div>
+            </div>
+          </div>
+          <div className="ts-log" aria-hidden="true">
+            {TECH_LOG.map((row) => (
+              <div key={row.effect} className={active.has(row.effect) ? 'ts-lg is-on' : 'ts-lg'}>
+                <span className="ck">✓</span>
+                <b>{row.name}</b>
+                <span className="t">{row.text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* The accessible version: every skill is a real button ───────── */}
+      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {TECH_GROUPS.map((group, gi) => (
+          <div key={group} className="border-ds-border bg-ds-surface/60 rounded-card border p-5">
+            <h3 className="text-ds-muted mb-4 font-mono text-[11px] tracking-[0.08em] uppercase">
+              {group}
+            </h3>
+            <div className="flex flex-col gap-2.5">
+              {skills.map((s, i) =>
+                s.group === gi ? (
+                  <button
+                    key={s.name}
+                    type="button"
+                    className="ts-chip"
+                    style={{ '--c': s.color } as React.CSSProperties}
+                    aria-pressed={pinned.has(i)}
+                    onClick={() => toggle(i)}
+                    onMouseEnter={() => setHover(i)}
+                    onMouseLeave={() => setHover(null)}
+                    onFocus={() => setHover(i)}
+                    onBlur={() => setHover(null)}
+                  >
+                    <Mark skill={s} />
+                    {s.name}
+                  </button>
+                ) : null
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p
+        className="text-ds-muted border-ds-border2 mt-5 min-h-[22px] border-l-2 pl-3.5 text-sm"
+        aria-live="polite"
+      >
+        {shown !== null ? (
+          <>
+            <strong className="text-ds-text">{skills[shown].name}</strong> — {skills[shown].proof}
+          </>
+        ) : (
+          'Hover a skill to read where it was used.'
+        )}
+      </p>
+    </div>
+  )
+}

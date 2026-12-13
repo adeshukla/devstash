@@ -7,11 +7,12 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildIntroVideoSchema, buildPersonSchema } from '@/lib/schema/builders'
 import { siteConfig } from '@/content/metadata/site.config'
 import { stack } from '@/lib/site/stack'
-import { Badge, Button, Reveal, AboutProfileCard } from '@/components/ui'
+import { Button, Reveal, AboutProfileCard } from '@/components/ui'
 import { PageFacts } from '@/components/ui/PageFacts'
 import { getAllProjects } from '@/lib/markdown/projects'
 import { getAllPosts } from '@/lib/markdown/blog'
 import { Icon, type IconName } from '@/components/icons/Icon'
+import { TechStack } from '@/components/sections/TechStack'
 import { IntroVideo } from '@/components/ui/IntroVideo'
 
 const title = 'About Adesh Shukla — UI Developer'
@@ -27,36 +28,6 @@ export const metadata: Metadata = buildMetadata({
 })
 
 // ─── Static data ──────────────────────────────────────────────────────────────
-
-// Ordered by what can actually be defended in an interview, strongest first —
-// not by what looks most impressive in a list. A skills grid is a set of claims
-// someone will ask follow-up questions about, so anything here has to survive
-// "show me" and "why did you do it that way".
-const SKILLS: Record<string, string[]> = {
-  Interface: ['HTML', 'CSS', stack.tailwind, 'Responsive Layout', 'Design Systems'],
-  'Accessibility & SEO': [
-    'WCAG 2.1 AA',
-    'axe-core',
-    'Semantic HTML',
-    'Structured Data',
-    'Sitemaps',
-  ],
-  Performance: ['Core Web Vitals', 'Lighthouse', 'LCP / CLS / INP', 'Perf Budgets'],
-  Design: ['Figma', 'UI/UX Design', 'Design-to-Code Handoff'],
-  Tooling: ['Git', 'pnpm', 'Prettier', 'Playwright'],
-}
-
-// Reuses the site's existing drawn-icon set (same marks the /tools and
-// /resources category headers use) rather than adding new art — one icon
-// per category, not per pill, so coverage stays 100% instead of some skills
-// having a matching tech mark and others not.
-const CATEGORY_ICONS: Record<string, IconName> = {
-  Interface: 'frontend',
-  'Accessibility & SEO': 'browser',
-  Performance: 'performance',
-  Design: 'design',
-  Tooling: 'devtools',
-}
 
 const TIMELINE = [
   {
@@ -214,28 +185,9 @@ export default function AboutPage() {
               title="Tech I use"
               lede="Ordered by what I can defend in an interview, not by what looks impressive in a list."
             />
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {Object.entries(SKILLS).map(([category, items], i) => (
-                <Reveal key={category} delay={i * 60}>
-                  {/* A labelled group, not a link — so no hover state */}
-                  <div className="border-ds-border bg-ds-surface/60 rounded-card h-full border p-5">
-                    <h3 className="text-ds-text mb-4 flex items-center gap-2.5 font-semibold">
-                      <span className="bg-ds-accent/10 text-ds-accent-strong grid h-8 w-8 shrink-0 place-items-center rounded-lg">
-                        <Icon name={CATEGORY_ICONS[category]} className="h-4 w-4" />
-                      </span>
-                      {category}
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {items.map((skill) => (
-                        <Badge key={skill} variant="default">
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal>
+              <TechStack tailwindLabel={stack.tailwind} />
+            </Reveal>
           </div>
         </section>
 
