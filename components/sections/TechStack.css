@@ -58,7 +58,7 @@
   position: absolute;
   top: 18px;
   left: 20px;
-  right: 190px;
+  right: 20px;
   pointer-events: none;
   font:
     11px var(--font-mono),
@@ -563,7 +563,7 @@
   border-radius: 50%;
 }
 .ts-lg.is-on .ck {
-  color: #06281d;
+  color: var(--color-ds-bg);
   background: var(--color-ds-success);
   border-color: var(--color-ds-success);
 }

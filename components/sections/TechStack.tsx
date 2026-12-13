@@ -174,10 +174,12 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
         <div className="ts-cloud" data-theme="dark">
           <div ref={viewRef} className="ts-view">
             <p className="ts-label">Drag or use the joystick · hover to preview · click to keep</p>
-            <div className="ts-name" aria-hidden="true">
-              <i style={hovered ? ({ '--c': hovered.color } as React.CSSProperties) : undefined} />
-              <span>{hovered ? hovered.name : ' '}</span>
-            </div>
+            {hovered && (
+              <div className="ts-name" aria-hidden="true">
+                <i style={{ '--c': hovered.color } as React.CSSProperties} />
+                <span>{hovered.name}</span>
+              </div>
+            )}
             {noWebgl && (
               <div className="ts-fallback" aria-hidden="true">
                 {skills.map((s) => (
@@ -214,7 +216,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
         </div>
 
         {/* Sample page window ─────────────────────────────────── */}
-        <div className="ts-mp" data-theme="dark">
+        <div className="ts-mp">
           <div className="ts-bar" aria-hidden="true">
             <i />
             <i />
