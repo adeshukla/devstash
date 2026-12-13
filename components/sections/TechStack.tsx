@@ -1,6 +1,14 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent,
+} from 'react'
 import {
   TECH_GROUPS,
   TECH_LOG,
@@ -39,12 +47,32 @@ function Mark({ skill, className }: { skill: TechSkill; className?: string }) {
   )
 }
 
+/** The page theme is whatever --color-ds-bg resolves to (explicit toggle or system). */
+function isLightTheme() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--color-ds-bg').trim()
+  return /^#f/i.test(bg)
+}
+function subscribeTheme(cb: () => void) {
+  const mo = new MutationObserver(cb)
+  mo.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme', 'class'],
+  })
+  const mq = window.matchMedia('(prefers-color-scheme: light)')
+  mq.addEventListener('change', cb)
+  return () => {
+    mo.disconnect()
+    mq.removeEventListener('change', cb)
+  }
+}
+
 export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
   const skills = useMemo(() => buildTechSkills(tailwindLabel), [tailwindLabel])
   const [pinned, setPinned] = useState<ReadonlySet<number>>(() => new Set())
   const [hover, setHover] = useState<number | null>(null)
   const [last, setLast] = useState<number | null>(null)
   const [noWebgl, setNoWebgl] = useState(false)
+  const light = useSyncExternalStore(subscribeTheme, isLightTheme, () => false)
 
   const pinnedRef = useRef(pinned)
   const hoverRef = useRef(hover)
@@ -81,6 +109,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
         host: el,
         marks,
         reducedMotion: reduced,
+        light,
         getPinned: () => pinnedRef.current,
         getHover: () => hoverRef.current,
         onHover: setHover,
@@ -104,7 +133,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
       sceneRef.current?.dispose()
       sceneRef.current = null
     }
-  }, [skills, toggle])
+  }, [skills, toggle, light])
 
   // ── joystick: drag the knob; held position keeps the ring moving ──
   const joyRef = useRef<HTMLDivElement>(null)
@@ -171,7 +200,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
 
       <div className="ts-grid mt-8">
         {/* 3D box ─────────────────────────────────────────────── */}
-        <div className="ts-cloud" data-theme="dark">
+        <div className="ts-cloud">
           <div ref={viewRef} className="ts-view">
             <p className="ts-label">Drag or use the joystick · hover to preview · click to keep</p>
             {hovered && (

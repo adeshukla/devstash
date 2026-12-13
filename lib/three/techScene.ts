@@ -10,6 +10,7 @@
 // button in the list under it, which is the accessible version of this.
 import {
   AdditiveBlending,
+  NormalBlending,
   AmbientLight,
   Box3,
   BufferAttribute,
@@ -52,6 +53,8 @@ export interface TechSceneOptions {
   /** One standalone SVG string per tile, in order. */
   marks: string[]
   reducedMotion: boolean
+  /** Light page theme: pale environment, darker gem, stars drawn as ink instead of light. */
+  light: boolean
   /** Read every frame, so React state never has to be pushed in. */
   getPinned: () => ReadonlySet<number>
   getHover: () => number | null
@@ -154,11 +157,14 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   host.prepend(canvas)
 
-  // Colours come from the stage's own (always dark) design tokens.
+  const L = opts.light
+  // Colours come from the page's design tokens, so the stage follows the theme.
   const surface = cssColor(host, '--color-ds-surface2', '#161f2e')
   const border = cssColor(host, '--color-ds-border2', '#2a3649')
   const accent = new Color(cssColor(host, '--color-ds-accent', '#3b82f6'))
   const base = new Color(border)
+  const bgCol = new Color(cssColor(host, '--color-ds-surface', L ? '#f1f5f9' : '#111827'))
+  const blend = L ? NormalBlending : AdditiveBlending
 
   const scene = new Scene()
   const camera = new PerspectiveCamera(36, 1, 0.1, 90)
@@ -170,8 +176,8 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
   const spin = new Group()
   ring.add(spin)
 
-  scene.add(new AmbientLight(0x6f86c8, 0.7))
-  const key = new DirectionalLight(0xbcd0ff, 2.6)
+  scene.add(new AmbientLight(L ? 0xffffff : 0x6f86c8, L ? 1.1 : 0.7))
+  const key = new DirectionalLight(L ? 0xffffff : 0xbcd0ff, L ? 2.2 : 2.6)
   key.position.set(3, 5, 6)
   scene.add(key)
   const back = new PointLight(0x8b5cf6, 40, 14)
@@ -188,11 +194,11 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
   const gem = new Mesh(
     gemGeo,
     new MeshStandardMaterial({
-      color: 0x2447a8,
+      color: L ? 0x3b6fe0 : 0x2447a8,
       roughness: 0.15,
       metalness: 0.75,
-      emissive: 0x1b3fa0,
-      emissiveIntensity: 0.45,
+      emissive: L ? 0x1d4ed8 : 0x1b3fa0,
+      emissiveIntensity: L ? 0.25 : 0.45,
       flatShading: true,
     })
   )
@@ -201,17 +207,17 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
   const edgesGeo = new EdgesGeometry(gemGeo)
   const edges = new LineSegments(
     edgesGeo,
-    new LineBasicMaterial({ color: 0xc7d8ff, transparent: true, opacity: 0.85 })
+    new LineBasicMaterial({ color: L ? 0x1e3a8a : 0xc7d8ff, transparent: true, opacity: 0.85 })
   )
   edges.scale.y = 1.4
   core.add(edges)
   const heart = new Mesh(
     new OctahedronGeometry(0.42, 0),
     new MeshBasicMaterial({
-      color: 0x9dbcff,
+      color: L ? 0x93b4ff : 0x9dbcff,
       transparent: true,
       opacity: 0.85,
-      blending: AdditiveBlending,
+      blending: blend,
       depthWrite: false,
     })
   )
@@ -220,8 +226,22 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
   const gyros: { orbit: Group; speed: number }[] = []
   const beadGeo = new SphereGeometry(0.055, 12, 12)
   ;[
-    { r: 1.3, rx: 0.4, rz: 0, color: 0x7fa8f8, bead: 0xcfe0ff, speed: 1.3 },
-    { r: 1.55, rx: -0.7, rz: 0.9, color: 0xa78bfa, bead: 0xc4b5fd, speed: -0.9 },
+    {
+      r: 1.3,
+      rx: 0.4,
+      rz: 0,
+      color: L ? 0x2563eb : 0x7fa8f8,
+      bead: L ? 0x1e40af : 0xcfe0ff,
+      speed: 1.3,
+    },
+    {
+      r: 1.55,
+      rx: -0.7,
+      rz: 0.9,
+      color: L ? 0x7c3aed : 0xa78bfa,
+      bead: L ? 0x5b21b6 : 0xc4b5fd,
+      speed: -0.9,
+    },
   ].forEach((g) => {
     const holder = new Group()
     holder.rotation.set(g.rx, 0, g.rz)
@@ -254,8 +274,8 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
     new SpriteMaterial({
       map: haloTex,
       transparent: true,
-      opacity: 0.55,
-      blending: AdditiveBlending,
+      opacity: L ? 0.3 : 0.55,
+      blending: blend,
       depthWrite: false,
     })
   )
@@ -324,7 +344,12 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
     sz[i] = ZFAR + rnd() * 60
     sm[i] = 0.5 + rnd() * 1.2
     const b = 0.35 + rnd() * 0.65
-    col.set([0, 0, 0, 0.55 * b, 0.7 * b, b], i * 6)
+    col.set(
+      L
+        ? [bgCol.r, bgCol.g, bgCol.b, 0.25 + 0.2 * (1 - b), 0.38 + 0.2 * (1 - b), 0.8]
+        : [0, 0, 0, 0.55 * b, 0.7 * b, b],
+      i * 6
+    )
   }
   const starGeo = new BufferGeometry()
   starGeo.setAttribute('position', new BufferAttribute(pos, 3))
@@ -334,7 +359,7 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
     new LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      blending: AdditiveBlending,
+      blending: blend,
       depthTest: false,
       depthWrite: false,
     })
