@@ -1,0 +1,58 @@
+# Uptime watch for devstash.me.
+#
+# Designed to be quiet: the job itself never fails (a failing scheduled job
+# emails the owner on every run). Instead it keeps ONE GitHub issue per outage:
+# opened when the site goes down, closed when it is back. That is two emails
+# per outage no matter how long it lasts.
+#
+# A single blip is not an outage: each URL gets 3 tries, 20 s apart.
+# To also watch www, add it to URLS below once www.devstash.me has a valid
+# certificate in Vercel; until then it would report down forever.
+#
+# Note: GitHub runs `schedule` workflows only from the default branch (main),
+# so this starts working when it is released there.
+name: Uptime
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    name: Is devstash.me up
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URLS: 'https://devstash.me/'
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: 'devstash.me is down'
+    steps:
+      - name: Probe
+        id: probe
+        run: |
+          down=""
+          for url in $URLS; do
+            ok=0
+            for try in 1 2 3; do
+              code=$(curl -s -o /dev/null -m 15 -w '%{http_code}' "$url" || true)
+              if [ "$code" = "200" ]; then ok=1; break; fi
+              sleep 20
+            done
+            if [ "$ok" = "0" ]; then down="$down $url (HTTP $code)"; fi
+          done
+          echo "down=$down" >> "$GITHUB_OUTPUT"
+
+      - name: Open or close the outage issue
+        run: |
+          open=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          down='${{ steps.probe.outputs.down }}'
+          if [ -n "$down" ] && [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --body "Detected at $(date -u +'%Y-%m-%d %H:%M UTC') by the scheduled check from a GitHub runner. Failing:$down. Closes itself when the site answers 200 again."
+          elif [ -z "$down" ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "Back up at $(date -u +'%Y-%m-%d %H:%M UTC')."
+          fi
