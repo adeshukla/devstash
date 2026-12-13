@@ -641,3 +641,25 @@
     transition: none;
   }
 }
+
+@media (max-width: 420px) {
+  .ts-stagebox {
+    height: 700px;
+    padding: 10px;
+  }
+  .ts-pv {
+    padding: 12px;
+  }
+  .ts-head {
+    flex-wrap: wrap;
+  }
+  .ts-fx {
+    max-width: 100%;
+    white-space: normal;
+    border-radius: 12px;
+  }
+  .ts-head h3 {
+    font-size: 20px;
+    overflow-wrap: normal;
+  }
+}
