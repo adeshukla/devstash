@@ -57,7 +57,7 @@ export function AboutProfileCard() {
           <p className="text-ds-muted font-mono text-[11px] tracking-wide uppercase">
             {'// the path so far'}
           </p>
-          <ol className="mt-4 grid grid-cols-4 gap-3">
+          <ol className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5 min-[440px]:grid-cols-4 min-[440px]:gap-3">
             {STEPS.map((s, i) => {
               const now = i === STEPS.length - 1
               return (
@@ -65,7 +65,7 @@ export function AboutProfileCard() {
                   {i < STEPS.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="bg-ds-border2 absolute top-[5px] left-4 h-px w-[calc(100%-0.25rem)]"
+                      className="bg-ds-border2 absolute top-[5px] left-4 hidden h-px w-[calc(100%-0.25rem)] min-[440px]:block"
                     />
                   )}
                   <span

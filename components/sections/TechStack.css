@@ -653,6 +653,12 @@
   .ts-head {
     flex-wrap: wrap;
   }
+  .ts-pv[data-on~='style'] ul {
+    flex-direction: column;
+  }
+  .ts-pv[data-on~='style'] li {
+    padding: 8px 12px;
+  }
   .ts-fx {
     max-width: 100%;
     white-space: normal;
