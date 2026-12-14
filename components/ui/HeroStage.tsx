@@ -37,17 +37,30 @@ const afterNextPaint = (fn: () => void) => {
   }
 }
 
-// WCAG 2 relative-luminance contrast. Tokens can come back as short hex
-// (#fff) once the CSS is minified, so expand those first.
-const lum = (raw: string) => {
-  const hex = raw.length === 4 ? `#${[...raw.slice(1)].map((c) => c + c).join('')}` : raw
-  const [r, g, b] = [1, 3, 5].map((n) => {
-    const v = parseInt(hex.slice(n, n + 2), 16) / 255
+type RGB = [number, number, number]
+
+// A token can be hex, rgb(), hsl(), a name or color-mix() — e.g. after editing it
+// in DevTools. Let the browser resolve it: a probe's computed `color` is always
+// rgb()/color(srgb ...), whatever was typed.
+const toRgb = (probe: HTMLElement, value: string): RGB | null => {
+  probe.style.color = ''
+  probe.style.color = value
+  if (!probe.style.color) return null // invalid CSS colour
+  const c = getComputedStyle(probe).color
+  const n = c.match(/-?[\d.]+/g)?.map(Number)
+  if (!n || n.length < 3) return null
+  return (c.startsWith('color(') ? n.slice(0, 3).map((v) => v * 255) : n.slice(0, 3)) as RGB
+}
+
+// WCAG 2 relative-luminance contrast.
+const lum = ([r8, g8, b8]: RGB) => {
+  const [r, g, b] = [r8, g8, b8].map((c) => {
+    const v = c / 255
     return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
   })
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
-const contrast = (a: string, b: string) => {
+const contrast = (a: RGB, b: RGB) => {
   const [x, y] = [lum(a), lum(b)]
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
 }
@@ -188,7 +201,14 @@ export function HeroStage({
     }
     tabs.forEach((t) => t.addEventListener('keydown', onTabKey))
 
-    // Live contrast from the page's own colour tokens; re-measured on theme change
+    // Live contrast from the page's own colour tokens. Re-measured on theme
+    // change AND polled, so editing a token in DevTools updates the numbers
+    // (a stylesheet edit fires no DOM event to observe). Only touches the DOM
+    // when a token actually changed.
+    const probe = document.createElement('span')
+    probe.hidden = true
+    document.body.appendChild(probe)
+    let lastSig = ''
     const measure = () => {
       const css = getComputedStyle(document.documentElement)
       const tok = (n: string) => css.getPropertyValue(n).trim()
@@ -198,14 +218,19 @@ export function HeroStage({
         link: [tok('--color-ds-accent'), tok('--color-ds-bg')],
         btn: ['#ffffff', tok('--color-ds-cta')],
       }
+      const sig = JSON.stringify(pairs)
+      if (sig === lastSig) return
+      lastSig = sig
       root.querySelectorAll<HTMLElement>('[data-pair]').forEach((row) => {
-        const [fg, bg] = pairs[row.dataset.pair ?? ''] ?? []
-        if (!fg?.startsWith('#') || !bg?.startsWith('#')) return
+        const [fgRaw, bgRaw] = pairs[row.dataset.pair ?? ''] ?? []
+        const fg = fgRaw && toRgb(probe, fgRaw)
+        const bg = bgRaw && toRgb(probe, bgRaw)
+        if (!fg || !bg) return
         const r = contrast(fg, bg)
         const sw = row.querySelector<HTMLElement>('.hero-sw')
         if (sw) {
-          sw.style.color = fg
-          sw.style.background = bg
+          sw.style.color = fgRaw
+          sw.style.background = bgRaw
         }
         const ratio = row.querySelector('.hero-ratio')
         if (ratio) ratio.textContent = `${r.toFixed(1)} : 1`
@@ -226,8 +251,12 @@ export function HeroStage({
     const themeWatch = new MutationObserver(measure)
     themeWatch.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme'],
+      attributeFilter: ['data-theme', 'style'],
     })
+    // 5 custom-property reads; skipped while the tab is hidden
+    const tokenPoll = window.setInterval(() => {
+      if (!document.hidden) measure()
+    }, 400)
 
     // The words, tabs and contrast badges are already server-rendered; starting
     // them one frame late is invisible, starting them before the first paint is
@@ -259,6 +288,8 @@ export function HeroStage({
       stop()
       window.clearTimeout(resume)
       themeWatch.disconnect()
+      window.clearInterval(tokenPoll)
+      probe.remove()
       window.removeEventListener('resize', onResize)
       words.forEach((w) => w.removeEventListener('mouseenter', onWord))
       tabs.forEach((t) => {
