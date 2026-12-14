@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevStash: hi-fi directions</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:auto}
+body{font:15px/1.5 system-ui,sans-serif;background:#d9d9d6;color:#111}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+/* ===== demo chrome (neutral, not part of any direction) ===== */
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:10px 20px;background:#111;color:#fff;font:13px system-ui}
+.bar b{font-size:14px}
+.bar fieldset{border:0;display:flex;gap:4px;padding:0}
+.bar label{padding:6px 12px;border:1px solid #444;cursor:pointer;border-radius:4px}
+.bar input{position:absolute;opacity:0}
+.bar label:has(input:checked){background:#fff;color:#111;border-color:#fff}
+.bar label:has(input:focus-visible){outline:2px solid #6cf;outline-offset:2px}
+.note{max-width:1440px;margin:0 auto;padding:14px 20px;font:13px/1.5 system-ui;color:#333}
+.note b{color:#000}
+.stage{max-width:1440px;margin:0 auto}
+.pg{display:none;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+body[data-dir=a] .a,body[data-dir=b] .b,body[data-dir=c] .c,body[data-dir=d] .d{display:block}
+.pg p{max-width:62ch}
+.pg :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* ===== palettes ===== */
+body[data-dir=a][data-theme=light]{--bg:#F8FAFC;--sf:#FFFFFF;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--acc:#2563EB;--acc2:#7C3AED;--acc3:#0EA5E9}
+body[data-dir=a][data-theme=dark]{--bg:#0B0F19;--sf:#111827;--ink:#F3F4F6;--mut:#9CA3AF;--line:#1F2937;--acc:#3B82F6;--acc2:#8B5CF6;--acc3:#0EA5E9}
+body[data-dir=b][data-theme=light]{--bg:#F4EFE6;--sf:#FBF8F1;--ink:#1B1A17;--mut:#6B665A;--line:#CFC6B4;--acc:#C93A18;--acc2:#1B1A17;--acc3:#8A6D1D}
+body[data-dir=b][data-theme=dark]{--bg:#17150F;--sf:#1F1C15;--ink:#EFE8D8;--mut:#A59E8C;--line:#3A362B;--acc:#FF6A3D;--acc2:#EFE8D8;--acc3:#D9B44A}
+body[data-dir=c][data-theme=light]{--bg:#E9EEF3;--sf:#F6F9FC;--ink:#0F2A43;--mut:#4A6580;--line:#C3D0DD;--acc:#D9480F;--acc2:#0F2A43;--acc3:#1C7ED6}
+body[data-dir=c][data-theme=dark]{--bg:#0E3A5F;--sf:#124670;--ink:#E6F1FB;--mut:#9CC0DE;--line:#2C5F8A;--acc:#FFB454;--acc2:#E6F1FB;--acc3:#74C0FC}
+body[data-dir=d][data-theme=light]{--bg:#F2E8CF;--sf:#FFF8E1;--ink:#14211B;--mut:#4B5A50;--line:#14211B;--acc:#F2B705;--acc2:#1F5A3A;--acc3:#E4572E}
+body[data-dir=d][data-theme=dark]{--bg:#14211B;--sf:#1B2D25;--ink:#F2E8CF;--mut:#B9B39C;--line:#F2E8CF;--acc:#F2B705;--acc2:#2F7D52;--acc3:#E4572E}
+/* ===== shared slice bits ===== */
+.a{--fd:"DM Sans",system-ui,sans-serif;--fb:"DM Sans",system-ui,sans-serif;--fm:ui-monospace,"JetBrains Mono",Menlo,monospace}
+.b{--fd:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--fb:system-ui,"Segoe UI",sans-serif;--fm:ui-monospace,Menlo,monospace}
+.c{--fd:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--fb:system-ui,"Segoe UI",sans-serif;--fm:ui-monospace,"IBM Plex Mono",Menlo,monospace}
+.d{--fd:"Arial Black","Segoe UI Black",system-ui,sans-serif;--fb:system-ui,"Segoe UI",sans-serif;--fm:ui-monospace,Menlo,monospace}
+.pg h1,.pg h2,.pg h3{font-family:var(--fd)}
+.pg nav{display:flex;gap:22px}
+.tg{font:12px var(--fm);color:var(--mut)}
+.prose{padding:14px clamp(16px,4vw,56px);font:14px/1.5 system-ui;background:#111;color:#eee}
+.prose b{color:#fff}
+.spec{padding:40px clamp(16px,4vw,56px) 56px;border-top:1px solid var(--line);display:grid;gap:28px;background:var(--sf)}
+.spec h4{font:600 11px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.sw{display:flex;flex-wrap:wrap;gap:12px}
+.sw div{width:104px;font:11px var(--fm)}
+.sw i{display:block;height:52px;border:1px solid var(--line);margin-bottom:4px}
+.sw span{color:var(--mut)}
+.ramp{display:grid;gap:10px}
+.ramp div{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.ramp small{flex:0 0 74px;font:11px var(--fm);color:var(--mut)}
+.ruler{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.ruler div{text-align:center;font:11px var(--fm);color:var(--mut)}
+.ruler i{display:block;height:20px;background:var(--acc);margin-bottom:4px}
+.spec ul{padding-left:18px;display:grid;gap:4px;font-size:14px}
+/* ===== A: current terminal ===== */
+.a .nav{display:flex;align-items:center;gap:28px;padding:16px clamp(16px,4vw,56px);border-bottom:1px solid var(--line);background:var(--sf)}
+.a .logo{font-weight:700;letter-spacing:-.04em;font-size:19px}.a .logo i{font-style:normal;color:var(--acc);margin-right:4px}.a .logo em{font-style:normal;color:var(--acc)}
+.a .nav nav{margin-left:auto}.a .nav nav a{color:var(--mut);font-size:14px}.a .nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:6px;border:1px solid var(--ink);font:500 14px var(--fb);cursor:pointer;background:none;color:var(--ink)}
+.a .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.a .btn{transition:transform .15s,box-shadow .15s}.a .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px var(--acc)}
+.a .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding:72px clamp(16px,4vw,56px);align-items:center}
+.a .av{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}.a .av s{width:8px;height:8px;border-radius:50%;background:#10b981}
+.a h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.035em;margin:16px 0}
+.a .lede{color:var(--mut);font-size:18px;margin-bottom:24px}.a .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.a .term{font:13px/1.9 var(--fm);background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:20px;min-height:230px}
+.a .term span{display:block;opacity:0;animation:ln 9s infinite}.a .term span:nth-child(2){animation-delay:1s}.a .term span:nth-child(3){animation-delay:2s}.a .term span:nth-child(4){animation-delay:3s}
+.a .term .ok{color:#10b981}.a .term .p{color:var(--acc)}
+.a .term u{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+.a .sect{padding:8px clamp(16px,4vw,56px) 64px}.a .sect h2{font-size:26px;letter-spacing:-.02em;margin-bottom:20px}
+.a .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.a .card{display:block;background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:12px;transition:transform .2s,border-color .2s}
+.a .card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.a .cover{height:130px;border-radius:4px;background:var(--bg);border:1px dashed var(--line);display:grid;place-items:center;font:12px var(--fm);color:var(--mut);margin-bottom:12px}
+.a .card h3{font-size:17px;margin-bottom:4px}.a .card p{font-size:13px;color:var(--mut);margin-bottom:10px}.a .card .tags{display:flex;gap:8px;flex-wrap:wrap}
+/* ===== B: ledger ===== */
+.b .mast{display:flex;align-items:baseline;gap:28px;padding:18px clamp(16px,4vw,56px);border-bottom:2px solid var(--ink)}
+.b .wm{font:600 26px var(--fd);letter-spacing:-.01em}.b .date{font:12px var(--fm);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.b .mast nav{margin-left:auto}.b .mast nav a{font-size:14px;border-bottom:1px solid transparent}.b .mast nav a:hover{border-color:var(--acc);color:var(--acc)}
+.b .hero{display:grid;grid-template-columns:1.6fr 1fr;gap:64px;padding:80px clamp(16px,4vw,56px) 56px;align-items:end}
+.b h1{font-size:clamp(38px,6vw,76px);line-height:1;font-weight:500;letter-spacing:-.02em}.b h1 em{color:var(--acc);font-style:italic}
+.b dl{border-top:1px solid var(--ink)}.b dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.b dt{color:var(--mut);font:12px var(--fm);text-transform:uppercase;letter-spacing:.06em}
+.b .tick{overflow:hidden;border-block:1px solid var(--ink);background:var(--sf);padding:10px 0;font:13px var(--fm);text-transform:uppercase;letter-spacing:.1em}
+.b .belt{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:belt 30s linear infinite}
+.b .sect{padding:56px clamp(16px,4vw,56px) 72px}
+.b .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}.b h2{font-size:34px;font-weight:500}
+.b .tabs{display:flex;gap:6px}.b .tabs button{font:12px var(--fm);text-transform:uppercase;letter-spacing:.08em;padding:7px 12px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.b .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.b ol{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.b .row{position:relative;display:grid;grid-template-columns:56px 1.1fr 2fr 1fr 40px;gap:20px;align-items:baseline;padding:20px 12px;border-bottom:1px solid var(--line);overflow:hidden;cursor:pointer}
+.b .row>*{position:relative;z-index:1;transition:color .25s}
+.b .row::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.b .row:hover::before,.b .row:focus-visible::before{transform:scaleX(1)}
+.b .row:hover>*,.b .row:focus-visible>*{color:#fff}.b .row:hover .tg,.b .row:focus-visible .tg{color:#fff}
+.b .row b{font:500 12px var(--fm);color:var(--mut)}.b .row h3{font-size:26px;font-weight:500}.b .row p{font-size:14px;color:var(--mut)}.b .row .ar{transition:transform .25s,color .25s}.b .row:hover .ar{transform:translateX(6px)}
+/* ===== C: blueprint ===== */
+.c .nav{display:flex;align-items:center;gap:28px;padding:14px clamp(16px,4vw,56px);border-bottom:1px solid var(--ink);background:var(--sf)}
+.c .nav b{font:700 18px var(--fm)}.c .nav nav{margin-left:auto}.c .nav nav a{font:12px var(--fm);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}.c .nav nav a:hover{color:var(--acc)}
+.c .sheet{font:11px var(--fm);color:var(--mut);letter-spacing:.1em;border-left:1px solid var(--ink);padding-left:16px}
+.c .bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+.c .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;padding:72px clamp(16px,4vw,56px) 64px;align-items:end}
+.c .dimw{position:relative;padding-top:28px}.c .dim{position:absolute;left:0;right:0;top:8px;height:1px;background:var(--acc);transform-origin:left;animation:draw 5s ease-in-out infinite}
+.c .dim::before,.c .dim::after{content:"";position:absolute;top:-6px;width:1px;height:13px;background:var(--acc)}.c .dim::after{right:0}
+.c .dimw small{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 8px;font:11px var(--fm);color:var(--acc)}
+.c h1{font-size:clamp(38px,5.4vw,72px);line-height:.98;text-transform:uppercase;letter-spacing:-.01em;font-weight:700}
+.c .lede{margin:18px 0 24px;color:var(--mut);font-size:17px}.c .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.c .btn{border-radius:0;font:600 12px var(--fm);text-transform:uppercase;letter-spacing:.1em;padding:12px 18px}.c .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.c .btn:hover{box-shadow:4px 4px 0 var(--ink)}
+.c .tb{border:1px solid var(--ink);background:var(--sf);font:12px var(--fm)}.c .tb div{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--ink)}.c .tb div:last-child{border:0}.c .tb dt,.c .tb dd{padding:8px 12px}.c .tb dt{color:var(--mut);border-right:1px solid var(--ink)}
+.c .sect{padding:8px clamp(16px,4vw,56px) 72px}.c h2{font-size:28px;text-transform:uppercase;margin-bottom:20px}.c h2 span{font:12px var(--fm);color:var(--acc);margin-right:10px;vertical-align:middle}
+.c .plates{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
+.c .plate{position:relative;background:var(--sf);border:1px solid var(--ink);padding:18px}
+.c .plate::before,.c .plate::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--acc);transition:all .2s}
+.c .plate::before{top:-5px;left:-5px;border-right:0;border-bottom:0}.c .plate::after{bottom:-5px;right:-5px;border-left:0;border-top:0}
+.c .plate:hover::before,.c .plate:hover::after,.c .plate:focus-within::before,.c .plate:focus-within::after{width:26px;height:26px}
+.c .pn{font:11px var(--fm);color:var(--acc);letter-spacing:.1em}.c .plate h3{font-size:24px;text-transform:uppercase;margin:6px 0}.c .plate p{font-size:13px;color:var(--mut);margin-bottom:12px}
+.c summary{font:600 11px var(--fm);text-transform:uppercase;letter-spacing:.1em;cursor:pointer;padding:8px 0;border-top:1px dashed var(--ink)}
+.c details dl{font:12px var(--fm)}.c details dl div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--line)}.c details dt{color:var(--mut)}
+/* ===== D: pegboard ===== */
+.d .nav{display:flex;align-items:center;gap:20px;padding:18px clamp(16px,4vw,56px)}
+.d .logo{font:900 24px var(--fd);letter-spacing:-.04em}.d .nav nav{margin-left:auto;gap:8px}.d .nav nav a{font-weight:700;font-size:14px;padding:6px 12px;border:2px solid transparent}.d .nav nav a:hover{border-color:var(--ink);background:var(--acc)}.d .nav nav a:hover{color:#14211B}
+.d .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:12px clamp(16px,4vw,56px) 20px}
+.d .t{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px;transition:transform .15s,box-shadow .15s;color:#14211B}
+a.t:hover,button.t:hover,.t.hv:hover{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.d .big{grid-column:1/8;grid-row:span 2;background:var(--acc);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:360px}
+.d h1{font-size:clamp(32px,5vw,64px);line-height:.98;letter-spacing:-.04em;font-weight:900}
+.d .lede{font-size:17px;max-width:44ch;font-weight:600}
+.d .av{grid-column:8/13;background:var(--acc2);color:#F2E8CF;display:flex;gap:14px;align-items:center;font-weight:800;font-size:18px}
+.d .pulse{flex:0 0 14px;height:14px;border-radius:50%;background:#7CFFB2;animation:pulse 1.6s infinite}
+.d .go{grid-column:8/13;background:var(--acc3);font:900 28px var(--fd);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.d .tape{overflow:hidden;border-block:3px solid var(--ink);background:var(--ink);color:var(--bg);padding:8px 0;font:800 14px var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.d .tape .belt{display:flex;gap:40px;white-space:nowrap;width:max-content;animation:belt 22s linear infinite}
+.d .sect{padding:36px clamp(16px,4vw,56px) 72px}.d .head{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:24px}.d h2{font-size:34px;letter-spacing:-.03em;margin-right:auto}
+.d .chip{display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:13px;padding:7px 12px;border:3px solid var(--ink);cursor:pointer;background:var(--sf)}.d .chip:has(input:checked){background:var(--ink);color:var(--bg)}.d .chip:has(input:focus-visible){outline:3px solid var(--acc3);outline-offset:3px}.d .chip input{position:absolute;opacity:0}
+.d .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.d .tiles .t{display:flex;flex-direction:column;gap:10px;min-height:220px}.d .tiles .n{font:900 56px/1 var(--fd);letter-spacing:-.05em}.d .tiles h3{font-size:22px;letter-spacing:-.03em}.d .tiles p{font-size:14px;font-weight:600}
+.d .tiles .t:nth-child(1){background:var(--sf);color:var(--ink)}.d .tiles .t:nth-child(2){background:var(--acc2);color:#F2E8CF}.d .tiles .t:nth-child(3){background:var(--acc3)}.d .tiles .t:nth-child(4){background:var(--acc)}
+.d .stk{align-self:flex-start;margin-top:auto;font:800 11px var(--fm);text-transform:uppercase;border:2px solid currentColor;padding:2px 8px;transform:rotate(-3deg);animation:wig 3s ease-in-out infinite}
+/* ===== motion ===== */
+@keyframes ln{0%{opacity:0}6%,82%{opacity:1}92%,100%{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes belt{to{transform:translateX(-50%)}}
+@keyframes draw{0%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent;opacity:.6}}
+@keyframes wig{50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.a .term span{opacity:1}}
+/* ===== responsive ===== */
+@media (max-width:1000px){.a .grid,.c .plates,.d .tiles{grid-template-columns:repeat(2,1fr)}.a .hero,.b .hero,.c .hero{grid-template-columns:1fr;gap:32px}.d .big,.d .av,.d .go{grid-column:1/13}.b .row{grid-template-columns:40px 1fr 1fr 30px}.b .row .tg{display:none}}
+@media (max-width:600px){.pg nav{display:none}.a .grid,.c .plates,.d .tiles{grid-template-columns:1fr}.b .row{grid-template-columns:30px 1fr 24px}.b .row p{grid-column:2/3}.b .date,.c .sheet{display:none}.d .t{padding:16px}.a .hero,.b .hero,.c .hero{padding-top:36px}}
+</style>
+</head>
+<body data-dir="a" data-theme="light">
+<div class="bar">
+  <b>DevStash hi-fi directions</b>
+  <fieldset><legend hidden>Direction</legend>
+    <label><input type="radio" name="dir" value="a" checked>A · Terminal (current)</label>
+    <label><input type="radio" name="dir" value="b">B · Ledger</label>
+    <label><input type="radio" name="dir" value="c">C · Blueprint</label>
+    <label><input type="radio" name="dir" value="d">D · Pegboard</label>
+  </fieldset>
+  <fieldset><legend hidden>Theme</legend>
+    <label><input type="radio" name="theme" value="light" checked>Light</label>
+    <label><input type="radio" name="theme" value="dark">Dark</label>
+  </fieldset>
+</div>
+<div class="note"><b>The decision:</b> the visual language for the six wireframed pages. Settled: structure and content order from the Figma wireframes, the <code>&gt;_</code> mark, a wide 1440 container. Varied: colour, type, density, how a project is shown. Fonts here are system stacks so the file works offline; each prose line names the real font to self-host. Project names are real; descriptions for UTM, OG and Meta are paraphrased from their names and the H1 is placeholder wording.</div>
+<main class="stage" id="stage"></main>
+<div class="note"><b>Pick:</b> reply with a letter, or mix ("B's type with C's grid"). Try the working states: hover and Tab through the cards, use the filters in B and D, open a spec in C, switch light and dark, and toggle reduced motion in your OS to see the still version.</div>
+<script>
+const P=[
+ {n:'01',t:'Pare',d:'Browser-only optimizer for images, fonts and code. Nothing is uploaded.',g:['React','TypeScript','WebAssembly'],k:'Performance'},
+ {n:'02',t:'UTM Builder',d:'Build consistent, tagged campaign links.',g:['Tool'],k:'Marketing'},
+ {n:'03',t:'OG Image Maker',d:'Make the social preview image for a page.',g:['Tool'],k:'Marketing'},
+ {n:'04',t:'Meta Tag Generator',d:'Generate title, description and share tags.',g:['Tool'],k:'Marketing'}];
+const H1='I build frontend systems and the small tools around them.';
+const LEDE='React, Next.js and automation. Real projects first, writing second, one clear way to get in touch.';
+const NAV=['Projects','Services','Lab','Blog','About'].map(x=>`<a href="#!" onclick="return false">${x}</a>`).join('');
+const tg=a=>a.map(x=>`<span class="tg">${x}</span>`).join('');
+const SW=[['bg','Page'],['sf','Surface'],['ink','Text'],['mut','Muted'],['line','Line'],['acc','Accent'],['acc2','Accent 2'],['acc3','Accent 3']];
+function spec(steps,notes,ramp){return `<div class="spec">
+<div><h4>Palette (live values for the selected theme)</h4><div class="sw">${SW.map(s=>`<div><i style="background:var(--${s[0]})"></i>${s[1]}<br><span data-v="${s[0]}"></span></div>`).join('')}</div></div>
+<div><h4>Type ramp</h4><div class="ramp">${ramp.map(r=>`<div><small>${r[0]}</small><span style="${r[2]}">${r[1]}</span></div>`).join('')}</div></div>
+<div><h4>Spacing rhythm (px)</h4><div class="ruler">${steps.map(s=>`<div><i style="width:${s}px"></i>${s}</div>`).join('')}</div></div>
+<div><h4>Working states and motion</h4><ul>${notes.map(n=>`<li>${n}</li>`).join('')}</ul></div></div>`}
+const prose=(h,t)=>`<div class="prose"><b>${h}</b> ${t}</div>`;
+const A=()=>`<div class="pg a">${prose('A · Terminal (the incumbent).','Believes a developer site should look like the tools developers trust: dark navy, one blue accent, DM Sans, a terminal as the hero visual. Risk: it is the look half of all developer portfolios share, so it is competent and forgettable.')}
+<header class="nav"><b class="logo"><i>&gt;_</i><em>Dev</em>Stash</b><nav>${NAV}</nav><a class="btn pri" href="#!" onclick="return false">Get in touch</a></header>
+<section class="hero"><div><p class="av"><s></s>Available for frontend roles · Remote / Hybrid</p><h1>${H1}</h1><p class="lede">${LEDE}</p><div class="ctas"><a class="btn pri" href="#!" onclick="return false">View projects</a><a class="btn" href="#!" onclick="return false">Get in touch</a></div></div>
+<div class="term" aria-hidden="true"><span><i class="p">$</i> pare ./my-site</span><span class="ok">✓ images → AVIF, WebP</span><span class="ok">✓ fonts subset, unicode-range set</span><span class="ok">✓ layout check: clean. Download ready<u></u></span></div></section>
+<section class="sect"><h2>Selected projects</h2><div class="grid">${P.map(p=>`<a class="card" href="#!" onclick="return false"><div class="cover">${p.t} cover</div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${tg(p.g)}</div></a>`).join('')}</div></section>
+${spec([4,8,16,24,32,48,64],['Cards lift 3px and take the accent border on hover and keyboard focus.','Buttons lift 1px with an accent glow.','Terminal lines type in and loop; caret blinks. Both stop under reduced motion.'],[['Display','Frontend systems',"font:700 48px/1 var(--fd);letter-spacing:-.035em"],['Heading','Selected projects',"font:700 26px var(--fd);letter-spacing:-.02em"],['Body','Real projects first, writing second.',"font:400 16px var(--fb)"],['Label','AVAILABLE · REMOTE',"font:500 12px var(--fb);letter-spacing:.08em"],['Mono','pare ./my-site',"font:13px var(--fm)"]])}</div>`;
+const B=()=>`<div class="pg b">${prose('B · Ledger.','Believes the site is a catalogue of work, so show it as an index: warm paper, ink-black type, one vermilion rule, a serif for display (final: Newsreader or Source Serif 4, self-hosted) and rows instead of cards. Risk: editorial and calm, so it reads slower than a card grid, and dense rows need care on a phone.')}
+<header class="mast"><b class="wm">DevStash</b><span class="date">Index of work · Ghaziabad, India</span><nav>${NAV}</nav></header>
+<section class="hero"><h1>${H1.replace('and the small','<em>and the small')}</em></h1><dl><div><dt>Status</dt><dd>Available · Remote / Hybrid</dd></div><div><dt>Focus</dt><dd>React, Next.js, automation</dd></div><div><dt>Index</dt><dd>14 projects</dd></div></dl></section>
+<div class="tick" aria-hidden="true"><div class="belt">${'<span>Pare</span><span>UTM Builder</span><span>OG Image Maker</span><span>Meta Tag Generator</span><span>QR Code Generator</span><span>Motion Lab</span>'.repeat(4)}</div></div>
+<section class="sect"><div class="head"><h2>Index of projects</h2><div class="tabs">${['All','Performance','Marketing'].map((x,i)=>`<button data-f="${x}" aria-pressed="${i===0}">${x}</button>`).join('')}</div></div>
+<ol>${P.map(p=>`<li class="row" data-k="${p.k}" tabindex="0"><b>${p.n}</b><h3>${p.t}</h3><p>${p.d}</p><span class="tg">${p.g.join(' · ')}</span><span class="ar">→</span></li>`).join('')}</ol></section>
+${spec([6,12,24,36,48,72,96],['Rows fill with the accent from the left on hover and focus; arrow slides 6px.','Filter tabs hide rows live (try Marketing).','Ticker of project names scrolls slowly; it stops under reduced motion.'],[['Display','Frontend systems',"font:500 64px/1 var(--fd);letter-spacing:-.02em"],['Heading','Index of projects',"font:500 34px var(--fd)"],['Body','Real projects first, writing second.',"font:400 16px var(--fb)"],['Label','STATUS · INDEX',"font:500 12px var(--fm);letter-spacing:.06em"],['Mono','01  Pare',"font:13px var(--fm)"]])}</div>`;
+const C=()=>`<div class="pg c">${prose('C · Blueprint.','Believes engineering work deserves the language of engineering drawings: pale drafting paper with a fine grid, deep ink blue, one safety orange, dimension lines, a title block, and projects as numbered parts (final: IBM Plex Sans Condensed + Plex Mono). Dark mode becomes true blueprint blue. Risk: strong concept; the title-block and part-number device can feel gimmicky if overdone beyond the hero and cards.')}
+<header class="nav"><b>&gt;_ DevStash</b><span class="sheet">SHEET 01 / 06 · HOME</span><nav>${NAV}</nav></header>
+<div class="bg"><section class="hero"><div><div class="dimw"><div class="dim"></div><small>FRONTEND · SYSTEMS · TOOLS</small><h1>${H1}</h1></div><p class="lede">${LEDE}</p><div class="ctas"><a class="btn pri" href="#!" onclick="return false">View projects</a><a class="btn" href="#!" onclick="return false">Get in touch</a></div></div>
+<dl class="tb"><div><dt>PROJECT</dt><dd>DevStash</dd></div><div><dt>DRAWN BY</dt><dd>Adesh Shukla</dd></div><div><dt>STATUS</dt><dd>Available</dd></div><div><dt>WORK MODE</dt><dd>Remote / Hybrid</dd></div><div><dt>PARTS LISTED</dt><dd>14</dd></div></dl></section></div>
+<section class="sect"><h2><span>02</span>Parts list</h2><div class="plates">${P.map(p=>`<article class="plate"><span class="pn">DS-${p.n.padStart(3,'0')}</span><h3>${p.t}</h3><p>${p.d}</p><details><summary>Spec</summary><dl><div><dt>Type</dt><dd>${p.k}</dd></div><div><dt>Runs</dt><dd>In browser</dd></div><div><dt>Stack</dt><dd>${p.g.join(', ')}</dd></div></dl></details></article>`).join('')}</div></section>
+${spec([4,8,16,24,32,48,64],['Plates grow their corner brackets on hover and focus.','"Spec" opens a key-value table (native details, keyboard works).','The dimension line above the H1 draws itself on a loop; stills under reduced motion.'],[['Display','FRONTEND SYSTEMS',"font:700 48px/1 var(--fd);text-transform:uppercase"],['Heading','PARTS LIST',"font:700 28px var(--fd);text-transform:uppercase"],['Body','Real projects first, writing second.',"font:400 16px var(--fb)"],['Label','SHEET 01 / 06',"font:600 12px var(--fm);letter-spacing:.1em"],['Mono','DS-001  Pare',"font:13px var(--fm)"]])}</div>`;
+const D=()=>`<div class="pg d">${prose('D · Pegboard.','Believes a stash is a workshop: solid colour blocks like labelled bins on a pegboard, thick ink borders, hard offset shadows that press flat on hover, and loud heavy type (final: Bricolage Grotesque or Familjen Grotesk, self-hosted). Risk: the loudest option; it reads as playful, so it suits freelance and tool work better than a conservative hiring audience, and the colour discipline must hold.')}
+<header class="nav"><b class="logo">&gt;_ DevStash</b><nav>${NAV}</nav></header>
+<section class="bento"><div class="t big"><h1>${H1}</h1><p class="lede">${LEDE}</p></div><div class="t av"><s class="pulse"></s>Available for frontend roles. Remote / Hybrid.</div><a class="t go" href="#!" onclick="return false"><span>View projects</span><span>→</span></a></section>
+<div class="tape" aria-hidden="true"><div class="belt">${'<span>React</span><span>Next.js</span><span>TypeScript</span><span>Automation</span><span>WebAssembly</span><span>Tools</span>'.repeat(4)}</div></div>
+<section class="sect"><div class="head"><h2>Selected projects</h2>${['Performance','Marketing'].map(x=>`<label class="chip"><input type="checkbox" data-k="${x}" checked>${x}</label>`).join('')}</div>
+<div class="tiles">${P.map(p=>`<a class="t" data-k="${p.k}" href="#!" onclick="return false"><span class="n">${p.n}</span><h3>${p.t}</h3><p>${p.d}</p><span class="stk">${p.k}</span></a>`).join('')}</div></section>
+${spec([8,16,24,40,64,96],['Tiles press flat (shadow collapses, 6px shift) on hover and focus.','Filter chips are real checkboxes: untick Marketing and three tiles leave.','Availability dot pulses; tape scrolls; sticker wobbles. All stop under reduced motion.'],[['Display','Frontend systems',"font:900 56px/1 var(--fd);letter-spacing:-.04em"],['Heading','Selected projects',"font:900 34px var(--fd);letter-spacing:-.03em"],['Body','Real projects first, writing second.',"font:600 16px var(--fb)"],['Label','AVAILABLE NOW',"font:800 12px var(--fm);letter-spacing:.08em"],['Mono','01  Pare',"font:13px var(--fm)"]])}</div>`;
+const stage=document.getElementById('stage');
+stage.innerHTML=A()+B()+C()+D();
+function hex(){const cs=getComputedStyle(document.body);document.querySelectorAll('[data-v]').forEach(e=>e.textContent=cs.getPropertyValue('--'+e.dataset.v).trim().toUpperCase())}
+document.querySelectorAll('input[name=dir],input[name=theme]').forEach(i=>i.addEventListener('change',()=>{document.body.dataset[i.name==='dir'?'dir':'theme']=i.value;hex()}));
+hex();
+document.querySelectorAll('.b .tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.b .tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.b .row').forEach(r=>r.hidden=!(b.dataset.f==='All'||r.dataset.k===b.dataset.f))}));
+document.querySelectorAll('.d .chip input').forEach(c=>c.addEventListener('change',()=>{document.querySelectorAll('.d .tiles .t').forEach(t=>{const on=document.querySelector(`.d .chip input[data-k="${t.dataset.k}"]`).checked;t.hidden=!on})}));
+</script>
+</body>
+</html>
