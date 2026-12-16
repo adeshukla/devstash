@@ -84,7 +84,7 @@ export function Footer() {
         className="from-ds-accent/40 via-ds-purple/40 absolute inset-x-0 top-0 h-px bg-gradient-to-r to-transparent"
       />
 
-      <div className="max-w-site mx-auto px-4 py-20 sm:px-6">
+      <div className="max-w-site mx-auto px-4 pt-20 pb-8 sm:px-6">
         {/* Top row */}
         <div className="flex flex-col gap-10 md:grid md:grid-cols-[1.1fr_1fr_0.8fr] md:items-start md:gap-x-12 lg:gap-x-16">
           {/* Brand */}

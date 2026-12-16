@@ -1,4 +1,5 @@
 import { FaqSection } from '@/components/sections/FaqSection'
+import { CtaCard } from '@/components/sections/CtaCard'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { H1_DISPLAY } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
@@ -181,22 +182,26 @@ export default async function ProjectsPage() {
       </section>
 
       <section className="border-ds-border border-t py-16">
-        <div className="max-w-site mx-auto flex flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-ds-text text-2xl font-bold tracking-tight">
-              Want to use something?
-            </h2>
-            <p className="text-ds-muted mt-2">The browser tools run in the Lab, no signup.</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button href="/lab">Open the Lab →</Button>
-            <Button href="/extensions" variant="ghost">
-              VS Code extensions
-            </Button>
-            <Button href="/contact" variant="ghost">
-              Get in touch
-            </Button>
-          </div>
+        <div className="max-w-site mx-auto px-6">
+          <CtaCard
+            eyebrow="No signup needed"
+            title="Want to use something?"
+            actions={
+              <>
+                <Button href="/lab" size="lg">
+                  Open the Lab →
+                </Button>
+                <Button href="/extensions" variant="resume" size="lg">
+                  VS Code extensions
+                </Button>
+                <Button href="/contact" variant="outline" size="lg">
+                  Get in touch
+                </Button>
+              </>
+            }
+          >
+            The browser tools run in the Lab, no signup.
+          </CtaCard>
         </div>
       </section>
       <FaqSection items={FAQ} intro="What the case studies are, and are not." />

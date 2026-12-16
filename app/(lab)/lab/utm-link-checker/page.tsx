@@ -70,6 +70,16 @@ const FAQ = [
     answer:
       'It is a simplified copy of Google’s default channel group, without the Direct, Shopping and Cross-network cases. If your GA4 property has a custom channel group, your reports can differ.',
   },
+  {
+    question: 'How do I check whether my UTM parameters are correct?',
+    answer:
+      'Paste the link into the checker. It lists each parameter, flags a missing source or medium, capital letters, spaces and duplicates, and shows the GA4 channel the link would land in. Then click the live link and confirm the tags are still in the address bar on the landing page.',
+  },
+  {
+    question: 'Does a UTM validator confirm the data reaches GA4?',
+    answer:
+      'No. A checker reads the link text only. To confirm tracking, open the tagged link yourself and look for that source and medium in your GA4 reports afterwards.',
+  },
 ]
 
 export default function UtmLinkCheckerPage() {

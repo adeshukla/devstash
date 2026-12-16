@@ -14,6 +14,7 @@ import { getAllPosts } from '@/lib/markdown/blog'
 import { Icon, type IconName } from '@/components/icons/Icon'
 import { TechStack } from '@/components/sections/TechStack'
 import { IntroVideo } from '@/components/ui/IntroVideo'
+import { CtaCard } from '@/components/sections/CtaCard'
 
 const title = 'About Adesh Shukla — UI Developer'
 const description =
@@ -277,41 +278,43 @@ export default function AboutPage() {
         </section>
 
         {/* ── CTA ── */}
-        <section className="border-ds-border bg-ds-surface border-t py-16 sm:py-20">
-          <Reveal className="max-w-site mx-auto flex flex-col items-start justify-between gap-8 px-6 lg:flex-row lg:items-center">
-            <div>
-              <h2 className="text-ds-text text-[clamp(28px,3vw,40px)] leading-tight font-bold tracking-tight">
-                Want to work together?
-              </h2>
-              <p className="text-ds-muted mt-3 text-lg">
-                I&apos;m an immediate joiner, open to frontend roles and freelance collabs. Drop me
-                a line.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-4">
-              <Button href="/contact" size="lg">
-                Contact me
-              </Button>
-              <Button
-                href="/resume-adesh-shukla.pdf"
-                download
-                data-analytics-event="cv_viewed"
-                variant="resume"
-                size="lg"
-                iconRight={<Icon name="download" className="h-4 w-4" />}
+        <section className="border-ds-border border-t py-16 sm:py-20">
+          <div className="max-w-site mx-auto px-6">
+            <Reveal>
+              <CtaCard
+                eyebrow="Immediate joiner · reply within 24 hours"
+                title="Want to work together?"
+                actions={
+                  <>
+                    <Button href="/contact" size="lg">
+                      Contact me
+                    </Button>
+                    <Button
+                      href="/resume-adesh-shukla.pdf"
+                      download
+                      data-analytics-event="cv_viewed"
+                      variant="resume"
+                      size="lg"
+                      iconRight={<Icon name="download" className="h-4 w-4" />}
+                    >
+                      Download résumé
+                    </Button>
+                    <Button
+                      href={siteConfig.author.github}
+                      variant="outline"
+                      size="lg"
+                      iconLeft={<Icon name="github" className="h-4 w-4" />}
+                    >
+                      GitHub
+                    </Button>
+                  </>
+                }
               >
-                Download résumé
-              </Button>
-              <Button
-                href={siteConfig.author.github}
-                variant="ghost"
-                size="lg"
-                iconLeft={<Icon name="github" className="h-4 w-4" />}
-              >
-                GitHub
-              </Button>
-            </div>
-          </Reveal>
+                Open to frontend roles and freelance projects. Send a line about what you are
+                building.
+              </CtaCard>
+            </Reveal>
+          </div>
         </section>
       </div>
     </>

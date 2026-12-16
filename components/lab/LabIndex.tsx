@@ -319,7 +319,7 @@ export function LabIndex({ groups }: { groups: JobGroup[] }) {
     const next = rows[(i + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length]
     if (!next) return
     setActiveId(next.id)
-    e.currentTarget.querySelector<HTMLButtonElement>(`[data-tool="${next.id}"]`)?.focus()
+    e.currentTarget.querySelector<HTMLElement>(`[data-tool="${next.id}"]`)?.focus()
   }
 
   const chips = [
@@ -426,12 +426,18 @@ export function LabIndex({ groups }: { groups: JobGroup[] }) {
               const isActive = t.id === active.id
               return (
                 <li key={t.id}>
-                  <button
-                    type="button"
+                  {/* A real link, so every tool is in the HTML for search engines and
+                      "open in new tab" works. A plain click only previews it in the panel. */}
+                  <Link
+                    href={`/lab/${t.id}`}
                     data-tool={t.id}
-                    aria-expanded={isActive}
-                    onClick={() => setActiveId(t.id)}
-                    className="group relative isolate flex w-full items-center gap-4 py-5 pr-3 pl-5 text-left"
+                    aria-current={isActive ? 'true' : undefined}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+                      e.preventDefault()
+                      setActiveId(t.id)
+                    }}
+                    className="group relative isolate flex w-full items-center gap-4 py-5 pr-3 pl-5 text-left no-underline"
                   >
                     {/* Hover/active wash: fades in behind the row, never moves it */}
                     <span
@@ -480,7 +486,7 @@ export function LabIndex({ groups }: { groups: JobGroup[] }) {
                     >
                       →
                     </span>
-                  </button>
+                  </Link>
                   {/* Phones: the detail opens under its row */}
                   {isActive && !wide && (
                     <div className="pt-1 pb-10">
@@ -502,26 +508,6 @@ export function LabIndex({ groups }: { groups: JobGroup[] }) {
           )}
         </div>
       )}
-
-      {/* The list above selects a tool without leaving the page. This is a plain set of links to every
-          tool, in the server HTML, for search engines, screen readers and anyone who wants to open one. */}
-      <nav aria-label="All Lab tools" className="border-ds-border mt-12 border-t pt-6">
-        <p className="text-ds-muted mb-3 font-mono text-xs tracking-wide uppercase">
-          All {all.length} tools
-        </p>
-        <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-          {all.map((t) => (
-            <li key={t.id}>
-              <Link
-                href={`/lab/${t.id}`}
-                className="text-ds-text hover:text-ds-accent text-sm underline-offset-4 hover:underline"
-              >
-                {t.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </div>
   )
 }

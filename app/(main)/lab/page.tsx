@@ -9,6 +9,7 @@ import { Button } from '@/components/ui'
 import { PageFacts } from '@/components/ui/PageFacts'
 import { getAllProjects } from '@/lib/markdown/projects'
 import { FaqSection } from '@/components/sections/FaqSection'
+import { CtaCard } from '@/components/sections/CtaCard'
 import { LabIndex, type IndexTool, type JobGroup, type ToolView } from '@/components/lab/LabIndex'
 import { buildUtmUrl } from '@/lib/lab/utm'
 import { analyzeLink } from '@/lib/lab/utmCheck'
@@ -467,23 +468,27 @@ export default async function LabPage() {
       />
 
       <section className="border-ds-border border-t py-16">
-        <div className="max-w-site mx-auto flex flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-ds-text text-2xl font-bold tracking-tight">Want the reasoning?</h2>
-            <p className="text-ds-muted mt-2">
-              Each tool has a case study: the problem and the tradeoffs. The bigger builds are on
-              the Projects page.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button href="/projects">See the bigger builds &rarr;</Button>
-            <Button href="/extensions" variant="outline">
-              VS Code extensions
-            </Button>
-            <Button href="/services" variant="ghost">
-              Work with me
-            </Button>
-          </div>
+        <div className="max-w-site mx-auto px-6">
+          <CtaCard
+            eyebrow="Case studies for every tool"
+            title="Want the reasoning?"
+            actions={
+              <>
+                <Button href="/projects" size="lg">
+                  See the bigger builds &rarr;
+                </Button>
+                <Button href="/extensions" variant="resume" size="lg">
+                  VS Code extensions
+                </Button>
+                <Button href="/services" variant="outline" size="lg">
+                  Work with me
+                </Button>
+              </>
+            }
+          >
+            Each tool has a case study: the problem and the tradeoffs. The bigger builds are on the
+            Projects page.
+          </CtaCard>
         </div>
       </section>
     </div>

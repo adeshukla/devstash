@@ -21,7 +21,13 @@ faqs:
     answer: 'The CSS file still uses the v3 directives (@tailwind base, components, utilities) without @import "tailwindcss". The default theme is never loaded, so built-in colors and spacing generate nothing while your own @theme values still do. Replace the three directives with @import "tailwindcss".'
   - question: 'Why does Tailwind v4 ignore classes in some of my files?'
     answer: 'Automatic content detection skips files your .gitignore excludes, such as generated output. Add the folder explicitly with @source "./path/to/folder" in your CSS.'
+  - question: 'Why is Tailwind not working after I installed or upgraded it?'
+    answer: 'Check four things in order: the CSS file starts with @import "tailwindcss" instead of the old @tailwind directives, custom colors live in an @theme block as --color-<name> variables, the file that uses the class is not ignored by .gitignore, and the CSS file is actually imported by your app.'
+  - question: 'Is Tailwind JIT not working in v4?'
+    answer: 'There is no JIT switch in v4. Classes are generated on demand from the files Tailwind scans, so a class that produces no CSS means its file was not scanned or its name does not come from a theme variable. Causes 3 and 4 in this post cover both.'
 ---
+
+**Short answer:** Tailwind v4 no longer reads `tailwind.config.ts` by default. Define colors in an `@theme` block in your CSS, start the file with `@import "tailwindcss"`, and add `@source` for folders your `.gitignore` hides. Those three cover most cases of a class that silently does nothing.
 
 You upgraded to Tailwind v4, the build passes, and a class just does nothing. No error, no warning — the element renders as if the class weren't there.
 

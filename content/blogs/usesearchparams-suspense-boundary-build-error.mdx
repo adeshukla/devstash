@@ -23,7 +23,13 @@ faqs:
     answer: 'Usually not. It removes the error by turning off static generation for the whole route, so a page that could have been prerendered is rendered on every request instead. Use it only when the page genuinely has to be dynamic for other reasons.'
   - question: 'Does the Suspense fallback matter?'
     answer: 'For a small control, an empty fallback is fine. If the component takes up real layout space, give it a skeleton of the same size; otherwise the space collapses during prerender and expands on hydration, which causes layout shift (CLS).'
+  - question: 'What does "useSearchParams() should be wrapped in a suspense boundary at page" mean?'
+    answer: 'The message names the page being prerendered, not the component at fault. Search that route for components that call useSearchParams(), including ones inside shared layouts or UI, and put a Suspense boundary above the one that reads the query string.'
+  - question: 'Is the useSearchParams Suspense error specific to Next.js 16?'
+    answer: 'No. The requirement comes from static prerendering in the App Router, so you can hit it on other versions too. What changes is the wording: with cacheComponents enabled the same missing boundary is reported as URL data being accessed outside of Suspense.'
 ---
+
+**Short answer:** the build fails because a component calls `useSearchParams()` while Next.js prerenders the page, when there is no URL to read yet. Wrap the component that calls it, from the outside, in `<Suspense>`, for example in the page that renders it. Reach for `force-dynamic` only if the whole page really needs request data.
 
 Your build was fine. You added a component that reads a query parameter. Now `pnpm build` fails with:
 

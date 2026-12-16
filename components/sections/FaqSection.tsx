@@ -1,6 +1,8 @@
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LabFaq } from '@/components/lab/LabFaq'
 import { Button } from '@/components/ui'
+import { CtaCard } from '@/components/sections/CtaCard'
+import { siteConfig } from '@/content/metadata/site.config'
 import { buildFAQSchema } from '@/lib/schema/builders'
 import type { FAQItem } from '@/types/seo'
 
@@ -20,6 +22,29 @@ export function FaqSection({
   /** Show the "ask me directly" card. Off on the contact page itself. */
   ask?: boolean
 }) {
+  // Beside the heading on wide screens (sticky), under the list once it stacks.
+  const askCard = (
+    <CtaCard
+      compact
+      eyebrow="Reply within 24 hours"
+      title="Your question not listed?"
+      actions={
+        <Button href="/contact" size="md">
+          Ask a question →
+        </Button>
+      }
+    >
+      Ask it directly, or email{' '}
+      <a
+        href={`mailto:${siteConfig.author.email}`}
+        className="text-ds-accent underline-offset-4 hover:underline"
+      >
+        {siteConfig.author.email}
+      </a>
+      .
+    </CtaCard>
+  )
+
   return (
     <section className="border-ds-border border-t py-16 lg:py-20">
       <JsonLd data={buildFAQSchema(items)} />
@@ -30,20 +55,12 @@ export function FaqSection({
             {title}
           </h2>
           {intro && <p className="text-ds-muted mt-3 max-w-md leading-relaxed">{intro}</p>}
-
-          {ask && (
-            <div className="border-ds-border bg-ds-surface mt-8 max-w-md rounded-xl border p-5">
-              <p className="text-ds-text font-medium">Not answered here?</p>
-              <p className="text-ds-muted mt-1.5 text-sm leading-relaxed">
-                Ask directly. I reply within 24 hours.
-              </p>
-              <Button href="/contact" variant="outline" size="sm" className="mt-4">
-                Ask a question →
-              </Button>
-            </div>
-          )}
+          {ask && <div className="mt-8 hidden max-w-md lg:block">{askCard}</div>}
         </div>
-        <LabFaq items={items} defaultOpen />
+        <div className="min-w-0">
+          <LabFaq items={items} defaultOpen />
+          {ask && <div className="mt-8 lg:hidden">{askCard}</div>}
+        </div>
       </div>
     </section>
   )

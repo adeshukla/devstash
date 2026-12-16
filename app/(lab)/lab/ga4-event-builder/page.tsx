@@ -44,6 +44,16 @@ const FAQ = [
     answer:
       'No. Google’s policy says you must not pass data it could recognise as personally identifiable, such as email addresses, personal mobile numbers or social security numbers. The builder flags values that look like an email address and warns about long digit strings.',
   },
+  {
+    question: 'How do I generate GA4 event code for a custom event?',
+    answer:
+      "Enter the event name and its parameters in the builder. It gives you a dataLayer push for Google Tag Manager and a gtag.js call for the Google tag, and checks your name and parameters against Google's limits as you type.",
+  },
+  {
+    question: 'What is the character limit for a GA4 event name?',
+    answer:
+      "40 characters. It must start with a letter and use only letters, numbers and underscores, and it cannot be a name on Google's reserved list.",
+  },
 ]
 
 export default function Ga4EventBuilderPage() {

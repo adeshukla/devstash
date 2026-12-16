@@ -15,3 +15,23 @@
     }
   }
 }
+
+/* Open and close slide the height instead of snapping (Chrome 131+; elsewhere it
+   just opens, which still works). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        content-visibility 0.35s allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
