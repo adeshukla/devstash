@@ -134,11 +134,23 @@
 .lt-serp i:last-child {
   width: 62%;
 }
+/* A small canvas: it takes the spare height of the tallest scene and spreads the
+   three shapes across the full width, so the scene has no empty band. */
 .lt-shapes {
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-around;
   gap: 18px;
+  width: 100%;
+  min-height: 96px;
+  border: 1px solid var(--color-ds-border2);
+  border-radius: 8px;
+  background-color: var(--color-ds-bg);
+  background-image: radial-gradient(var(--color-ds-border2) 1px, transparent 1px);
+  background-size: 14px 14px;
+  padding: 12px;
 }
 .lt-shapes svg {
   width: 90px;
