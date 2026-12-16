@@ -65,7 +65,7 @@ export default function OgImageMakerPage() {
     <>
       <LabToolSchema slug="og-image-maker" path="/lab/og-image-maker" />
 
-      <main className="bg-ds-bg min-h-screen">
+      <main className="bg-ds-bg min-h-svh">
         <section className="border-ds-border border-b px-6 py-8 sm:py-12">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-ds-accent mb-4 font-mono text-sm">OG IMAGE MAKER</p>

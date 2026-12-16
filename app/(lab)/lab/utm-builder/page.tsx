@@ -59,7 +59,7 @@ export default function UtmBuilderPage() {
     <>
       <LabToolSchema slug="utm-builder" path="/lab/utm-builder" />
 
-      <main className="bg-ds-bg min-h-screen">
+      <main className="bg-ds-bg min-h-svh">
         <UtmToolkitNav current="build" />
         <section className="border-ds-border border-b px-6 py-8 sm:py-12">
           <div className="mx-auto max-w-2xl text-center">

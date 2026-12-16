@@ -199,7 +199,7 @@ export default function CssShapesPlaygroundPage() {
     <>
       <LabToolSchema slug="css-shapes-playground" path="/lab/css-shapes-playground" />
 
-      <main className="bg-ds-bg min-h-screen">
+      <main className="bg-ds-bg min-h-svh">
         {/* ── Hero ── */}
         <section className="border-ds-border border-b px-6 py-8 text-center sm:py-12">
           <div className="mx-auto max-w-2xl">

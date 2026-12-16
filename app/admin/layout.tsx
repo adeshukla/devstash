@@ -18,7 +18,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   if (!isAdminEnabled()) notFound()
 
   return (
-    <div className="bg-ds-bg text-ds-text min-h-screen">
+    <div className="bg-ds-bg text-ds-text min-h-svh">
       <header className="border-ds-border bg-ds-surface border-b">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <Link href="/admin" className="flex items-center gap-2">

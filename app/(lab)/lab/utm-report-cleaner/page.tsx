@@ -53,7 +53,7 @@ export default function UtmReportCleanerPage() {
     <>
       <LabToolSchema slug="utm-report-cleaner" path="/lab/utm-report-cleaner" />
 
-      <main className="bg-ds-bg min-h-screen">
+      <main className="bg-ds-bg min-h-svh">
         <UtmToolkitNav current="clean" />
         <section className="border-ds-border border-b px-6 py-8 sm:py-12">
           <div className="mx-auto max-w-2xl text-center">

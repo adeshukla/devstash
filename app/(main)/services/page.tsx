@@ -296,7 +296,7 @@ export default function ServicesPage() {
             </div>
 
             <div className="border-ds-border bg-ds-surface rounded-card border p-5 sm:p-8">
-              <p className="text-ds-muted font-mono text-xs tracking-wide uppercase">At a glance</p>
+              <p className="text-ds-text text-sm font-medium">At a glance</p>
               <dl className="divide-ds-border mt-4 divide-y">
                 {FACTS.map(([k, v]) => (
                   <div
@@ -342,9 +342,7 @@ export default function ServicesPage() {
           </Reveal>
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <Reveal className="border-ds-border bg-ds-surface rounded-card border p-5 sm:p-8 lg:col-span-7">
-              <p className="text-ds-muted font-mono text-xs tracking-wide uppercase">
-                Performance budget · every page
-              </p>
+              <p className="text-ds-text text-sm font-medium">Performance budget · every page</p>
               <div className="mt-5 flex flex-wrap gap-x-10 gap-y-5">
                 {(
                   [
@@ -373,9 +371,7 @@ export default function ServicesPage() {
               delay={80}
               className="border-ds-border bg-ds-surface rounded-card border p-5 sm:p-8 lg:col-span-5"
             >
-              <p className="text-ds-muted font-mono text-xs tracking-wide uppercase">
-                Search preview
-              </p>
+              <p className="text-ds-text text-sm font-medium">Search preview</p>
               <div className="border-ds-border bg-ds-surface2 mt-4 rounded-lg border p-4">
                 <p className="text-ds-success line-clamp-1 font-mono text-xs">
                   devstash.me › services
@@ -397,9 +393,7 @@ export default function ServicesPage() {
               delay={120}
               className="border-ds-border bg-ds-surface rounded-card border p-5 sm:p-8 lg:col-span-5"
             >
-              <p className="text-ds-muted font-mono text-xs tracking-wide uppercase">
-                Accessible by default
-              </p>
+              <p className="text-ds-text text-sm font-medium">Accessible by default</p>
               <ul className="mt-4 flex flex-col gap-3">
                 {[
                   'Semantic HTML before ARIA',
@@ -424,9 +418,7 @@ export default function ServicesPage() {
               delay={160}
               className="border-ds-border bg-ds-surface rounded-card border p-5 sm:p-8 lg:col-span-7"
             >
-              <p className="text-ds-muted font-mono text-xs tracking-wide uppercase">
-                Responsive, tested wide to narrow
-              </p>
+              <p className="text-ds-text text-sm font-medium">Responsive, tested wide to narrow</p>
               <div
                 className="mt-5 flex flex-wrap items-end gap-x-2.5 gap-y-3 sm:gap-x-4"
                 aria-hidden="true"

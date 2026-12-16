@@ -82,9 +82,7 @@ export function CtaBand({
                 </div>
 
                 <div>
-                  <p className="text-ds-muted mb-4 font-mono text-xs tracking-wide uppercase">
-                    What happens next
-                  </p>
+                  <p className="text-ds-text mb-4 text-sm font-medium">What happens next</p>
                   <ol className="flex flex-col">
                     {NEXT.map((s, i) => (
                       <li key={s.title} className="relative flex gap-4 pb-6 last:pb-0">

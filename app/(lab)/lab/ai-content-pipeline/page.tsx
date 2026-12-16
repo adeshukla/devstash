@@ -54,7 +54,7 @@ export default function AiContentPipelinePage() {
         description="A live 3-step LLM pipeline: scaffold an honest draft that marks where you add real code and numbers, run a copy-edit pass to strip AI-tell phrases, and produce SEO frontmatter."
       />
 
-      <main className="bg-ds-bg min-h-screen">
+      <main className="bg-ds-bg min-h-svh">
         <section className="border-ds-border border-b px-6 py-20 text-center sm:py-24">
           <div className="mx-auto max-w-2xl">
             <p className="text-ds-accent mb-4 font-mono text-sm">AI CONTENT PIPELINE</p>

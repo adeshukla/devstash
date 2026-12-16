@@ -290,9 +290,7 @@ function Detail({ service }: { service: ServiceItem }) {
       </div>
 
       <div>
-        <p className="text-ds-text mb-3 font-mono text-[11px] tracking-[0.12em] uppercase">
-          What you get
-        </p>
+        <p className="text-ds-text mb-3 text-sm font-medium">What you get</p>
         <ul className="flex flex-col gap-3">
           {service.gets.map((g) => (
             <li key={g} className="text-ds-muted flex gap-3 text-sm leading-relaxed">
@@ -305,9 +303,7 @@ function Detail({ service }: { service: ServiceItem }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-ds-muted mr-1 font-mono text-xs tracking-wide uppercase">
-          Related
-        </span>
+        <span className="text-ds-muted mr-1 text-sm">Related</span>
         {service.proof.map(({ label, href }) => (
           <Link
             key={href}

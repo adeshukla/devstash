@@ -266,6 +266,15 @@
   figcaption {
     overflow-wrap: anywhere;
   }
+  /* Balanced headings avoid one-word last lines; paragraphs avoid orphans. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
   body,
   h1,
   h2,

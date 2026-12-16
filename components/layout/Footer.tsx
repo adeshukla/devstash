@@ -162,7 +162,7 @@ export function Footer() {
                     className="group text-ds-muted hover:text-ds-text flex items-center gap-3 text-[14px] transition-colors"
                   >
                     <span
-                      className="border-ds-border bg-ds-bg/40 group-hover:border-ds-accent flex h-10 w-10 items-center justify-center rounded-lg border transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_-6px_color-mix(in_srgb,var(--color-ds-accent)_45%,transparent),0_4px_12px_-6px_color-mix(in_srgb,var(--color-ds-purple)_40%,transparent)]"
+                      className="border-ds-border bg-ds-bg/40 group-hover:border-ds-accent flex h-10 w-10 items-center justify-center rounded-lg border transition-[color,border-color,transform,box-shadow] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_-6px_color-mix(in_srgb,var(--color-ds-accent)_45%,transparent),0_4px_12px_-6px_color-mix(in_srgb,var(--color-ds-purple)_40%,transparent)]"
                       aria-hidden="true"
                     >
                       <Icon name={icon} className="h-5 w-5" />

@@ -175,7 +175,7 @@ export default function ContactPage() {
                           className="group text-ds-muted hover:text-ds-text flex items-center gap-3 text-sm transition-colors"
                         >
                           <span
-                            className="border-ds-border bg-ds-surface2 text-ds-muted group-hover:border-ds-accent group-hover:text-ds-accent flex h-8 w-8 items-center justify-center rounded-lg border transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_-8px_color-mix(in_srgb,var(--color-ds-accent)_45%,transparent)]"
+                            className="border-ds-border bg-ds-surface2 text-ds-muted group-hover:border-ds-accent group-hover:text-ds-accent flex h-8 w-8 items-center justify-center rounded-lg border transition-[color,border-color,transform,box-shadow] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_-8px_color-mix(in_srgb,var(--color-ds-accent)_45%,transparent)]"
                             aria-hidden="true"
                           >
                             <Icon name={link.icon} className="h-4 w-4" />

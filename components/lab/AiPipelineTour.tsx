@@ -77,7 +77,7 @@ export function AiPipelineTour({ open, step, onStepChange, onClose }: AiPipeline
               aria-current={i === step ? 'step' : undefined}
               onClick={() => onStepChange(i)}
               className={cn(
-                'h-1.5 rounded-full transition-all',
+                'h-1.5 rounded-full transition-[width,background-color]',
                 i === step ? 'bg-ds-accent w-4' : 'bg-ds-border w-1.5'
               )}
             />

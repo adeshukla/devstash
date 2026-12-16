@@ -8,7 +8,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen">{children}</main>
+      <main className="min-h-svh">{children}</main>
       <Footer />
       <ExitIntentOffer />
       {/* Inject Speed Insights right before the closing body tag */}

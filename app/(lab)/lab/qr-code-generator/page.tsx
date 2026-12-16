@@ -56,7 +56,7 @@ export default function QrCodeGeneratorPage() {
     <>
       <LabToolSchema slug="qr-code-generator" path="/lab/qr-code-generator" />
 
-      <main className="bg-ds-bg min-h-screen">
+      <main className="bg-ds-bg min-h-svh">
         <section className="border-ds-border border-b px-6 py-8 sm:py-12">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-ds-accent mb-4 font-mono text-sm">QR CODE GENERATOR</p>

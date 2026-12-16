@@ -133,7 +133,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
               setLightboxOpen(true)
             }}
             aria-label="Open fullscreen"
-            className="bg-ds-bg/70 text-ds-text hover:bg-ds-bg/90 hover:text-ds-accent absolute top-3 right-3 z-20 rounded-lg p-1.5 opacity-0 backdrop-blur-sm transition-all duration-200 group-hover:opacity-100 focus:outline-none"
+            className="bg-ds-bg/70 text-ds-text hover:bg-ds-bg/90 hover:text-ds-accent absolute top-3 right-3 z-20 rounded-lg p-1.5 opacity-0 backdrop-blur-sm transition-[color,background-color,opacity] duration-200 group-hover:opacity-100 focus:outline-none"
           >
             <ExpandIcon />
           </button>
@@ -152,7 +152,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
                 onClick={() => setCurrent(i)}
                 aria-label={`Go to image ${i + 1}`}
                 className={cn(
-                  'h-1.5 rounded-full transition-all duration-300 focus:outline-none',
+                  'h-1.5 rounded-full transition-[width,background-color] duration-300 focus:outline-none',
                   i === current ? 'bg-ds-accent w-6' : 'bg-ds-border hover:bg-ds-muted w-1.5'
                 )}
               />

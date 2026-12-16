@@ -209,7 +209,7 @@ export default function NotFound() {
       </div>
 
       {/* ── Page content ── */}
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-10 text-center">
+      <div className="relative z-10 flex min-h-svh flex-col items-center justify-center px-4 py-10 text-center">
         {/* Logo */}
         <Link
           href="/"

@@ -120,7 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${dmSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-ds-bg text-ds-text min-h-screen antialiased" suppressHydrationWarning>
+      <body className="bg-ds-bg text-ds-text min-h-svh antialiased" suppressHydrationWarning>
         <script
           id="theme-init"
           suppressHydrationWarning
