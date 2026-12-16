@@ -1,6 +1,10 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { Icon, type IconName } from '@/components/icons/Icon'
+import { BrandLogo } from '@/components/ui/BrandLogo'
+import { CardTilt } from '@/components/ui/CardTilt'
+import { Reveal } from '@/components/ui/Reveal'
+import './CategoryIndex.css'
 
 export interface IndexEntry {
   id: string
@@ -59,33 +63,40 @@ export function CategoryIndex({ groups }: { groups: IndexGroup[] }) {
           </div>
 
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {entries.map((e) => (
+            {entries.map((e, i) => (
               <li key={e.id} className="flex">
-                <Link
-                  href={e.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={brandVar(e.brand)}
-                  className="brand-card group border-ds-border bg-ds-surface focus-visible:ring-ds-accent focus-visible:ring-offset-ds-bg rounded-card flex w-full flex-col border p-5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-ds-text font-semibold">{e.title}</h3>
-                    <Icon
-                      name="external-link"
-                      className="brand-icon text-ds-muted mt-1 h-3.5 w-3.5 shrink-0"
-                    />
-                  </div>
-                  {(e.meta || e.paid || e.brand) && (
-                    <p className="text-ds-muted mt-1 flex items-center gap-2 font-mono text-xs">
-                      <span
-                        aria-hidden="true"
-                        className="brand-dot h-2 w-2 shrink-0 rounded-full"
-                      />
-                      {[e.meta, e.paid ? 'paid' : null].filter(Boolean).join(' · ')}
-                    </p>
-                  )}
-                  <p className="text-ds-muted mt-3 text-sm leading-relaxed">{e.description}</p>
-                </Link>
+                <Reveal delay={(i % 3) * 60} className="flex w-full">
+                  <CardTilt className="flex w-full">
+                    <Link
+                      href={e.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={brandVar(e.brand)}
+                      className="brand-card group border-ds-border bg-ds-surface focus-visible:ring-ds-accent focus-visible:ring-offset-ds-bg rounded-card flex w-full flex-col border p-5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <BrandLogo id={e.id} title={e.title} />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="text-ds-text font-semibold">{e.title}</h3>
+                            <Icon
+                              name="external-link"
+                              className="brand-icon text-ds-muted mt-1 h-3.5 w-3.5 shrink-0"
+                            />
+                          </div>
+                          {(e.meta || e.paid) && (
+                            <p className="text-ds-muted mt-0.5 truncate font-mono text-xs">
+                              {[e.meta, e.paid ? 'paid' : null].filter(Boolean).join(' · ')}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      <p className="text-ds-muted mt-3.5 text-sm leading-relaxed">
+                        {e.description}
+                      </p>
+                    </Link>
+                  </CardTilt>
+                </Reveal>
               </li>
             ))}
           </ul>

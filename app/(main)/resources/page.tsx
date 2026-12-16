@@ -6,6 +6,7 @@ import { Breadcrumb } from '@/components/layout'
 import { PageFacts } from '@/components/ui/PageFacts'
 import { type IconName } from '@/components/icons/Icon'
 import { CategoryIndex } from '@/components/sections/CategoryIndex'
+import { BrandWall } from '@/components/sections/BrandWall'
 import resourcesData from '@/content/resources/resources.json'
 
 const title = 'Developer Resources — Docs, Articles & Courses'
@@ -92,11 +93,16 @@ export default function ResourcesPage() {
               { name: 'Resources', url: 'https://devstash.me/resources' },
             ]}
           />
-          <h1 className={`${H1_DISPLAY} mt-6`}>Resources</h1>
-          <p className="text-ds-muted mt-4 max-w-[68ch] text-lg leading-relaxed">
-            The docs, articles and references I actually go back to — not a link dump. Every entry
-            here earned its place by being useful more than once.
-          </p>
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              <h1 className={`${H1_DISPLAY}`}>Resources</h1>
+              <p className="text-ds-muted mt-4 max-w-[68ch] text-lg leading-relaxed">
+                The docs, articles and references I actually go back to — not a link dump. Every
+                entry here earned its place by being useful more than once.
+              </p>
+            </div>
+            <BrandWall items={resources} />
+          </div>
           <PageFacts
             items={[
               { value: resources.length, label: 'resources' },

@@ -111,6 +111,9 @@ export function Input({
   )
 }
 
+const CARET =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239ca3af' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E\")"
+
 // ── Select ────────────────────────────────────────────────────
 interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id'> {
   label?: string
@@ -148,7 +151,20 @@ export function Select({
           undefined
         }
         aria-invalid={!!error}
-        className={cn(baseInput, 'h-11', error && errorInput, className)}
+        style={{
+          appearance: 'none',
+          WebkitAppearance: 'none',
+          backgroundImage: CARET,
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'right 12px center',
+          backgroundSize: '16px 16px',
+        }}
+        className={cn(
+          baseInput,
+          '[&>option]:bg-ds-surface2 [&>option]:text-ds-text h-11 pr-10',
+          error && errorInput,
+          className
+        )}
         {...props}
       >
         {children}

@@ -6,6 +6,7 @@ import { Breadcrumb } from '@/components/layout'
 import { PageFacts } from '@/components/ui/PageFacts'
 import { type IconName } from '@/components/icons/Icon'
 import { CategoryIndex } from '@/components/sections/CategoryIndex'
+import { BrandWall } from '@/components/sections/BrandWall'
 import toolsData from '@/content/tools/tools.json'
 
 const title = 'Tools — The Developer Stack Adesh Uses Daily'
@@ -87,11 +88,16 @@ export default function ToolsPage() {
               { name: 'Tools', url: 'https://devstash.me/tools' },
             ]}
           />
-          <h1 className={`${H1_DISPLAY} mt-6`}>What&apos;s actually on my machine</h1>
-          <p className="text-ds-muted mt-4 max-w-[68ch] text-lg leading-relaxed">
-            The stack I reach for every day, and what each thing is genuinely for. No affiliate
-            links, no sponsored picks, nothing I don&apos;t open in a normal week.
-          </p>
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              <h1 className={`${H1_DISPLAY}`}>What&apos;s actually on my machine</h1>
+              <p className="text-ds-muted mt-4 max-w-[68ch] text-lg leading-relaxed">
+                The stack I reach for every day, and what each thing is genuinely for. No affiliate
+                links, no sponsored picks, nothing I don&apos;t open in a normal week.
+              </p>
+            </div>
+            <BrandWall items={tools} />
+          </div>
           <PageFacts
             items={[
               { value: tools.length, label: 'tools' },

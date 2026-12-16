@@ -30,7 +30,6 @@ export function FaqSection({
             {title}
           </h2>
           {intro && <p className="text-ds-muted mt-3 max-w-md leading-relaxed">{intro}</p>}
-          <p className="text-ds-muted mt-4 font-mono text-xs">{items.length} questions</p>
 
           {ask && (
             <div className="border-ds-border bg-ds-surface mt-8 max-w-md rounded-xl border p-5">

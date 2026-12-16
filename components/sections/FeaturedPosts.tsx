@@ -34,7 +34,7 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
           {posts.slice(0, 4).map((post, i) => (
             <Reveal key={post.slug} delay={i * 60}>
               <CardTilt>
@@ -50,7 +50,7 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
                           alt={post.title}
                           fill
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                          sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                         />
                       ) : (
                         <div className="h-full w-full transition-transform duration-300 group-hover:scale-105">

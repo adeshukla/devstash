@@ -86,7 +86,7 @@ export function Footer() {
 
       <div className="max-w-site mx-auto px-4 py-20 sm:px-6">
         {/* Top row */}
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-10 md:grid md:grid-cols-[1.1fr_1fr_0.8fr] md:items-start md:gap-x-12 lg:gap-x-16">
           {/* Brand */}
           <div className="max-w-xs">
             <Link
@@ -132,7 +132,7 @@ export function Footer() {
               Navigation
             </p>
             <nav aria-label="Footer navigation">
-              <ul className="m-0 grid list-none grid-cols-2 gap-x-12 gap-y-3.5 p-0">
+              <ul className="m-0 grid list-none grid-cols-2 gap-x-8 gap-y-3.5 p-0">
                 {navLinks.map(({ label, href }) => (
                   <li key={href}>
                     <Link
