@@ -67,6 +67,10 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
     const g = cv?.getContext('2d')
     if (!cv || !plane || !scene || !g) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Touch has no hover, so the wall can't follow a pointer: it drifts on its own instead,
+    // and the dots answer taps and drags on the 404 itself.
+    const coarse = window.matchMedia('(hover: none)').matches
+    let frame = 0
 
     type Dot = {
       hx: number
@@ -122,6 +126,7 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
     const draw = () => {
       g.clearRect(0, 0, W, H)
       const R = W * 0.09
+      const light = document.documentElement.dataset.theme === 'light'
       let moving = false
       for (const p of dots) {
         if (!reduced) {
@@ -146,18 +151,28 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
           p.y += p.vy
           if (Math.abs(p.vx) + Math.abs(p.vy) > 0.05 || Math.abs(p.hx - p.x) > 0.3) moving = true
         }
-        g.fillStyle = `hsl(${217 + p.t * 40},90%,${62 + p.t * 6}%)`
+        g.fillStyle = `hsl(${217 + p.t * 40},${light ? 78 : 90}%,${(light ? 46 : 62) + p.t * 6}%)`
         g.beginPath()
         g.arc(p.x, p.y, p.s, 0, 6.283)
         g.fill()
       }
       burst = false
       if (!reduced) {
+        if (coarse) {
+          const t = performance.now() / 1000
+          tx = Math.sin(t / 4.4) * 0.5
+          ty = Math.cos(t / 5.6) * 0.3
+          moving = true
+        }
         cx += (tx - cx) * 0.08
         cy += (ty - cy) * 0.08
-        plane.style.setProperty('--rx', `${26 - cy * 4}deg`)
-        plane.style.setProperty('--rz', `${-5 + cx * 3}deg`)
-        cv.style.transform = `perspective(1000px) rotateY(${cx * 14}deg) rotateX(${-cy * 9}deg)`
+        // On touch, write the 3D transforms every other frame: the page is mid-range-phone heavy.
+        if (!coarse || frame++ % 2 === 0) {
+          plane.style.setProperty('--rx', `${26 - cy * 4}deg`)
+          plane.style.setProperty('--rz', `${-5 + cx * 3}deg`)
+          if (!coarse)
+            cv.style.transform = `perspective(1000px) rotateY(${cx * 14}deg) rotateX(${-cy * 9}deg)`
+        }
         if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) moving = true
       }
       raf = moving && visible ? requestAnimationFrame(draw) : 0
@@ -189,12 +204,16 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
     }
 
     if (!reduced) {
-      window.addEventListener('pointermove', onMove)
-      document.addEventListener('pointerleave', onLeave)
+      if (!coarse) {
+        window.addEventListener('pointermove', onMove)
+        document.addEventListener('pointerleave', onLeave)
+      }
       cv.addEventListener('pointermove', onCanvasMove)
       cv.addEventListener('pointerleave', onLeave)
+      cv.addEventListener('pointercancel', onLeave)
       cv.addEventListener('pointerdown', onDown)
     }
+    wake()
     const ro = new ResizeObserver(build)
     ro.observe(cv)
     const io = new IntersectionObserver(([e]) => {
@@ -202,6 +221,8 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
       if (visible) wake()
     })
     io.observe(scene)
+    const mo = new MutationObserver(draw)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     document.fonts?.ready.then(build)
     build()
 
@@ -211,9 +232,11 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
       document.removeEventListener('pointerleave', onLeave)
       cv.removeEventListener('pointermove', onCanvasMove)
       cv.removeEventListener('pointerleave', onLeave)
+      cv.removeEventListener('pointercancel', onLeave)
       cv.removeEventListener('pointerdown', onDown)
       ro.disconnect()
       io.disconnect()
+      mo.disconnect()
     }
   }, [])
 
@@ -244,7 +267,7 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
       <div className="nf-veil" />
 
       <div className="nf-main">
-        <p className="text-ds-error font-mono text-[14px]">
+        <p className="nf-get text-ds-error font-mono text-[14px]">
           <span className="text-ds-muted">GET</span> {pathname}{' '}
           <span className="text-ds-muted">→</span> 404
         </p>
@@ -254,13 +277,13 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
           role="img"
           aria-label="404, drawn in dots. Move the pointer through it."
         />
-        <h1 className={`${H1_HEADLINE} max-w-[20ch]`}>
+        <h1 className={`${H1_HEADLINE} nf-h1 max-w-[20ch]`}>
           That page isn’t here. The rest of the site is.
         </h1>
-        <p className="text-ds-muted max-w-[46ch] text-[17px] leading-relaxed">
+        <p className="nf-sub text-ds-muted max-w-[46ch] leading-relaxed">
           The link may be mistyped or the page moved. Nothing is broken on your side.
         </p>
-        <div className="mt-1 flex flex-wrap justify-center gap-3">
+        <div className="nf-actions mt-1 flex flex-wrap justify-center gap-3">
           <Button href="/" size="lg" iconRight={arrow}>
             Back to the homepage
           </Button>
