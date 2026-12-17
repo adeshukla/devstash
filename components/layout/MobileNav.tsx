@@ -413,7 +413,10 @@ export function MobileNav({ items }: MobileNavProps) {
                 so they cost nothing idle and don't fight the mobile-perf-
                 driven decision to keep continuous gradient-shift animation
                 desktop-only (see .active-nav-gradient in globals.css). */}
-            <nav className="flex flex-col gap-1 p-4 sm:px-6" aria-label="Mobile navigation">
+            <nav
+              className="flex flex-col gap-1 p-4 sm:px-6 [@media(max-height:720px)]:py-2"
+              aria-label="Mobile navigation"
+            >
               {items.map(({ label, href }) => {
                 const isActive = pathname.startsWith(href)
                 return (
@@ -421,7 +424,7 @@ export function MobileNav({ items }: MobileNavProps) {
                     key={href}
                     href={href}
                     className={cn(
-                      'group relative flex items-center gap-3 overflow-hidden rounded-lg px-4 py-3.5 pl-5 text-base font-medium transition-[color,background-color,transform] duration-200 active:scale-[0.98]',
+                      'group relative flex items-center gap-3 overflow-hidden rounded-lg px-4 py-3.5 pl-5 text-base font-medium transition-[color,background-color,transform] duration-200 active:scale-[0.98] [@media(max-height:720px)]:py-2.5',
                       isActive
                         ? 'bg-ds-accent/10 text-ds-accent'
                         : 'text-ds-muted hover:text-ds-text hover:bg-ds-text/5 active:bg-ds-text/10 active:text-ds-text'
@@ -448,7 +451,7 @@ export function MobileNav({ items }: MobileNavProps) {
                 content actually overflows (landscape) it just falls back to
                 sitting right after the nav in normal flow — still reachable
                 by scrolling, never forced off-screen either way. */}
-            <div className="border-ds-border mt-auto flex flex-col gap-2.5 border-t p-4 sm:px-6 sm:py-6">
+            <div className="border-ds-border mt-auto flex flex-col gap-2.5 border-t p-4 sm:px-6 sm:py-6 [@media(max-height:720px)]:py-3">
               <Button
                 href="/resume-adesh-shukla.pdf"
                 download
