@@ -1,12 +1,15 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/Button'
 import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { NotFoundTile } from '@/lib/markdown/notFoundTiles'
 import './NotFoundScene.css'
+
+// Tiles per row (each is rendered twice for the loop). 10 x 318px is wider than any screen's
+// visible wall, and it keeps the DOM near 120 tiles instead of ~280.
+const PER_LANE = 10
 
 const LANES = [
   { from: 0, dur: 110 },
@@ -35,9 +38,10 @@ const arrow = (
 
 function Tile({ t, hidden }: { t: NotFoundTile; hidden?: boolean }) {
   return (
-    <Link
+    // Plain <a>: a 404 doesn't need client-side routing, and 120 next/link instances were the
+    // bulk of this page's hydration cost.
+    <a
       href={t.href}
-      prefetch={false}
       tabIndex={-1}
       aria-hidden={hidden || undefined}
       className="nf-tile"
@@ -50,7 +54,7 @@ function Tile({ t, hidden }: { t: NotFoundTile; hidden?: boolean }) {
       <i>{t.label}</i>
       <b>{t.title}</b>
       <small>{t.href}</small>
-    </Link>
+    </a>
   )
 }
 
@@ -86,6 +90,10 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
     let H = 0
     let dpr = 1
     let dots: Dot[] = []
+    // Dots grouped into BANDS colour bands: one path + one fill per band instead of ~2.5k fills.
+    const BANDS = 12
+    let bands: Dot[][] = []
+    let bandColor: string[] = []
     let mx = -1e3
     let my = -1e3
     let burst = false
@@ -95,6 +103,9 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
     let cy = 0
     let raf = 0
     let visible = true
+    // The dots only need repainting while they move (or after a resize / theme change). On touch
+    // the wall drifts forever, so without this flag every frame repainted ~2.5k arcs for nothing.
+    let settled = false
 
     const build = () => {
       const r = cv.getBoundingClientRect()
@@ -105,7 +116,8 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
       const off = document.createElement('canvas')
       off.width = W
       off.height = H
-      const c = off.getContext('2d')
+      // willReadFrequently keeps this scratch canvas on the CPU: a GPU readback stalls the main thread.
+      const c = off.getContext('2d', { willReadFrequently: true })
       if (!c) return
       c.fillStyle = '#fff'
       c.font = `700 ${H * 0.98}px ${getComputedStyle(document.body).fontFamily}`
@@ -119,44 +131,66 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
         for (let x = step / 2; x < W; x += step)
           if (data[((y | 0) * W + (x | 0)) * 4 + 3] > 128)
             dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, t: x / W, s: step * 0.34 })
+      bands = Array.from({ length: BANDS }, () => [])
+      for (const p of dots) bands[Math.min(BANDS - 1, (p.t * BANDS) | 0)].push(p)
+      recolor()
+      settled = false
       draw()
+    }
+
+    const recolor = () => {
+      const light = document.documentElement.dataset.theme === 'light'
+      bandColor = bands.map((_, i) => {
+        const t = (i + 0.5) / BANDS
+        return `hsl(${217 + t * 40},${light ? 78 : 90}%,${(light ? 46 : 62) + t * 6}%)`
+      })
     }
 
     // Runs only while something is moving; asleep otherwise.
     const draw = () => {
-      g.clearRect(0, 0, W, H)
-      const R = W * 0.09
-      const light = document.documentElement.dataset.theme === 'light'
       let moving = false
-      for (const p of dots) {
-        if (!reduced) {
-          const dx = p.x - mx
-          const dy = p.y - my
-          const d2 = dx * dx + dy * dy
-          if (d2 < R * R) {
-            const d = Math.sqrt(d2) || 1
-            const f = (1 - d / R) * 3.2 * dpr
-            p.vx += (dx / d) * f
-            p.vy += (dy / d) * f
+      if (!settled) {
+        let dotsMoving = false
+        g.clearRect(0, 0, W, H)
+        const R = W * 0.09
+        for (const p of dots) {
+          if (!reduced) {
+            const dx = p.x - mx
+            const dy = p.y - my
+            const d2 = dx * dx + dy * dy
+            if (d2 < R * R) {
+              const d = Math.sqrt(d2) || 1
+              const f = (1 - d / R) * 3.2 * dpr
+              p.vx += (dx / d) * f
+              p.vy += (dy / d) * f
+            }
+            if (burst) {
+              p.vx += (Math.random() - 0.5) * 14 * dpr
+              p.vy += (Math.random() - 0.5) * 14 * dpr
+            }
+            p.vx += (p.hx - p.x) * 0.1
+            p.vy += (p.hy - p.y) * 0.1
+            p.vx *= 0.8
+            p.vy *= 0.8
+            p.x += p.vx
+            p.y += p.vy
+            if (Math.abs(p.vx) + Math.abs(p.vy) > 0.05 || Math.abs(p.hx - p.x) > 0.3)
+              dotsMoving = true
           }
-          if (burst) {
-            p.vx += (Math.random() - 0.5) * 14 * dpr
-            p.vy += (Math.random() - 0.5) * 14 * dpr
-          }
-          p.vx += (p.hx - p.x) * 0.1
-          p.vy += (p.hy - p.y) * 0.1
-          p.vx *= 0.8
-          p.vy *= 0.8
-          p.x += p.vx
-          p.y += p.vy
-          if (Math.abs(p.vx) + Math.abs(p.vy) > 0.05 || Math.abs(p.hx - p.x) > 0.3) moving = true
         }
-        g.fillStyle = `hsl(${217 + p.t * 40},${light ? 78 : 90}%,${(light ? 46 : 62) + p.t * 6}%)`
-        g.beginPath()
-        g.arc(p.x, p.y, p.s, 0, 6.283)
-        g.fill()
+        bands.forEach((band, i) => {
+          g.fillStyle = bandColor[i]
+          g.beginPath()
+          for (const p of band) {
+            g.moveTo(p.x + p.s, p.y)
+            g.arc(p.x, p.y, p.s, 0, 6.283)
+          }
+          g.fill()
+        })
+        burst = false
+        if (dotsMoving) moving = true
+        else settled = true
       }
-      burst = false
       if (!reduced) {
         if (coarse) {
           const t = performance.now() / 1000
@@ -168,8 +202,9 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
         cy += (ty - cy) * 0.08
         // On touch, write the 3D transforms every other frame: the page is mid-range-phone heavy.
         if (!coarse || frame++ % 2 === 0) {
-          plane.style.setProperty('--rx', `${26 - cy * 4}deg`)
-          plane.style.setProperty('--rz', `${-5 + cx * 3}deg`)
+          // Write the transform itself, not a custom property: variables inherit, so changing one
+          // on the plane restyled every tile each frame.
+          plane.style.transform = `perspective(1800px) rotateX(${26 - cy * 4}deg) rotateZ(${-5 + cx * 3}deg) scale(1.18)`
           if (!coarse)
             cv.style.transform = `perspective(1000px) rotateY(${cx * 14}deg) rotateX(${-cy * 9}deg)`
         }
@@ -190,11 +225,13 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
       const r = cv.getBoundingClientRect()
       mx = ((e.clientX - r.left) * W) / r.width
       my = ((e.clientY - r.top) * H) / r.height
+      settled = false
       wake()
     }
     const onLeave = () => {
       mx = my = -1e3
       tx = ty = 0
+      settled = false
       wake()
     }
     const onDown = (e: PointerEvent) => {
@@ -221,7 +258,11 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
       if (visible) wake()
     })
     io.observe(scene)
-    const mo = new MutationObserver(draw)
+    const mo = new MutationObserver(() => {
+      recolor()
+      settled = false
+      wake()
+    })
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     document.fonts?.ready.then(build)
     build()
@@ -248,7 +289,7 @@ export function NotFoundScene({ tiles }: { tiles: NotFoundTile[] }) {
       <div className="nf-wall" aria-hidden="true">
         <div ref={planeRef} className="nf-plane">
           {LANES.map((l, i) => {
-            const row = rot(l.from)
+            const row = rot(l.from).slice(0, PER_LANE)
             return (
               <div key={i} className="nf-lane" data-rev={l.rev || undefined}>
                 <div className="nf-track" style={{ ['--dur' as string]: `${l.dur}s` }}>

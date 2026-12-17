@@ -28,7 +28,7 @@
   display: grid;
   align-content: center;
   gap: 18px;
-  transform: perspective(1800px) rotateX(var(--rx, 26deg)) rotateZ(var(--rz, -5deg)) scale(1.18);
+  transform: perspective(1800px) rotateX(26deg) rotateZ(-5deg) scale(1.18);
 }
 .nf-lane {
   overflow: hidden;
@@ -56,6 +56,7 @@
 
 .nf-tile {
   position: relative;
+  contain: layout style;
   display: grid;
   gap: 4px;
   width: 300px;
@@ -333,5 +334,12 @@
     min-height: 38px;
     padding: 6px 14px;
     font-size: 13.5px;
+  }
+}
+
+/* Phones and short screens only show ~4 rows anyway: drop the other two from layout entirely. */
+@media (max-width: 767px), (max-height: 560px) {
+  .nf-lane:nth-child(n + 5) {
+    display: none;
   }
 }
