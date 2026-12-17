@@ -347,7 +347,6 @@ export function HeroSection() {
             <div>
               <p className="text-ds-muted flex items-center gap-2 font-mono text-[13px]">
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="bg-ds-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
                   <span className="bg-ds-success relative inline-flex h-2 w-2 rounded-full" />
                 </span>
                 Immediate joiner · Available for frontend roles · Remote/Hybrid in India

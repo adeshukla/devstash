@@ -264,7 +264,7 @@ export function MetaTagGenerator() {
               onClick={handleDraft}
               disabled={!content.trim()}
               size="sm"
-              className="w-full sm:w-auto"
+              className="w-full sm:w-auto sm:shrink-0 sm:whitespace-nowrap"
             >
               Draft title &amp; description
             </Button>

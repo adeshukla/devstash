@@ -261,7 +261,7 @@ export function SessionsBar({
       className="border-ds-border bg-ds-surface mb-5 rounded-xl border"
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-        <p className="text-ds-muted min-w-0 flex-1 text-sm" aria-live="polite">
+        <p className="text-ds-muted min-w-[min(100%,15rem)] flex-1 text-sm" aria-live="polite">
           <span className="text-ds-text font-medium">{heading} · </span>
           {status}
         </p>

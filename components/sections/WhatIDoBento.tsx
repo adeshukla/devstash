@@ -60,9 +60,7 @@ const PROOF: Record<'frontend' | 'seo' | 'automation', Proof[]> = {
 function ProofLinks({ items }: { items: Proof[] }) {
   return (
     <div className="mt-6 flex flex-wrap items-center gap-2">
-      <span className="text-ds-muted mr-1 font-mono text-xs tracking-wide uppercase">
-        See it in
-      </span>
+      <span className="text-ds-muted mr-1 text-sm">See it in</span>
       {items.map(({ slug, name, href }) => {
         const { Mark } = projectBrand(slug)
         return (
@@ -167,7 +165,7 @@ export function WhatIDoBento() {
             {/* These are Google's "good" thresholds, used as the budget every
                 page is held to — labelled as such so they can't read as a
                 measured result. */}
-            <p className="border-ds-border text-ds-muted mt-6 border-t pt-6 font-mono text-xs tracking-wide uppercase">
+            <p className="border-ds-border text-ds-text mt-6 border-t pt-6 text-sm font-medium">
               Performance budget · every page
             </p>
             <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3 sm:gap-x-8">
@@ -191,9 +189,7 @@ export function WhatIDoBento() {
 
           {/* ── SEO-Ready — an actual SERP preview, the thing this claim produces ── */}
           <div className="border-ds-border bg-ds-surface rounded-card border p-8 lg:col-span-5">
-            <p className="text-ds-muted mb-3 font-mono text-xs tracking-wide uppercase">
-              Search preview
-            </p>
+            <p className="text-ds-text mb-3 text-sm font-medium">Search preview</p>
             <div className="border-ds-border bg-ds-surface2 rounded-lg border p-4">
               <p className="text-ds-success truncate font-mono text-xs">
                 devstash.me › projects › css-shapes-playground

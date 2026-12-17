@@ -695,9 +695,11 @@ Current task: [what you want to do]
 - Lint is `--max-warnings=0`. `react-hooks/set-state-in-effect` is an error; existing uses carry an inline disable with a reason.
 - CI: unit tests in the typecheck job; a Responsive QA job (200px-1440px) runs against the production build on PRs into main.
 - Plans and drafts: `docs/seo-keywords.md` (keyword targets, discoverability), `docs/launch-posts.md` (backlink kit).
-- Still pending on user: real photo, one real quote, backlinks, Search Console properties for each subdomain.
+- Still pending on user: one real quote, backlinks, Search Console properties for each subdomain.
 
 **Version note (Jun 2026):** This file's tech stack was corrected against the live `package.json` —
 Next.js is **16.2.6** (not 15), React is pinned at **19.2.4**, Zod is **^4.4.3** (v4 API, breaking
 from v3), Resend is **^6.12.4**, tailwind-merge is **^3.6.0**, and **@vercel/speed-insights ^2.0.0**
 is installed and wired (previously undocumented). Always cross-check `package.json` directly if in doubt.
+
+Session shuru karte waqt HANDOFF.md padho.

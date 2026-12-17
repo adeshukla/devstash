@@ -633,6 +633,7 @@ export function OgImageMaker() {
               <Button
                 type="button"
                 size="sm"
+                className="shrink-0 whitespace-nowrap"
                 onClick={() => void fromAddress()}
                 disabled={addrBusy}
               >

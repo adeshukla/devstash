@@ -148,7 +148,6 @@ export default function ContactPage() {
                     <Icon name="calendar" className="h-4 w-4 flex-shrink-0" />
                     Availability
                     <span className="relative flex h-2 w-2" aria-hidden="true">
-                      <span className="bg-ds-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
                       <span className="bg-ds-success relative inline-flex h-2 w-2 rounded-full" />
                     </span>
                   </h2>

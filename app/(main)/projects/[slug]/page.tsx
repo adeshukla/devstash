@@ -175,7 +175,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <div className="flex flex-wrap gap-3">
                   {project.liveUrl && (
                     <Button href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      Live Demo →
+                      <Icon name="external-link" className="h-4 w-4" />
+                      Live Demo
                     </Button>
                   )}
                   {project.githubUrl && (
@@ -185,7 +186,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      GitHub →
+                      <Icon name="github" className="h-4 w-4" />
+                      GitHub
                     </Button>
                   )}
                 </div>
