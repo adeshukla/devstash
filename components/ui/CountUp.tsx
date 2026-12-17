@@ -45,8 +45,12 @@ export function CountUp({ value, suffix = '' }: { value: number; suffix?: string
   }, [value, suffix])
 
   return (
-    <span ref={ref} className="count-up tabular-nums">
-      {`${value}${suffix}`}
+    <span className="tabular-nums">
+      {/* The ticking digits are decoration: assistive tech reads the final value once. */}
+      <span ref={ref} className="count-up" aria-hidden="true">
+        {`${value}${suffix}`}
+      </span>
+      <span className="sr-only">{`${value}${suffix}`}</span>
     </span>
   )
 }

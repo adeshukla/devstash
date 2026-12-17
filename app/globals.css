@@ -56,7 +56,7 @@
      (normalizes any path's real length to 1, so this one keyframe works for
      a circle, a checkmark, or anything else without hand-measuring pixel
      lengths). Used by the contact form's success checkmark. */
-  --animate-stroke-draw: strokeDraw 0.7s var(--ds-ease-smooth) forwards;
+  --animate-stroke-draw: strokeDraw 0.35s var(--ds-ease-smooth) forwards;
 
   @keyframes fadeUp {
     from {
@@ -108,7 +108,7 @@
   }
   @keyframes strokeDraw {
     from {
-      stroke-dashoffset: 1;
+      stroke-dashoffset: 1.1; /* past 1 so the round cap leaves no dot at the start */
     }
     to {
       stroke-dashoffset: 0;
@@ -1663,4 +1663,12 @@ textarea:autofill,
 select:autofill {
   color: var(--color-ds-text);
   background-color: var(--color-ds-surface2);
+}
+
+/* Theme ink wipe (ThemeToggle): the clip-path circle is animated in JS, so switch off the
+   default cross-fade that would otherwise fight it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

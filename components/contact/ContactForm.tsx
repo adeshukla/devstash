@@ -203,24 +203,22 @@ export function ContactForm() {
             cx="28"
             cy="28"
             r="25"
-            className="text-ds-success animate-stroke-draw motion-reduce:animate-none"
+            className="text-ds-success animate-stroke-draw motion-safe:[stroke-dashoffset:1.1] motion-reduce:animate-none"
             stroke="currentColor"
             strokeWidth="2.5"
             pathLength="1"
-            strokeDasharray="1"
-            strokeDashoffset="1"
+            strokeDasharray="1 2"
           />
           <path
             d="M17 29.5 24.5 37 39 20"
-            className="text-ds-success animate-stroke-draw motion-reduce:animate-none"
+            className="text-ds-success animate-stroke-draw motion-safe:[stroke-dashoffset:1.1] motion-reduce:animate-none"
             stroke="currentColor"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             pathLength="1"
-            strokeDasharray="1"
-            strokeDashoffset="1"
-            style={{ animationDelay: '0.35s' }}
+            strokeDasharray="1 2"
+            style={{ animationDelay: '0.2s' }}
           />
         </svg>
         <p className="text-ds-success text-lg font-semibold">Message sent!</p>

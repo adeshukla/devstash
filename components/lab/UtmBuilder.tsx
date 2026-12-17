@@ -54,6 +54,7 @@ import { UtmQr } from './UtmQr'
 import { UtmImport } from './UtmImport'
 import { ChannelNote } from './ChannelNote'
 import { AdsSuffixButton } from './AdsSuffixButton'
+import { UndoBar } from './UndoBar'
 
 const INITIAL: UtmFields = { url: '', source: '', medium: '', campaign: '', term: '', content: '' }
 const SHEET_KEY = KEYS.sheet
@@ -113,6 +114,7 @@ function Step({
 export function UtmBuilder() {
   const [fields, setFields] = useState<UtmFields>(INITIAL)
   const [bulk, setBulk] = useState(false)
+  const [undo, setUndo] = useState<{ message: string; restore: () => void } | null>(null)
   const [many, setMany] = useState('')
   const [channels, setChannels] = useState<ChannelPreset[]>([])
   const [customOpen, setCustomOpen] = useState(false)
@@ -848,8 +850,22 @@ export function UtmBuilder() {
             onRemove={(id) => updateRows(rows.filter((r) => r.id !== id))}
             onEdit={editRow}
             onQr={setQrUrl}
-            onClear={() => updateRows([])}
+            onClear={() => {
+              const before = rows
+              updateRows([])
+              // Reversible: undo instead of an "are you sure?" step.
+              setUndo({
+                message: `Cleared ${before.length} ${before.length === 1 ? 'link' : 'links'}.`,
+                restore: () => {
+                  updateRows(before)
+                  setUndo(null)
+                },
+              })
+            }}
           />
+        )}
+        {undo && (
+          <UndoBar message={undo.message} onUndo={undo.restore} onDismiss={() => setUndo(null)} />
         )}
 
         {/* The three steps and the saved list are the tool; everything else lives here, closed. */}

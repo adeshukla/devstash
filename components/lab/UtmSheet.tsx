@@ -46,7 +46,6 @@ export function UtmSheet({
 }) {
   const [copied, setCopied] = useState(false)
   const [copiedRow, setCopiedRow] = useState<string | null>(null)
-  const [confirmClear, setConfirmClear] = useState(false)
   const [printNote, setPrintNote] = useState('')
   const issues = [...lintRows(rows), ...ruleIssues(rows, rules)]
 
@@ -153,23 +152,9 @@ export function UtmSheet({
           <Button type="button" size="sm" variant="outline" onClick={printSheet}>
             Print QR sheet
           </Button>
-          {confirmClear ? (
-            <Button
-              type="button"
-              size="sm"
-              variant="danger"
-              onClick={() => {
-                onClear()
-                setConfirmClear(false)
-              }}
-            >
-              Yes, delete all
-            </Button>
-          ) : (
-            <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmClear(true)}>
-              Clear
-            </Button>
-          )}
+          <Button type="button" size="sm" variant="ghost" onClick={onClear}>
+            Clear
+          </Button>
         </div>
       </div>
 

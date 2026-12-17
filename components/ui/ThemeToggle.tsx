@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 
 type Theme = 'light' | 'dark'
 
@@ -53,15 +53,36 @@ export function ThemeToggle({ className }: { className?: string }) {
     setTheme(applied === 'light' ? 'light' : 'dark')
   }, [])
 
-  function toggle() {
+  function toggle(e: MouseEvent<HTMLButtonElement>) {
     const next: Theme = theme === 'light' ? 'dark' : 'light'
-    setTheme(next)
-    document.documentElement.setAttribute('data-theme', next)
-    try {
-      localStorage.setItem(STORAGE_KEY, next)
-    } catch {
-      // localStorage unavailable (private mode, etc.) — theme just won't persist.
+    const apply = () => {
+      document.documentElement.setAttribute('data-theme', next)
+      try {
+        localStorage.setItem(STORAGE_KEY, next)
+      } catch {
+        // localStorage unavailable (private mode, etc.) — theme just won't persist.
+      }
     }
+    setTheme(next)
+    // Ink wipe: the new theme grows as a circle from the button. Feature-detected, and
+    // skipped (instant switch) under reduced motion.
+    if (
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return apply()
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = box.left + box.width / 2
+    const y = box.top + box.height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    document
+      .startViewTransition(apply)
+      .ready.then(() =>
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 520, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+        )
+      )
   }
 
   return (

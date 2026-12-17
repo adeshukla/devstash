@@ -18,6 +18,7 @@ import {
 import { saveBlob } from './saveFile'
 import { readStored, writeStored } from './storage'
 import { trackLab } from './track'
+import { UndoBar } from './UndoBar'
 
 const newId = () => crypto.randomUUID()
 const when = (iso: string) =>
@@ -80,7 +81,7 @@ export function SessionsBar({
   const [restored, setRestored] = useState<string | null>(null)
   const [renaming, setRenaming] = useState<string | null>(null)
   const [renameTo, setRenameTo] = useState('')
-  const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
+  const [undo, setUndo] = useState<{ message: string; restore: () => void } | null>(null)
   const ready = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -193,11 +194,22 @@ export function SessionsBar({
   }
 
   function remove(s: Session) {
+    const before = sessions
+    const wasCurrent = current === s.id
     commit(removeSession(sessions, s.id))
-    if (current === s.id) setCurrent(null)
-    setConfirmDelete(null)
+    if (wasCurrent) setCurrent(null)
     trackLab(tool, 'session_delete')
-    say(`Deleted “${s.name}”.`)
+    setMessage('')
+    // Reversible: undo instead of an "are you sure?" step.
+    setUndo({
+      message: `Deleted “${s.name}”.`,
+      restore: () => {
+        commit(before)
+        if (wasCurrent) setCurrent(s.id)
+        setUndo(null)
+        say(`Restored “${s.name}”.`)
+      },
+    })
   }
 
   async function exportFile(list: Session[], base: string) {
@@ -314,6 +326,10 @@ export function SessionsBar({
             )}
           </form>
 
+          {undo && (
+            <UndoBar message={undo.message} onUndo={undo.restore} onDismiss={() => setUndo(null)} />
+          )}
+
           {message && (
             <p
               role="status"
@@ -420,25 +436,14 @@ export function SessionsBar({
                           CSV
                         </button>
                       )}
-                      {confirmDelete === s.id ? (
-                        <button
-                          type="button"
-                          aria-label={`Confirm delete ${s.name}`}
-                          onClick={() => remove(s)}
-                          className="text-ds-error font-medium"
-                        >
-                          Yes, delete
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          aria-label={`Delete ${s.name}`}
-                          onClick={() => setConfirmDelete(s.id)}
-                          className="text-ds-muted hover:text-ds-error"
-                        >
-                          Delete
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        aria-label={`Delete ${s.name}`}
+                        onClick={() => remove(s)}
+                        className="text-ds-muted hover:text-ds-error"
+                      >
+                        Delete
+                      </button>
                     </div>
                   )}
                 </li>
