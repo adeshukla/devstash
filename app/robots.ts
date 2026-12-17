@@ -1,7 +1,10 @@
 import { MetadataRoute } from 'next'
+import { isProductionSite } from '@/content/metadata/site.config'
 
 export default function robots(): MetadataRoute.Robots {
   const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://devstash.me'
+
+  if (!isProductionSite) return { rules: [{ userAgent: '*', disallow: '/' }] }
 
   return {
     rules: [

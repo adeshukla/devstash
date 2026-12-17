@@ -1,5 +1,9 @@
 // content/metadata/site.config.ts
 
+// Only the real domain may be indexed. Staging, previews and localhost stay out of Google
+// even if Vercel Authentication is ever switched off.
+export const isProductionSite = process.env.NEXT_PUBLIC_SITE_URL === 'https://devstash.me'
+
 export const siteConfig = {
   name: 'DevStash',
   domain: 'devstash.me',

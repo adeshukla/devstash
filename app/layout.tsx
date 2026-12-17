@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { DM_Sans, JetBrains_Mono } from 'next/font/google'
-import { siteConfig } from '@/content/metadata/site.config'
+import { siteConfig, isProductionSite } from '@/content/metadata/site.config'
 import { buildOgImageUrl } from '@/lib/seo/ogImage'
 import { Analytics, ClarityLoader, GtmNoScript } from '@/components/layout/Analytics'
 import { AnalyticsClicks } from '@/components/layout/AnalyticsClicks'
@@ -95,11 +95,11 @@ export const metadata: Metadata = {
     images: [{ url: defaultOgImage, alt: siteConfig.name }],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: isProductionSite,
+    follow: isProductionSite,
     googleBot: {
-      index: true,
-      follow: true,
+      index: isProductionSite,
+      follow: isProductionSite,
       'max-image-preview': 'large',
       'max-snippet': -1,
       'max-video-preview': -1,

@@ -44,6 +44,13 @@ test('robots.txt does not block render-critical /_next/ assets', () => {
   assert.ok(!/disallow:\s*\[[^\]]*'\/_next\/'/.test(robots))
 })
 
+test('robots.ts blocks everything off the production domain', () => {
+  const robots = fs.readFileSync('app/robots.ts', 'utf8')
+  assert.ok(
+    robots.includes("if (!isProductionSite) return { rules: [{ userAgent: '*', disallow: '/' }] }")
+  )
+})
+
 import { extensions } from '../../content/metadata/extensions.ts'
 
 test('extensions: unique slugs and ids, real install ids, SEO-sized summaries', () => {
