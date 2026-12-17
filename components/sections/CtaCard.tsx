@@ -33,20 +33,6 @@ export function CtaCard({
         )}
       >
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_right,black,transparent_75%)] opacity-60"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 1px 1px, var(--color-ds-border2) 1px, transparent 0)',
-            backgroundSize: '20px 20px',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="bg-ds-accent/20 pointer-events-none absolute -top-24 -right-16 h-60 w-60 rounded-full blur-3xl"
-        />
-
-        <div
           className={cn(
             'relative flex flex-col gap-6',
             !compact && 'lg:flex-row lg:items-center lg:justify-between lg:gap-12'

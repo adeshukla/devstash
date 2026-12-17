@@ -49,11 +49,11 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
                           src={post.featuredImage}
                           alt={post.title}
                           fill
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          className="object-cover transition-transform duration-200 group-hover:scale-105"
                           sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                         />
                       ) : (
-                        <div className="h-full w-full transition-transform duration-300 group-hover:scale-105">
+                        <div className="h-full w-full transition-transform duration-200 group-hover:scale-105">
                           <CategoryIllustration
                             category={post.category}
                             kind="blog"

@@ -20,7 +20,6 @@ export function AboutProfileCard() {
         aria-hidden="true"
         className="border-ds-border2 absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border"
       />
-      <div className="from-ds-accent/15 pointer-events-none absolute -inset-5 -z-10 rounded-full bg-gradient-to-br via-transparent to-transparent blur-2xl" />
 
       <div className="border-ds-border bg-ds-surface relative overflow-hidden rounded-2xl border shadow-2xl shadow-black/30">
         <div className="relative aspect-[16/11] w-full">

@@ -14,14 +14,23 @@ interface CalloutProps {
   children: React.ReactNode
 }
 
+// Line icons (24x24, stroke) so callouts don't depend on emoji rendering.
+const CALLOUT_ICON: Record<NonNullable<CalloutProps['type']>, string> = {
+  info: 'M12 16v-4M12 8h.01M22 12a10 10 0 11-20 0 10 10 0 0120 0z',
+  warning:
+    'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z',
+  tip: 'M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0012 2z',
+  danger: 'M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9L7.9 2zM12 8v4M12 16h.01',
+}
+
 function Callout({ type = 'info', title, children }: CalloutProps) {
   const config = {
-    info: { border: 'border-ds-accent', bg: 'bg-ds-accent/5', icon: 'ℹ' },
-    warning: { border: 'border-ds-warning', bg: 'bg-ds-warning/5', icon: '⚠' },
-    tip: { border: 'border-ds-success', bg: 'bg-ds-success/5', icon: '💡' },
-    danger: { border: 'border-ds-error', bg: 'bg-ds-error/5', icon: '🚨' },
+    info: { border: 'border-ds-accent', bg: 'bg-ds-accent/5', text: 'text-ds-accent' },
+    warning: { border: 'border-ds-warning', bg: 'bg-ds-warning/5', text: 'text-ds-warning' },
+    tip: { border: 'border-ds-success', bg: 'bg-ds-success/5', text: 'text-ds-success' },
+    danger: { border: 'border-ds-error', bg: 'bg-ds-error/5', text: 'text-ds-error' },
   }
-  const { border, bg, icon } = config[type]
+  const { border, bg, text } = config[type]
 
   return (
     <div
@@ -33,8 +42,19 @@ function Callout({ type = 'info', title, children }: CalloutProps) {
       )}
     >
       {title && (
-        <p className="text-ds-text mb-1 font-semibold">
-          <span className="mr-2">{icon}</span>
+        <p className="text-ds-text mb-1 flex items-center gap-2 font-semibold">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={cn('h-4 w-4 shrink-0', text)}
+          >
+            <path d={CALLOUT_ICON[type]} />
+          </svg>
           {title}
         </p>
       )}
@@ -199,7 +219,7 @@ export const mdxComponents: MDXComponents = {
             alt={alt ?? ''}
             width={720}
             height={400}
-            className="w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+            className="w-full object-cover transition-transform duration-200 hover:scale-[1.03]"
           />
         </div>
         {alt && <figcaption className="text-ds-muted mt-2 text-center text-sm">{alt}</figcaption>}

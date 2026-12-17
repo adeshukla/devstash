@@ -403,7 +403,7 @@ export function ProjectsExplorer({ projects }: { projects: ExplorerProject[] }) 
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'shrink-0 transition-[transform,color] duration-300 group-hover:translate-x-1',
+                          'shrink-0 transition-[transform,color] duration-200 group-hover:translate-x-0.5',
                           isActive
                             ? 'text-ds-accent rotate-90 lg:rotate-0'
                             : 'text-ds-muted group-hover:text-ds-accent'

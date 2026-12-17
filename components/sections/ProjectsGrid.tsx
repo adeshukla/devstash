@@ -102,11 +102,11 @@ export function ProjectsGrid({ projects, showAll = false }: ProjectsGridProps) {
                               src={project.image}
                               alt={project.title}
                               fill
-                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              className="object-cover transition-transform duration-200 group-hover:scale-105"
                               sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
                             />
                           ) : (
-                            <div className="h-full w-full transition-transform duration-300 group-hover:scale-105">
+                            <div className="h-full w-full transition-transform duration-200 group-hover:scale-105">
                               <ProjectCover slug={project.slug} />
                             </div>
                           )}

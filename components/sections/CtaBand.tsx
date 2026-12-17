@@ -35,15 +35,6 @@ export function CtaBand({
         <Reveal>
           <CardTilt>
             <div className="card-spotlight card-glow rounded-card border-ds-border bg-ds-surface relative overflow-hidden border p-5 sm:p-12 lg:p-14">
-              <div
-                aria-hidden="true"
-                className="bg-ds-accent/15 pointer-events-none absolute -top-28 -right-24 h-72 w-72 rounded-full blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="bg-ds-purple/10 pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full blur-3xl"
-              />
-
               <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
                 <div>
                   <p className="text-ds-muted flex items-center gap-2 font-mono text-xs">

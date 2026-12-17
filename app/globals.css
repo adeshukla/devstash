@@ -526,6 +526,12 @@ select:focus-visible {
 }
 /* Reduced motion: straight to the finished state */
 @media (prefers-reduced-motion: reduce) {
+  /* Hover/press transitions snap instead of moving. */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
   .flow .flow-fill {
     transform: none;
   }
@@ -1394,23 +1400,7 @@ html[data-hero-intro] .hero-ov-design {
    in a ring (that read as heavy/boxy on plain nav pills — see .ring-hover
    above, which is for pills and chips instead). */
 .active-nav-gradient {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-ds-accent),
-    var(--color-ds-purple),
-    var(--color-ds-accent),
-    var(--color-ds-purple)
-  );
-  background-size: 250% 100%;
-  /* A flat 4px bar was too thin to read against a translucent/blurred
-     header, especially in light mode — a soft glow makes it register at a
-     glance without changing its actual size. */
-  box-shadow: 0 0 8px 0.5px color-mix(in srgb, var(--color-ds-accent) 65%, transparent);
-}
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .active-nav-gradient {
-    animation: gradientShift 3s ease infinite;
-  }
+  background-color: var(--color-ds-accent);
 }
 
 /* Growing accent→purple underline for plain text links (footer nav, contact

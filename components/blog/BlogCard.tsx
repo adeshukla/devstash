@@ -71,13 +71,13 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
               src={post.featuredImage}
               alt={post.title}
               fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-cover transition-transform duration-200 group-hover:scale-105"
               sizes={
                 featured ? '(min-width: 768px) 288px, 100vw' : '(min-width: 1024px) 384px, 100vw'
               }
             />
           ) : (
-            <div className="h-full w-full transition-transform duration-300 group-hover:scale-105">
+            <div className="h-full w-full transition-transform duration-200 group-hover:scale-105">
               <CategoryIllustration category={post.category} kind="blog" seed={post.slug} />
             </div>
           )}
