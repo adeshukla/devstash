@@ -1,0 +1,6 @@
+docs
+scripts/footer-room
+tests
+playwright-report
+test-results
+*.log

@@ -19,6 +19,7 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  opacity: 0.78;
   -webkit-mask-image: radial-gradient(ellipse 100% 95% at 50% 50%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 100% 95% at 50% 50%, #000 55%, transparent 100%);
 }
@@ -135,32 +136,22 @@
       0 16px 30px -16px rgb(15 23 42 / 0.3);
   }
 }
-@media (min-width: 1024px) {
-  [data-theme='light'] .nf-veil {
-    background: radial-gradient(
-      ellipse 40% 54% at 50% 50%,
-      var(--color-ds-bg) 56%,
-      color-mix(in srgb, var(--color-ds-bg) 94%, transparent) 70%,
-      color-mix(in srgb, var(--color-ds-bg) 45%, transparent) 86%,
-      transparent 100%
-    );
-  }
-}
 [data-theme='light'] .nf-tile i {
   color: color-mix(in srgb, var(--k) 62%, var(--color-ds-text));
 }
 
-/* the patch that keeps the headline and buttons readable over the wall */
+/* A soft shade behind the text only: small solid core, long falloff, so the wall stays visible. */
 .nf-veil {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 36% 48% at 50% 50%,
-    var(--color-ds-bg) 46%,
-    color-mix(in srgb, var(--color-ds-bg) 93%, transparent) 64%,
-    color-mix(in srgb, var(--color-ds-bg) 40%, transparent) 82%,
+    ellipse 28% 47% at 50% 50%,
+    color-mix(in srgb, var(--color-ds-bg) 95%, transparent) 0%,
+    color-mix(in srgb, var(--color-ds-bg) 92%, transparent) 46%,
+    color-mix(in srgb, var(--color-ds-bg) 70%, transparent) 64%,
+    color-mix(in srgb, var(--color-ds-bg) 28%, transparent) 84%,
     transparent 100%
   );
 }
@@ -183,7 +174,7 @@
 .nf-dots {
   display: block;
   /* capped by height as well, so the 404 never pushes the page into a scroll */
-  width: min(860px, 100%, calc(34svh * 2.8667));
+  width: min(540px, 100%, calc(34svh * 2.8667));
   aspect-ratio: 860 / 300;
   cursor: crosshair;
   touch-action: pan-y;
@@ -252,7 +243,7 @@
 
 /* Heading and copy scale with the screen's height too, so the whole page fits one screen. */
 .nf .nf-h1 {
-  font-size: clamp(22px, min(4.6vw, 5.4svh), 56px);
+  font-size: clamp(22px, min(4.6vw, 5.4svh), 44px);
 }
 .nf .nf-sub {
   font-size: clamp(14px, 2.3svh, 17px);
