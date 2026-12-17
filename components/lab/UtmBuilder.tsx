@@ -68,7 +68,7 @@ const chip = (active: boolean) =>
     : 'border-ds-border text-ds-muted hover:border-ds-accent hover:text-ds-accent rounded-lg border px-3 py-1.5 text-sm transition-colors'
 
 const textButton =
-  'text-ds-accent-strong hover:underline focus-visible:ring-ds-accent rounded text-sm focus-visible:ring-2 focus-visible:outline-none'
+  'text-ds-accent-strong hover:underline focus-visible:ring-ds-accent inline-flex min-h-6 items-center rounded text-sm focus-visible:ring-2 focus-visible:outline-none'
 
 function Step({
   n,
@@ -711,7 +711,7 @@ export function UtmBuilder() {
               </button>
             </div>
             <details className="group">
-              <summary className="text-ds-muted hover:text-ds-accent cursor-pointer text-sm select-none">
+              <summary className="text-ds-muted hover:text-ds-accent cursor-pointer py-1 text-sm select-none">
                 More options (optional)
               </summary>
               <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">

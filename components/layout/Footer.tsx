@@ -119,7 +119,7 @@ export function Footer() {
             <address className="mt-4 not-italic">
               <a
                 href={`mailto:${siteConfig.author.email}`}
-                className="link-underline text-ds-muted hover:text-ds-accent font-mono text-[14px] transition-colors"
+                className="link-underline text-ds-muted hover:text-ds-accent inline-flex min-h-6 items-center font-mono text-[14px] transition-colors"
               >
                 {siteConfig.author.email}
               </a>
@@ -197,14 +197,14 @@ export function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="link-underline text-ds-muted hover:text-ds-text font-mono text-[12px] transition-colors"
+                    className="link-underline text-ds-muted hover:text-ds-text inline-flex min-h-6 items-center font-mono text-[12px] transition-colors"
                   >
                     {label}
                   </Link>
                 </li>
               ))}
               <li>
-                <CookieSettingsButton className="link-underline text-ds-muted hover:text-ds-text font-mono text-[12px] transition-colors" />
+                <CookieSettingsButton className="link-underline text-ds-muted hover:text-ds-text inline-flex min-h-6 items-center font-mono text-[12px] transition-colors" />
               </li>
             </ul>
           </nav>

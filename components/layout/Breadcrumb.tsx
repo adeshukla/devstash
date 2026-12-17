@@ -48,7 +48,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
                   <>
                     <Link
                       href={item.url}
-                      className="text-ds-muted hover:text-ds-accent font-mono text-[12px] transition-colors"
+                      className="text-ds-muted hover:text-ds-accent inline-flex min-h-6 items-center font-mono text-[12px] transition-colors"
                       itemProp="item"
                     >
                       <span itemProp="name">{item.name}</span>

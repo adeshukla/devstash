@@ -117,7 +117,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
                 <Link
                   key={tag}
                   href={`/blog/tag/${tag}`}
-                  className="bg-ds-surface2 text-ds-muted hover:text-ds-accent rounded px-2 py-0.5 font-mono text-xs transition-colors"
+                  className="bg-ds-surface2 text-ds-muted hover:text-ds-accent inline-flex min-h-6 items-center rounded px-2 py-0.5 font-mono text-xs transition-colors"
                 >
                   #{tag}
                 </Link>

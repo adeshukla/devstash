@@ -81,7 +81,7 @@ export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: 
           <button
             type="button"
             onClick={() => setTagsOpen((o) => !o)}
-            className="text-ds-muted hover:text-ds-text mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase lg:pointer-events-none"
+            className="text-ds-muted hover:text-ds-text mb-2 flex min-h-6 items-center gap-1.5 text-xs font-semibold tracking-widest uppercase lg:pointer-events-none"
             aria-expanded={tagsOpen}
           >
             Tags
@@ -109,7 +109,7 @@ export function BlogFilter({ categories, tags, selectedCategory, selectedTag }: 
                 scroll={false}
                 aria-current={selectedTag === tag ? 'true' : undefined}
                 className={cn(
-                  'ring-hover rounded border px-2.5 py-0.5 font-mono text-xs transition-colors',
+                  'ring-hover inline-flex min-h-6 items-center rounded border px-2.5 py-0.5 font-mono text-xs transition-colors',
                   selectedTag === tag
                     ? 'border-ds-accent bg-ds-accent/10 text-ds-accent'
                     : 'border-ds-border bg-ds-surface2 text-ds-muted hover:border-ds-border2 hover:text-ds-text'

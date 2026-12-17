@@ -334,6 +334,17 @@ body {
   border-radius: 4px;
 }
 
+/* Text fields: many carry Tailwind's outline-none and signal focus only by a 1px
+   border colour. Unlayered, so it wins over utilities; keeps a 2px ring for keyboard
+   focus without changing how the field looks for the mouse. */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='hidden']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-ds-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
 /* ── Scrollbar ── */
 ::-webkit-scrollbar {
   width: 6px;

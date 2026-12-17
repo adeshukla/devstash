@@ -232,7 +232,7 @@ function Detail({ tool }: { tool: Row }) {
         <button
           type="button"
           onClick={copy}
-          className="text-ds-muted hover:text-ds-accent text-sm font-medium transition-colors"
+          className="text-ds-muted hover:text-ds-accent inline-flex min-h-6 items-center text-sm font-medium transition-colors"
         >
           <span aria-live="polite">{copied ? 'Link copied ✓' : 'Copy link'}</span>
         </button>

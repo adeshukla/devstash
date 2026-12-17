@@ -9,7 +9,7 @@ import { hasRealImage, statusConfig } from '@/components/sections/ProjectsGrid'
 import type { Project } from '@/types/project'
 
 const linkClass =
-  'text-ds-muted hover:text-ds-accent inline-flex items-center gap-1.5 text-xs font-medium transition-colors'
+  'text-ds-muted hover:text-ds-accent inline-flex min-h-6 items-center gap-1.5 text-xs font-medium transition-colors'
 
 function ProjectLinks({ project }: { project: Project }) {
   return (
