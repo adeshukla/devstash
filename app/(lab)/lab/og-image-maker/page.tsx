@@ -1,6 +1,7 @@
 import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
+import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { OgImageMaker } from '@/components/lab/OgImageMaker'
 import { FaqSection } from '@/components/sections/FaqSection'
@@ -93,7 +94,7 @@ export default function OgImageMakerPage() {
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">
           Free tool by Adesh Shukla — your pictures and text stay in your browser; only a web
-          address you type is sent to fetch its picture.
+          address you type is sent to fetch its picture. <CaseStudyLink slug="og-image-maker" />
         </p>
       </main>
     </>

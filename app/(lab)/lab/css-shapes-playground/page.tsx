@@ -1,6 +1,7 @@
 import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
+import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { ShapeCustomizer } from '@/components/lab/ShapeCustomizer'
@@ -422,7 +423,8 @@ export default function CssShapesPlaygroundPage() {
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">
-          Free tool by Adesh Shukla — every effect above is live CSS, copyable from this page.
+          Free tool by Adesh Shukla — every effect above is live CSS, copyable from this page.{' '}
+          <CaseStudyLink slug="css-shapes-playground" />
         </p>
 
         <style>{`

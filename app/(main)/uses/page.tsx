@@ -9,7 +9,7 @@ import { CategoryIndex, type IndexGroup } from '@/components/sections/CategoryIn
 
 const title = 'Uses — The Stack Behind This Site'
 const description =
-  'The languages, frameworks and services this site and its projects are built on, each confirmed from the repo itself. Next.js, TypeScript, Tailwind, Vercel, n8n and more.'
+  'The languages, frameworks and services this site and its projects are built on, each confirmed from the repo: Next.js, TypeScript, Tailwind, Vercel and n8n.'
 
 export const metadata: Metadata = buildMetadata({
   title,

@@ -79,11 +79,11 @@ export default function AiContentPipelinePage() {
         <section className="border-ds-border border-t px-6 py-16">
           <div className="mx-auto max-w-2xl">
             <h2 className="text-ds-text mb-4 text-xl font-bold">
-              Why a humanizing pass, and why measure it
+              Why a copy-edit pass, and why measure it
             </h2>
             <p className="text-ds-muted leading-relaxed">
               First drafts from an LLM tend to lean on the same tells — “in conclusion”, “delve
-              into”, “leverage”, “comprehensive”. The second call is a targeted rewrite instructed
+              into”, “leverage”, “comprehensive”. The second call is a targeted copy-edit instructed
               to avoid that exact list, and the metrics panel counts how many of those phrases show
               up before and after — a small, concrete eval instead of just trusting that it worked.
             </p>

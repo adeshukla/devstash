@@ -1,6 +1,7 @@
 import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
+import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { IllustrationStudio } from '@/components/lab/IllustrationStudio'
@@ -89,7 +90,8 @@ export default function IllustrationGeneratorPage() {
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">
-          Free tool by Adesh Shukla. Characters from Open Peeps by Pablo Stanley (CC0).
+          Free tool by Adesh Shukla. Characters from Open Peeps by Pablo Stanley (CC0).{' '}
+          <CaseStudyLink slug="illustration-generator" />
         </p>
       </main>
     </>
