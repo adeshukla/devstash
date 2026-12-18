@@ -9,7 +9,7 @@ const STEPS: { label: string; note: string }[] = [
   { label: 'Accounts', note: 'CA student, then tax compliance' },
   { label: 'UX', note: 'Pulled toward the web, tried Figma' },
   { label: 'Front-end', note: 'Landing pages and marketing sites' },
-  { label: 'Now', note: 'Building tools for developers' },
+  { label: 'Now', note: 'Building tools, automations and websites' },
 ]
 
 export function AboutProfileCard() {

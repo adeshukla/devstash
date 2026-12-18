@@ -102,18 +102,17 @@ export function Footer() {
                     'drop-shadow(0 0 6px color-mix(in srgb, var(--color-ds-accent) 25%, transparent))',
                 }}
               >
-                <LogoMark size={44} />
+                <LogoMark size={38} />
               </span>
               <span
-                className="text-ds-text text-[24px] font-bold"
+                className="text-ds-text text-[21px] leading-none font-bold"
                 style={{ letterSpacing: '-0.04em' }}
               >
                 <span className="text-ds-accent">Dev</span>Stash
               </span>
             </Link>
             <p className="text-ds-muted text-[14px] leading-[1.7]">
-              A modern developer ecosystem for engineering, automation, AI workflows, and frontend
-              systems.
+              Front-end developer building tools, automations and websites.
             </p>
             {/* Contact */}
             <address className="mt-4 not-italic">

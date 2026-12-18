@@ -55,7 +55,7 @@ const TIMELINE = [
 const CURRENTLY: { icon: IconName; text: string }[] = [
   {
     icon: 'devtools',
-    text: 'Building developer tools — Pare, Build Components and Praxis, each live on its own subdomain',
+    text: 'Building tools, automations and websites — Pare, Build Components and Praxis are live on their own subdomains',
   },
   {
     icon: 'frontend',
@@ -113,8 +113,8 @@ export default function AboutPage() {
                   Six years on the web since, mostly landing pages — CSS, responsive layout, keeping
                   an older codebase alive, and fixing the accessibility and speed problems that show
                   up once a page is live. I was at Chetu India until 30 November 2026. Now I&apos;m
-                  available straight away, and I keep building tools for other developers: Pare,
-                  Build Components, Praxis, the free Lab and a set of VS Code extensions.
+                  available straight away, and I keep building tools, automations and websites:
+                  Pare, Build Components, Praxis, the free Lab and a set of VS Code extensions.
                 </p>
               </div>
 

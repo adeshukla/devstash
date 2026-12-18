@@ -64,6 +64,10 @@ export function MobileNav({ items }: MobileNavProps) {
   // Close on route change — page already navigated, so snap shut immediately
   useEffect(() => {
     window.clearTimeout(closeTimeoutRef.current)
+    // A new page starts at the top. Closing the menu restores the scroll offset
+    // saved when it opened, which would put the new page back where the old
+    // one was.
+    scrollYRef.current = 0
     // eslint-disable-next-line react-hooks/set-state-in-effect -- snap shut after a route change
     setEntered(false)
     setOpen(false)
