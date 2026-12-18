@@ -1,7 +1,6 @@
 import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
-import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
 import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
@@ -104,8 +103,7 @@ export default function Ga4EventBuilderPage() {
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">
           Free tool by Adesh Shukla — fully client-side, nothing you enter here is sent anywhere.
-          Rules from Google&apos;s documentation, which changes; check it for anything critical.{' '}
-          <CaseStudyLink slug="ga4-event-builder" />
+          Rules from Google&apos;s documentation, which changes; check it for anything critical.
         </p>
       </main>
     </>

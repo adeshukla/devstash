@@ -1,7 +1,6 @@
 import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
-import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
 import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
@@ -189,8 +188,7 @@ export default function MetaTagGeneratorPage() {
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">
-          Free tool by Adesh Shukla — everything runs client-side, nothing is sent anywhere.{' '}
-          <CaseStudyLink slug="meta-tag-generator" />
+          Free tool by Adesh Shukla — everything runs client-side, nothing is sent anywhere.
         </p>
       </main>
     </>
