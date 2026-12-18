@@ -45,7 +45,7 @@ _Jul 2021 – Nov 2026 · 5+ yrs · Internal Marketing Web Team, Noida_
 - Maintained a long-lived **Bootstrap 3** codebase, making layout and responsive changes without breaking existing pages.
 - Improved **Core Web Vitals** (PageSpeed Insights) and fixed accessibility issues found via **WAVE** audits — semantic structure, contrast, alt text, asset weight.
 - Worked directly with overseas stakeholders on requirements and delivery cycles.
-- Team Lead for 4–5 months, reviewing the team's work, until a company-wide cost-reduction restructuring merged teams and moved me back to Senior UI Developer.
+- Team Lead for 4–5 months, reviewing the team's work, until teams were merged in a company-wide restructuring.
 
 ### Frontend Developer — IS Software Solutions Pvt. Ltd.
 
@@ -59,14 +59,13 @@ _Feb 2020 – Jul 2021 · 1.5 yrs_
   [london-propertymanagement.com](https://london-propertymanagement.com) ·
   [retailfurnishing.com](https://retailfurnishing.com)
 
-## Selected Work
+## Projects
 
-### DevStash — devstash.me
-
-- Public developer site — 25-post technical blog and four browser-based CSS/SEO tools. Product direction, content and UI/UX are mine; built with AI assistance which I directed and reviewed.
-- Verified in production: **Lighthouse Accessibility 100 and SEO 100** (mobile) — semantic structure, contrast, structured data and sitemaps.
+- **Praxis** — [praxis.devstash.me](https://praxis.devstash.me) · Frontend interview-prep platform: 755 lessons, 19 tracks, AI mock interviewer, spaced repetition. Next.js, React, TypeScript, Supabase, PostgreSQL.
+- **Build Components** — [build-components.devstash.me](https://build-components.devstash.me) · 125 accessible UI components, exported as React + Tailwind or plain HTML/CSS/JS. Next.js, TypeScript, Tailwind CSS v4, Playwright, axe-core.
+- **Pare** — [pare.devstash.me](https://pare.devstash.me) · Browser-only optimiser for images, fonts and code; WebAssembly codecs, no upload, works offline. React, TypeScript, Vite, WebAssembly.
 
 ## Education
 
 - **B.Com** — CCS University · 2017
-- **CA Intermediate (not completed)** — ICAI · 2011–2019 · left the course and moved into IT
+- **CA Intermediate** — ICAI · not completed
