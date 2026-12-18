@@ -1,71 +1,45 @@
 # Adesh Shukla — Résumé
 
-> **The PDF is now generated from `docs/resume.html`, not from this file.**
-> Edit that, then re-export (open it in a browser and Ctrl+P → Save as PDF, A4,
-> margins 12mm/13mm) and replace `public/resume-adesh-shukla.pdf`.
->
-> Kept below as a plain-text mirror of what the PDF says, so the content is
-> greppable and reviewable in the repo.
+> The PDF is generated from `docs/resume.html` (`pnpm resume:pdf`) into
+> `public/resume-adesh-shukla.pdf`. This file is a plain-text mirror.
 
----
+**Frontend Developer** | Responsive UI, Landing Pages & Web Performance
 
-# Adesh Shukla
+shuklaadesh7@gmail.com | +91 88023 45568 | Ghaziabad, India | Remote or hybrid | Open to relocation
+devstash.me | github.com/adeshukla | linkedin.com/in/adeshukla
 
-**UI Developer** · Landing Pages · CSS · Web Performance · 6+ Years
+## Professional Summary
 
-+91-8802345568 · shuklaadesh7@gmail.com · Ghaziabad, UP · Open to relocate
-[devstash.me](https://devstash.me) · [linkedin.com/in/adeshukla](https://www.linkedin.com/in/adeshukla) · Available: Immediate – 30 days
+Frontend Developer with 6+ years of experience building responsive websites, campaign landing pages and admin interfaces from design files. Fixes mobile layout issues and helps teams improve page speed and accessibility. Available immediately for full-time roles.
 
-## Summary
+## Professional Experience
 
-Frontend developer with 6+ years building fast, reliable, responsive web
-interfaces. Senior UI Developer on Chetu's marketing web team, maintaining the
-company's own website and building campaign landing pages designed to turn
-visitors into leads. Keeps a long-lived Bootstrap codebase regression-free and
-improves accessibility and page speed on production sites.
+### Senior UI Developer | Chetu India Pvt. Ltd. — Jul 2021 – Nov 2026
 
-## Skills
+- Maintained Chetu's corporate website and built campaign landing pages designed to turn visitors into leads, using HTML, SCSS, Bootstrap and JavaScript.
+- Collaborated with the marketing team on page UX, reworking existing pages to resolve usability problems while keeping them fast and fully responsive.
+- Improved Core Web Vitals through asset optimization and performance analysis in PageSpeed Insights. Resolved accessibility issues found in WAVE audits, including semantic structure, color contrast and missing alt text.
+- Team lead for 4–5 months, reviewing frontend work, coordinating releases and meeting delivery deadlines with US stakeholders.
 
-- **Core:** HTML5, CSS3, SCSS/SASS, CSS Grid, Flexbox, responsive & cross-browser layout
-- **Frameworks:** Bootstrap 3/4/5, Tailwind CSS, jQuery
-- **CMS:** WordPress (themes, content, plugins), PHP-based page templates
-- **Performance:** Core Web Vitals, PageSpeed Insights, Lighthouse, image/asset optimisation
-- **Accessibility:** WAVE audits, semantic HTML, colour contrast, alt text
-- **JavaScript:** Reading, modifying and integrating JS/jQuery in existing codebases; strengthening core fundamentals
-- **Tooling:** Git, VS Code, Cursor AI, GitHub Copilot, Claude
+### Frontend Developer | IS Software Solutions Pvt. Ltd. — Feb 2020 – Jul 2021
 
-## Work Experience
+- Built mobile-first web pages and admin interfaces with HTML, CSS, JavaScript, Bootstrap and WordPress.
+- Client sites: InStyle Direct | Benham and Reeves | London Property Management | Retail Furnishing
 
-### Senior UI Developer — Chetu India Pvt. Ltd.
+## Technical Skills
 
-_Jul 2021 – Nov 2026 · 5+ yrs · Internal Marketing Web Team, Noida_
+- **Frontend:** HTML5, CSS3, SCSS, CSS Grid, Flexbox, JavaScript (ES6+), Bootstrap, jQuery, WordPress
+- **Web quality:** Core Web Vitals, Lighthouse, WCAG, semantic HTML, technical SEO, cross-browser testing
+- **Project tech:** React.js, Next.js, TypeScript, Tailwind CSS, Vite, REST APIs, Supabase
+- **Tools:** Git, GitHub Actions, Playwright, axe-core, Claude Code, GitHub Copilot
 
-- Maintained the **company's own website** and built its **campaign landing pages**, designed to convert visitors into leads, using HTML5, CSS3, SCSS, Bootstrap and jQuery.
-- Owned the company website and its subdomain landing sites end to end — build, updates and post-launch fixes.
-- Maintained a long-lived **Bootstrap 3** codebase, making layout and responsive changes without breaking existing pages.
-- Improved **Core Web Vitals** (PageSpeed Insights) and fixed accessibility issues found via **WAVE** audits — semantic structure, contrast, alt text, asset weight.
-- Worked directly with overseas stakeholders on requirements and delivery cycles.
-- Team Lead for 4–5 months, reviewing the team's work, until teams were merged in a company-wide restructuring.
+## Selected Independent Projects
 
-### Frontend Developer — IS Software Solutions Pvt. Ltd.
-
-_Feb 2020 – Jul 2021 · 1.5 yrs_
-
-- Built responsive web pages and **admin panel UIs** using HTML5, CSS3, JavaScript and Bootstrap — mobile-first and cross-device.
-- Maintained **WordPress** sites — content updates, template edits and CSS-heavy layout work.
-- Joined as an intern and was retained as a full-time employee.
-- Client work: [instyledirect.com](https://instyledirect.com) ·
-  [benhams.com](https://benhams.com) ·
-  [london-propertymanagement.com](https://london-propertymanagement.com) ·
-  [retailfurnishing.com](https://retailfurnishing.com)
-
-## Projects
-
-- **Praxis** — [praxis.devstash.me](https://praxis.devstash.me) · Frontend interview-prep platform: 755 lessons, 19 tracks, AI mock interviewer, spaced repetition. Next.js, React, TypeScript, Supabase, PostgreSQL.
-- **Build Components** — [build-components.devstash.me](https://build-components.devstash.me) · 125 accessible UI components, exported as React + Tailwind or plain HTML/CSS/JS. Next.js, TypeScript, Tailwind CSS v4, Playwright, axe-core.
-- **Pare** — [pare.devstash.me](https://pare.devstash.me) · Browser-only optimiser for images, fonts and code; WebAssembly codecs, no upload, works offline. React, TypeScript, Vite, WebAssembly.
+- **Motion Lab** — 17 animated landing page demos, 12 reusable industry templates, Lighthouse CI mobile checks, reduced-motion support.
+- **Build Components** — 137 configurable components for React + Tailwind and plain HTML/CSS/JS, tested with Playwright, axe-core and keyboard checks.
+- **Pare** — browser-based optimizer for images, fonts and code; WebAssembly and Web Workers, offline, no upload.
+- **Praxis** — Next.js + Supabase interview-prep platform: 755 lessons, 19 tracks, AI mock interviews, spaced repetition.
 
 ## Education
 
-- **B.Com** — CCS University · 2017
-- **CA Intermediate** — ICAI · not completed
+- **Bachelor of Commerce (B.Com)** | CCS University | 2017
