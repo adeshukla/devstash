@@ -81,14 +81,14 @@ test.describe('Lab hub', () => {
       'aria-pressed',
       'true'
     )
-    await expect(list(page).getByRole('button')).toHaveCount(11)
+    await expect(list(page).getByRole('link')).toHaveCount(11)
     // The first tool is open already, so the right side is never empty.
     await expect(
       page.getByRole('heading', { name: 'Meta Tag Generator & SEO Preview', level: 3 })
     ).toBeVisible()
 
     await list(page)
-      .getByRole('button', { name: /UTM Link Builder/ })
+      .getByRole('link', { name: /UTM Link Builder/ })
       .click()
     await expect(page.getByRole('heading', { name: 'UTM Link Builder', level: 3 })).toBeVisible()
     await expect(page.getByText('utm_campaign=spring-sale').first()).toBeVisible()
@@ -97,8 +97,8 @@ test.describe('Lab hub', () => {
     await expect(page.getByRole('tabpanel').getByRole('listitem').first()).toBeVisible()
 
     await filters.getByRole('button', { name: /^Get found/ }).click()
-    await expect(list(page).getByRole('button')).toHaveCount(2)
-    await expect(list(page).getByRole('button', { name: /UTM Link Builder/ })).toHaveCount(0)
+    await expect(list(page).getByRole('link')).toHaveCount(2)
+    await expect(list(page).getByRole('link', { name: /UTM Link Builder/ })).toHaveCount(0)
   })
 
   test('a group can be opened from its address and the address follows the filter', async ({
@@ -109,10 +109,10 @@ test.describe('Lab hub', () => {
       'aria-pressed',
       'true'
     )
-    await expect(list(page).getByRole('button')).toHaveCount(2)
+    await expect(list(page).getByRole('link')).toHaveCount(2)
     // The WhatsApp tool has a working box that builds a real link.
     await list(page)
-      .getByRole('button', { name: /WhatsApp Link Generator/ })
+      .getByRole('link', { name: /WhatsApp Link Generator/ })
       .click()
     await expect(
       page.getByText(
@@ -129,7 +129,7 @@ test.describe('Lab hub', () => {
     page,
   }) => {
     await page.goto('/lab?job=share')
-    await expect(list(page).getByRole('button', { name: /QR Code Generator/ })).toHaveCount(1)
+    await expect(list(page).getByRole('link', { name: /QR Code Generator/ })).toHaveCount(1)
     await expect(page.getByRole('link', { name: /Open/ }).first()).toHaveAttribute(
       'href',
       '/lab/qr-code-generator'
@@ -142,7 +142,7 @@ test.describe('Lab hub', () => {
   test('copy link puts the full tool address on the clipboard', async ({ page }) => {
     await page.goto('/lab')
     await list(page)
-      .getByRole('button', { name: /UTM Link Builder/ })
+      .getByRole('link', { name: /UTM Link Builder/ })
       .click()
     await page.getByRole('button', { name: 'Copy link' }).click()
     const text = await page.evaluate(() => navigator.clipboard.readText())
@@ -151,9 +151,9 @@ test.describe('Lab hub', () => {
 
   test('the arrow keys move down the list', async ({ page }) => {
     await page.goto('/lab')
-    await list(page).getByRole('button').first().focus()
+    await list(page).getByRole('link').first().focus()
     await page.keyboard.press('ArrowDown')
-    await expect(list(page).getByRole('button').nth(1)).toHaveAttribute('aria-expanded', 'true')
+    await expect(list(page).getByRole('link').nth(1)).toHaveAttribute('aria-current', 'true')
   })
 
   test('has no automatically-detectable a11y violations in light and dark', async ({ page }) => {
@@ -339,7 +339,7 @@ test.describe('Every tool page has the same frame', () => {
         await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: scheme })
         await page.goto(path)
         await expect(page.locator('main').getByText(/^Free tool by Adesh Shukla/)).toBeVisible()
-        await expect(page.getByText(/\d+ questions/)).toBeVisible()
+        await expect(page.locator('main details').first()).toBeVisible() // the FAQ
         const faq = await page.evaluate(() =>
           [...document.querySelectorAll('script[type="application/ld+json"]')].some((s) =>
             (s.textContent ?? '').includes('"FAQPage"')
@@ -1081,10 +1081,9 @@ test.describe('My sessions', () => {
     await page.getByRole('button', { name: 'Open Holi' }).click()
     await expect(page.getByLabel('WhatsApp number')).toHaveValue('99999 11111')
 
-    // Deleting asks twice.
+    // Deleting is one click and reversible: an undo bar replaces the "are you sure?" step.
     await page.getByRole('button', { name: 'Delete Holi', exact: true }).click()
-    await expect(page.getByRole('button', { name: 'Open Holi' })).toBeVisible()
-    await page.getByRole('button', { name: 'Confirm delete Holi' }).click()
+    await expect(page.getByText('Deleted “Holi”.')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Open Holi' })).toHaveCount(0)
   })
 
@@ -1109,7 +1108,6 @@ test.describe('My sessions', () => {
     expect(body.sessions[0].data.message).toBe('Hi 👋')
 
     await page.getByRole('button', { name: 'Delete Launch', exact: true }).click()
-    await page.getByRole('button', { name: 'Confirm delete Launch' }).click()
     await expect(page.getByRole('button', { name: 'Open Launch' })).toHaveCount(0)
     await page.getByLabel('Import a sessions file').setInputFiles(path)
     await expect(page.getByText('Added 1 session.')).toBeVisible()
@@ -1195,15 +1193,13 @@ test.describe('Lab hub: search and try-it boxes', () => {
     await page.goto('/lab')
     await box(page).fill('whatsapp')
     await expect(page.getByText(/tools? match/)).toBeVisible()
-    await expect(list(page).getByRole('button', { name: /WhatsApp Link Generator/ })).toBeVisible()
-    await expect(list(page).getByRole('button', { name: /QR Code Generator/ })).toBeVisible()
-    await expect(list(page).getByRole('button', { name: /UTM Data Cleaner for GA4/ })).toHaveCount(
-      0
-    )
+    await expect(list(page).getByRole('link', { name: /WhatsApp Link Generator/ })).toBeVisible()
+    await expect(list(page).getByRole('link', { name: /QR Code Generator/ })).toBeVisible()
+    await expect(list(page).getByRole('link', { name: /UTM Data Cleaner for GA4/ })).toHaveCount(0)
     await box(page).fill('zzzz')
     await expect(page.getByText(/Nothing matches that/)).toBeVisible()
     await page.getByRole('button', { name: 'Clear' }).click()
-    await expect(list(page).getByRole('button')).toHaveCount(11)
+    await expect(list(page).getByRole('link')).toHaveCount(11)
   })
 
   test('the slash key focuses the search box', async ({ page }) => {
@@ -1218,12 +1214,12 @@ test.describe('Lab hub: search and try-it boxes', () => {
   test('the UTM and event boxes work without leaving the hub', async ({ page }) => {
     await page.goto('/lab')
     await list(page)
-      .getByRole('button', { name: /UTM Link Builder/ })
+      .getByRole('link', { name: /UTM Link Builder/ })
       .click()
     await page.getByLabel('Campaign name').fill('Diwali Offer')
     await expect(page.getByText(/utm_campaign=diwali-offer/).first()).toBeVisible()
     await list(page)
-      .getByRole('button', { name: /GA4 Event Generator/ })
+      .getByRole('link', { name: /GA4 Event Generator/ })
       .click()
     await page.getByLabel('Event name').fill('2bad name')
     await expect(page.getByText(/must start with a letter/)).toBeVisible()
@@ -1243,7 +1239,7 @@ test.describe('Lab hub: search and try-it boxes', () => {
     }
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/lab')
-    const row = list(page).getByRole('button', { name: /UTM Link Builder/ })
+    const row = list(page).getByRole('link', { name: /UTM Link Builder/ })
     await row.click()
     // On a phone the detail opens under its row.
     await expect(page.getByRole('heading', { name: 'UTM Link Builder', level: 3 })).toBeVisible()
@@ -1302,7 +1298,6 @@ test.describe('My sessions on the other tools', () => {
     await shape.getByRole('button', { name: 'Open Hero blob' }).click()
     await expect(page.getByText('border-radius: 30% 30% 30% 30%;').first()).toBeVisible()
     await shape.getByRole('button', { name: 'Delete Hero blob', exact: true }).click()
-    await shape.getByRole('button', { name: 'Confirm delete Hero blob' }).click()
     await expect(shape.getByRole('button', { name: 'Open Hero blob' })).toHaveCount(0)
   })
 
@@ -1450,7 +1445,7 @@ test.describe('Lab list pictures', () => {
     page,
   }) => {
     await page.goto('/lab')
-    const rows = page.getByRole('list', { name: 'Tools' }).getByRole('button')
+    const rows = page.getByRole('list', { name: 'Tools' }).getByRole('link')
     expect(await rows.count()).toBeGreaterThanOrEqual(10)
     expect(await page.getByRole('list', { name: 'Tools' }).locator('svg').count()).toBe(0)
     await expect(page.locator('.ac-art svg.ta').first()).toBeVisible()
@@ -1477,7 +1472,7 @@ test.describe('Lab list pictures', () => {
 
   test('every tool has its own picture', async ({ page }) => {
     await page.goto('/lab')
-    const rows = page.getByRole('list', { name: 'Tools' }).getByRole('button')
+    const rows = page.getByRole('list', { name: 'Tools' }).getByRole('link')
     const n = await rows.count()
     const seen = new Set<string>()
     for (let i = 0; i < n; i++) {
