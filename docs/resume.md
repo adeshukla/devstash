@@ -18,10 +18,11 @@
 
 ## Summary
 
-UI developer with 6+ years building marketing and landing-page front-ends for
-overseas clients. Shipped 200+ PPC landing pages to live campaign deadlines,
-kept a long-lived Bootstrap codebase regression-free, and improved accessibility
-and page-speed on production sites. Team Lead for 4–5 months.
+Frontend developer with 6+ years building fast, reliable, responsive web
+interfaces. Senior UI Developer on Chetu's marketing web team, maintaining the
+company's own website and building campaign landing pages designed to turn
+visitors into leads. Keeps a long-lived Bootstrap codebase regression-free and
+improves accessibility and page speed on production sites.
 
 ## Skills
 
@@ -39,7 +40,7 @@ and page-speed on production sites. Team Lead for 4–5 months.
 
 _Jul 2021 – Nov 2026 · 5+ yrs · Internal Marketing Web Team, Noida_
 
-- Built and shipped **200+ PPC landing pages** and marketing UIs using HTML5, CSS3, SCSS, Bootstrap and jQuery, to live campaign deadlines.
+- Maintained the **company's own website** and built its **campaign landing pages**, designed to convert visitors into leads, using HTML5, CSS3, SCSS, Bootstrap and jQuery.
 - Owned the company website and its subdomain landing sites end to end — build, updates and post-launch fixes.
 - Maintained a long-lived **Bootstrap 3** codebase, making layout and responsive changes without breaking existing pages.
 - Improved **Core Web Vitals** (PageSpeed Insights) and fixed accessibility issues found via **WAVE** audits — semantic structure, contrast, alt text, asset weight.
