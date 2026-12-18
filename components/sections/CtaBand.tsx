@@ -37,8 +37,11 @@ export function CtaBand({
             <div className="card-spotlight card-glow rounded-card border-ds-border bg-ds-surface relative overflow-hidden border p-5 sm:p-12 lg:p-14">
               <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
                 <div>
-                  <p className="text-ds-muted flex items-center gap-2 font-mono text-xs">
-                    <span className="bg-ds-success h-2 w-2 rounded-full" aria-hidden="true" />
+                  <p className="text-ds-muted flex items-start gap-2 font-mono text-xs">
+                    <span
+                      className="bg-ds-success mt-1 h-2 w-2 shrink-0 rounded-full"
+                      aria-hidden="true"
+                    />
                     Open now · reply within 24 hours
                   </p>
                   <h2 className="text-ds-text mt-4 text-2xl font-bold tracking-tight sm:text-4xl">

@@ -6,7 +6,7 @@ export const INTRO_VIDEO = {
   width: 1280,
   height: 720,
   durationSeconds: 81,
-  title: 'DevStash in 80 seconds — Adesh Shukla, UI developer',
+  title: 'DevStash in 80 seconds — Adesh Shukla, front-end developer',
   description:
     'A narrated tour of what Adesh Shukla builds: Pare, Build Components, Praxis, Motion Lab and the AI content pipeline — fast, accessible, honest web work.',
   // Google wants a full date-time with a time zone; a bare date is flagged in Search Console.

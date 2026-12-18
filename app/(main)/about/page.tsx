@@ -5,20 +5,16 @@ import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { buildOgImageUrl } from '@/lib/seo/ogImage'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildIntroVideoSchema, buildPersonSchema } from '@/lib/schema/builders'
-import { siteConfig } from '@/content/metadata/site.config'
 import { stack } from '@/lib/site/stack'
 import { Button, Reveal, AboutProfileCard } from '@/components/ui'
-import { PageFacts } from '@/components/ui/PageFacts'
-import { getAllProjects } from '@/lib/markdown/projects'
-import { getAllPosts } from '@/lib/markdown/blog'
 import { Icon, type IconName } from '@/components/icons/Icon'
 import { TechStack } from '@/components/sections/TechStack'
 import { IntroVideo } from '@/components/ui/IntroVideo'
 import { CtaCard } from '@/components/sections/CtaCard'
 
-const title = 'About Adesh Shukla — UI Developer'
+const title = 'About Adesh Shukla — Front-End Developer'
 const description =
-  'UI developer, 6+ years — 200+ PPC landing pages for US clients, plus responsive, accessible, fast CSS. Remote from India, open to UI roles.'
+  'Front-end developer in India: fast, accessible, conversion-focused pages, plus free developer tools and VS Code extensions. Open to roles and freelance work.'
 
 export const metadata: Metadata = buildMetadata({
   title,
@@ -39,7 +35,7 @@ const TIMELINE = [
     // as Team Lead are in the résumé bullets, not the title line.
     role: 'Senior UI Developer',
     company: 'Chetu India Pvt. Ltd.',
-    desc: 'Built 200+ high-conversion PPC landing pages for US-based clients. Internal marketing web team. Last working day: 30 November 2026.',
+    desc: "Built PPC landing pages and marketing sites for the company's own campaigns, as part of the internal marketing web team: responsive CSS, accessibility and page speed. Last working day: 30 November 2026.",
   },
   {
     // Company name and dates aligned to docs/resume.html, which was rebuilt
@@ -59,17 +55,17 @@ const TIMELINE = [
 const CURRENTLY: { icon: IconName; text: string }[] = [
   {
     icon: 'devtools',
-    text: 'Building DevStash — projects, a blog, free Lab tools and VS Code extensions in one place',
+    text: 'Building developer tools — Pare, Build Components and Praxis, each live on its own subdomain',
   },
   {
     icon: 'frontend',
-    text: 'Growing the Lab — 11 free tools so far, from UTM links to an AI content pipeline',
+    text: 'Growing the Lab — free browser tools for UTM links, QR codes, share images and more',
   },
   { icon: 'editor', text: 'Publishing VS Code extensions for PHP, MySQL and live preview' },
   { icon: 'automation', text: 'Automating workflows with n8n and local LLMs (Ollama)' },
   {
     icon: 'career',
-    text: 'Immediate joiner · open to frontend roles · remote worldwide, or hybrid in India',
+    text: 'Available now · frontend roles or freelance projects · remote worldwide, or hybrid in India',
   },
 ]
 
@@ -90,10 +86,6 @@ function SectionHead({ n, title, lede }: { n: string; title: string; lede?: stri
 }
 
 export default function AboutPage() {
-  // Counted from the content at build time, so these can never drift out of date.
-  const projectCount = getAllProjects().length
-  const postCount = getAllPosts().length
-
   return (
     <>
       <JsonLd data={buildPersonSchema()} />
@@ -118,12 +110,11 @@ export default function AboutPage() {
                   analyst and a front-end developer.
                 </p>
                 <p>
-                  6+ years on the web since. Most of it has been landing pages at volume — CSS,
-                  responsive layout, keeping an older codebase alive, and fixing the accessibility
-                  and speed problems that show up once a page is actually live. I was at Chetu India
-                  building landing pages for US clients until 30 November 2026. Now I&apos;m an
-                  immediate joiner, building <span className="text-ds-accent-strong">DevStash</span>{' '}
-                  while I look for my next role.
+                  Six years on the web since, mostly landing pages — CSS, responsive layout, keeping
+                  an older codebase alive, and fixing the accessibility and speed problems that show
+                  up once a page is live. I was at Chetu India until 30 November 2026. Now I&apos;m
+                  available straight away, and I keep building tools for other developers: Pare,
+                  Build Components, Praxis, the free Lab and a set of VS Code extensions.
                 </p>
               </div>
 
@@ -132,33 +123,12 @@ export default function AboutPage() {
                 <Button href="/contact" variant="outline">
                   Let&apos;s connect
                 </Button>
-                <Button
-                  href="/resume-adesh-shukla.pdf"
-                  download
-                  data-analytics-event="cv_viewed"
-                  variant="resume"
-                  iconRight={<Icon name="download" className="h-4 w-4" />}
-                >
-                  Download résumé
-                </Button>
               </div>
             </div>
 
             <div className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end">
               <AboutProfileCard />
             </div>
-          </div>
-
-          {/* The proof in four numbers — two he has stated, two counted from the site. */}
-          <div className="max-w-site mx-auto px-6">
-            <PageFacts
-              items={[
-                { value: 6, suffix: '+', label: 'years on the web' },
-                { value: 200, suffix: '+', label: 'landing pages, US clients' },
-                { value: projectCount, label: 'projects shipped' },
-                { value: postCount, label: 'blog posts' },
-              ]}
-            />
           </div>
         </section>
 
@@ -257,9 +227,9 @@ export default function AboutPage() {
             <SectionHead n="05" title="What is DevStash?" />
             <div className="text-ds-muted flex max-w-[70ch] flex-col gap-4 text-lg leading-relaxed">
               <p>
-                DevStash (devstash.me) is the personal site of Adesh Shukla, a UI developer in
-                India. It holds his project case studies, a blog about frontend development, Next.js
-                and workflow automation, and a set of free browser tools in the{' '}
+                DevStash (devstash.me) is the personal site of Adesh Shukla, a front-end developer
+                in India. It holds his project case studies, a blog about frontend development,
+                Next.js and workflow automation, and a set of free browser tools in the{' '}
                 <Link
                   href="/lab"
                   className="text-ds-accent-strong decoration-ds-accent/40 hover:decoration-ds-accent underline underline-offset-2"
@@ -288,7 +258,7 @@ export default function AboutPage() {
           <div className="max-w-site mx-auto px-6">
             <Reveal>
               <CtaCard
-                eyebrow="Immediate joiner · reply within 24 hours"
+                eyebrow="Available now · reply within 24 hours"
                 title="Want to work together?"
                 actions={
                   <>
@@ -304,14 +274,6 @@ export default function AboutPage() {
                       iconRight={<Icon name="download" className="h-4 w-4" />}
                     >
                       Download résumé
-                    </Button>
-                    <Button
-                      href={siteConfig.author.github}
-                      variant="outline"
-                      size="lg"
-                      iconLeft={<Icon name="github" className="h-4 w-4" />}
-                    >
-                      GitHub
                     </Button>
                   </>
                 }

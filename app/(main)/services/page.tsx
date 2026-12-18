@@ -32,7 +32,7 @@ const SERVICES: ServiceItem[] = [
     visual: 'landing',
     title: 'Landing Pages for Ads',
     tag: 'Google Ads · PPC campaigns',
-    body: 'Hand-coded, responsive pages for ad campaigns, shaped around one conversion goal. 200+ PPC landing pages delivered for US clients.',
+    body: 'Hand-coded, responsive pages for ad campaigns, shaped around one conversion goal: a headline that matches the ad and one clear action.',
     gets: [
       'One goal per page: a headline that matches the ad and a single clear action',
       'Fast on a real phone, built to the LCP, CLS and INP budget',
@@ -45,7 +45,7 @@ const SERVICES: ServiceItem[] = [
         label: 'Google Ads landing page checklist',
         href: '/blog/google-ads-landing-page-checklist',
       },
-      { label: 'Lessons from 200+ pages', href: '/blog/ppc-landing-page-conversion-lessons' },
+      { label: 'PPC landing page lessons', href: '/blog/ppc-landing-page-conversion-lessons' },
       { label: 'UTM Link Builder', href: '/lab/utm-builder/case-study' },
     ],
   },
@@ -137,7 +137,7 @@ const SERVICES: ServiceItem[] = [
 
 const FACTS = [
   ['Availability', 'Open now'],
-  ['Notice', 'Immediate joiner'],
+  ['Start', 'Available now'],
   ['Works', 'Remote, clients worldwide'],
   ['Pricing', 'Quoted per project'],
   ['Reply', 'Within 24 hours'],
@@ -195,7 +195,7 @@ const FAQ = [
   {
     question: 'Can you build landing pages for Google Ads campaigns?',
     answer:
-      'Yes. I have built 200+ PPC landing pages for US clients: one clear goal per page, fast on mobile, accessible, with form and tracking hooks ready for your ad platform.',
+      'Yes, it is the work I know best. One clear goal per page, fast on mobile, accessible, with form and tracking hooks ready for your ad platform.',
   },
   {
     question: 'Can you speed up my slow website?',
@@ -255,8 +255,11 @@ export default function ServicesPage() {
           />
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
             <div>
-              <p className="text-ds-muted flex items-center gap-2 font-mono text-xs">
-                <span className="bg-ds-success h-2 w-2 rounded-full" aria-hidden="true" />
+              <p className="text-ds-muted flex items-start gap-2 font-mono text-xs">
+                <span
+                  className="bg-ds-success mt-1 h-2 w-2 shrink-0 rounded-full"
+                  aria-hidden="true"
+                />
                 Available for freelance and contract work
               </p>
               <h1 className={`${H1_HEADLINE} mt-5`}>
@@ -267,7 +270,8 @@ export default function ServicesPage() {
               </h1>
               <p className="text-ds-muted mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
                 I build fast, accessible, SEO-ready sites and landing pages for clients in the US
-                and worldwide. 6+ years in, with 200+ PPC landing pages delivered for US clients.
+                and worldwide. Six years of front-end work, most of it conversion-focused landing
+                pages, and I build the developer tools I wish existed.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button href="/contact" size="lg">

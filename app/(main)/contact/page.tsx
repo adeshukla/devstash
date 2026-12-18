@@ -147,12 +147,12 @@ export default function ContactPage() {
                   <h2 className="text-ds-accent mb-2 flex items-center gap-2 font-mono text-sm font-medium">
                     <Icon name="calendar" className="h-4 w-4 flex-shrink-0" />
                     Availability
-                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                       <span className="bg-ds-success relative inline-flex h-2 w-2 rounded-full" />
                     </span>
                   </h2>
                   <p className="text-ds-muted text-sm">
-                    Immediate joiner. Open to contract and full-time.
+                    Available now. Open to contract and full-time.
                   </p>
                 </div>
 

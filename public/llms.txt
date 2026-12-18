@@ -1,18 +1,18 @@
 # DevStash
 
-> DevStash (devstash.me) is the personal site of Adesh Shukla, a UI developer in India, working with React and Next.js. It holds his project case studies, a technical blog on frontend, Next.js and workflow automation, and free browser tools.
+> DevStash (devstash.me) is the personal site of Adesh Shukla, a front-end developer in India, working with React and Next.js. It holds his project case studies, a technical blog on frontend, Next.js and workflow automation, and free browser tools.
 
 DevStash is not a generic portfolio template — it's the working site of one developer, covering shipped projects, technical writing, and free tools, all built by the same person whose name is on the site. It is not connected to the other products named DevStash (devstash.io, devstash.app, devstash.dev).
 
 ## Author
 
 - Name: Adesh Shukla
-- Role: UI developer — React/Next.js, web performance, accessibility, workflow automation
-- Availability: immediate joiner, open to frontend roles (last working day at Chetu India: 30 November 2026)
+- Role: Front-end developer — React/Next.js, web performance, accessibility, workflow automation
+- Availability: available now, open to frontend roles and freelance work (last working day at Chetu India: 30 November 2026)
 - [About](https://devstash.me/about)
 - [GitHub](https://github.com/adeshukla)
 - [LinkedIn](https://www.linkedin.com/in/adeshukla)
-- [Résumé (PDF)](https://devstash.me/resume-adesh-shukla.pdf): 6+ years; Senior UI Developer on Chetu's Marketing Department web team (200+ PPC landing pages; Team Lead for 4–5 months)
+- [Résumé (PDF)](https://devstash.me/resume-adesh-shukla.pdf): 6+ years; Senior UI Developer on Chetu's Marketing Department web team (PPC landing pages; Team Lead for 4–5 months)
 
 ## Projects
 
@@ -67,7 +67,7 @@ Free extensions published as `devstash` on the VS Code Marketplace and Open VSX 
 
 ## Other sections
 
-- [Services](https://devstash.me/services): freelance and contract work — custom websites, PPC landing pages (200+ delivered for US clients), website speed and Core Web Vitals fixes, React/Next.js frontends. Based in India; works remotely with US and international clients. Pricing is quoted per project via the contact page; reply within 24 hours.
+- [Services](https://devstash.me/services): freelance and contract work — custom websites, PPC landing pages, website speed and Core Web Vitals fixes, React/Next.js frontends. Based in India; works remotely with US and international clients. Pricing is quoted per project via the contact page; reply within 24 hours.
 - [Resources](https://devstash.me/resources): the docs, courses and references behind the author's projects, including the course he learned React from (Namaste React)
 - [Tools](https://devstash.me/tools): the author's real daily toolchain, from Claude Code and VS Code to PageSpeed Insights, WAVE and Playwright
 - [Contact](https://devstash.me/contact)

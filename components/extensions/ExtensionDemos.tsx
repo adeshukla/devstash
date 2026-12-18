@@ -224,7 +224,10 @@ function PhpDemo() {
       />
       <div className="border-ds-border bg-ds-surface mt-4 rounded-lg border p-4">
         <div className="flex items-center gap-2 font-mono text-sm">
-          <span className="bg-ds-success inline-block h-2 w-2 rounded-full" aria-hidden="true" />
+          <span
+            className="bg-ds-success inline-block h-2 w-2 shrink-0 rounded-full"
+            aria-hidden="true"
+          />
           <span className="text-ds-text break-all">http://{host}.localhost</span>
         </div>
         <p className="text-ds-muted mt-2 text-xs">

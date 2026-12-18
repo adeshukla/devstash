@@ -16,7 +16,7 @@ const AUTHORS: Record<
 > = {
   'Adesh Shukla': {
     name: 'Adesh Shukla',
-    bio: 'Front-end developer who came to the web from accounts, by way of an interest in UX. Building DevStash — a developer ecosystem covering automation, AI workflows, and modern frontend systems.',
+    bio: 'Front-end developer who came to the web from accounts, by way of an interest in UX. Builds fast, accessible interfaces, plus free tools and VS Code extensions for developers.',
     avatar: '/images/avatar.webp',
     github: siteConfig.author.github,
     twitter: siteConfig.author.x,

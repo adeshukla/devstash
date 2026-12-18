@@ -80,7 +80,13 @@ export function buildTechSkills(tailwindLabel: string): TechSkill[] {
 
   return [
     // Interface
-    brand('HTML', 'html5', 'structure', '200+ landing pages for US clients at Chetu.', 0),
+    brand(
+      'HTML',
+      'html5',
+      'structure',
+      'Semantic structure behind every landing page I have built.',
+      0
+    ),
     brand('CSS', 'css3', 'style', 'Hand-written CSS and SCSS behind those pages.', 0),
     brand(
       tailwindLabel,

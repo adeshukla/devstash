@@ -40,8 +40,11 @@ export function CtaCard({
         >
           <div className={cn(!compact && 'max-w-xl min-w-0 flex-1')}>
             {eyebrow && (
-              <p className="text-ds-muted flex items-center gap-2 font-mono text-xs">
-                <span className="bg-ds-success h-2 w-2 rounded-full" aria-hidden="true" />
+              <p className="text-ds-muted flex items-start gap-2 font-mono text-xs">
+                <span
+                  className="bg-ds-success mt-1 h-2 w-2 shrink-0 rounded-full"
+                  aria-hidden="true"
+                />
                 {eyebrow}
               </p>
             )}

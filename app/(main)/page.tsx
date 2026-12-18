@@ -27,9 +27,9 @@ import { getAllPosts, getFeaturedPosts } from '@/lib/markdown/blog'
 // The old title ("DevStash — Modern Developer Ecosystem") targeted a phrase
 // with no real search demand and rendered the brand name twice.
 export const metadata: Metadata = buildMetadata({
-  title: 'Adesh Shukla — Freelance UI Developer, India',
+  title: 'Adesh Shukla — Front-End Developer, India',
   description:
-    'Freelance UI developer in India, 6+ years. Custom websites and 200+ PPC landing pages for US clients — fast, accessible and SEO-ready. Immediate joiner.',
+    'Front-end developer in India building fast, accessible websites and conversion-focused landing pages, plus free tools and VS Code extensions for developers.',
 })
 
 export default function HomePage() {
@@ -150,11 +150,14 @@ export default function HomePage() {
               Let&apos;s build something
             </h2>
             <p className="text-ds-muted mt-3 text-lg">
-              Immediate joiner, open to frontend roles and freelance collaborations. Have a project,
-              a role, or just a question? I&apos;d love to hear about it.
+              Available now for frontend roles and freelance projects. Have a project, a role, or
+              just a question? I&apos;d love to hear about it.
             </p>
-            <p className="text-ds-muted mt-5 inline-flex items-center gap-2 font-mono text-xs">
-              <span className="bg-ds-success h-2 w-2 rounded-full" aria-hidden="true" />
+            <p className="text-ds-muted mt-5 flex items-start gap-2 font-mono text-xs">
+              <span
+                className="bg-ds-success mt-1 h-2 w-2 shrink-0 rounded-full"
+                aria-hidden="true"
+              />
               Open to roles and freelance · I aim to reply within 24 hours
             </p>
             <p className="text-ds-muted mt-4 text-sm">

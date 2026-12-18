@@ -263,7 +263,7 @@ const CODE: ReactNode[] = [
   <>
     {'      <'}
     {t('Status')}
-    {'>'}Immediate joiner · Available for frontend roles · Anywhere in India{'</'}
+    {'>'}Available now · Frontend roles and freelance · Remote or hybrid in India{'</'}
     {t('Status')}
     {'>'}
   </>,
@@ -350,11 +350,11 @@ export function HeroSection() {
         <HeroStage design={<DesignView />} code={<CodeView />}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-12 pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14">
             <div>
-              <p className="text-ds-muted flex items-center gap-2 font-mono text-[13px]">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="bg-ds-success relative inline-flex h-2 w-2 rounded-full" />
+              <p className="text-ds-muted flex items-start gap-2 font-mono text-[13px]">
+                <span className="mt-1.5 flex h-2 w-2 shrink-0">
+                  <span className="bg-ds-success inline-flex h-2 w-2 rounded-full" />
                 </span>
-                Immediate joiner · Available for frontend roles · Remote/Hybrid in India
+                Available now · Frontend roles and freelance · Remote or hybrid in India
               </p>
 
               <h1 className="text-ds-text mt-5 mb-6 text-[clamp(36px,5.6vw,80px)] leading-[1.03] font-bold tracking-[-0.035em]">
@@ -377,10 +377,8 @@ export function HeroSection() {
                   Prettier rewrites a `{' '}` fix straight back. */}
               <p className="text-ds-muted max-w-[54ch] text-base leading-relaxed sm:text-[17px]">
                 I&apos;m Adesh Shukla. I started in accounts, got drawn in by UX, and came out an
-                analyst who builds front-ends.{' '}
-                <strong className="text-ds-text font-semibold">6+ years</strong> on the web, mostly
-                landing pages at volume —{' '}
-                <strong className="text-ds-text font-semibold">200+</strong> for US clients.
+                analyst who builds front-ends. I make fast, accessible, conversion-focused pages,
+                and the tools and VS Code extensions other developers use.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-x-9 gap-y-5">

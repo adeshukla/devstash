@@ -8,8 +8,8 @@ import Image from 'next/image'
 const STEPS: { label: string; note: string }[] = [
   { label: 'Accounts', note: 'CA student, then tax compliance' },
   { label: 'UX', note: 'Pulled toward the web, tried Figma' },
-  { label: 'Front-end', note: '200+ landing pages for US clients' },
-  { label: 'Now', note: 'Building DevStash' },
+  { label: 'Front-end', note: 'Landing pages and marketing sites' },
+  { label: 'Now', note: 'Building tools for developers' },
 ]
 
 export function AboutProfileCard() {
@@ -36,13 +36,13 @@ export function AboutProfileCard() {
             className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
           />
           <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-black/55 py-1 pr-3 pl-2.5 font-mono text-[13px] text-white backdrop-blur-sm">
-            <span className="bg-ds-success h-2 w-2 rounded-full" aria-hidden="true" />
-            immediate joiner
+            <span className="bg-ds-success h-2 w-2 shrink-0 rounded-full" aria-hidden="true" />
+            available now
           </span>
           <div className="absolute right-4 bottom-3.5 left-4 flex items-end justify-between gap-3 text-white">
             <div>
               <p className="text-xl leading-tight font-semibold tracking-tight">Adesh Shukla</p>
-              <p className="mt-0.5 font-mono text-xs text-white/80">UI developer</p>
+              <p className="mt-0.5 font-mono text-xs text-white/80">Front-end developer</p>
             </div>
             <p className="font-mono text-xs text-white/80">Ghaziabad, India</p>
           </div>
@@ -88,7 +88,7 @@ export function AboutProfileCard() {
         </div>
 
         <div className="border-ds-border bg-ds-surface2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t px-5 py-3 text-sm">
-          <span className="text-ds-text font-medium">Open to frontend roles</span>
+          <span className="text-ds-text font-medium">Open to roles and freelance</span>
           <span className="text-ds-muted">Remote worldwide, or hybrid in India</span>
         </div>
       </div>

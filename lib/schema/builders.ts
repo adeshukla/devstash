@@ -36,9 +36,9 @@ export function buildPersonSchema(): WithContext<Person> {
     name: siteConfig.author.name,
     url: siteConfig.url,
     email: siteConfig.author.email,
-    jobTitle: 'UI Developer',
+    jobTitle: 'Front-End Developer',
     description:
-      'Freelance UI developer in India. Builds custom websites, PPC landing pages and fast, accessible React and Next.js frontends.',
+      'Front-end developer in India. Builds fast, accessible websites and conversion-focused landing pages with React and Next.js, plus free developer tools and VS Code extensions.',
     // Every profile that corroborates the same identity. The X handle was
     // already in site.config but had never been emitted here.
     sameAs: [siteConfig.author.github, siteConfig.author.linkedin, siteConfig.author.x],

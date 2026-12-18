@@ -117,7 +117,7 @@ export function IntroVideo() {
                     in 80 seconds.
                   </span>
                   <span className="text-ds-muted mt-[1.4cqw] hidden text-[clamp(12px,1.75cqw,15px)] @md:block">
-                    Adesh Shukla · UI developer · India
+                    Adesh Shukla · Front-end developer · India
                   </span>
                 </span>
                 <PlayPill />
