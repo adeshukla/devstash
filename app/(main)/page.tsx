@@ -60,14 +60,12 @@ export default function HomePage() {
       {/* Hero */}
       <HeroSection />
 
-      <div className="max-w-site mx-auto px-6 pb-12">
-        <AnswerSummary question="What does Adesh Shukla do?">
-          Adesh Shukla is a front-end developer in India who builds fast, accessible websites and
-          conversion-focused landing pages with React, Next.js and plain HTML and CSS, plus free
-          tools and VS Code extensions for developers. He is available now for frontend roles and
-          freelance projects, and replies within 24 hours.
-        </AnswerSummary>
-      </div>
+      <AnswerSummary question="What does Adesh Shukla do?" className="border-t">
+        Adesh Shukla is a front-end developer in India who builds fast, accessible websites and
+        conversion-focused landing pages with React, Next.js and plain HTML and CSS, plus free tools
+        and VS Code extensions for developers. He is available now for frontend roles and freelance
+        projects, and replies within 24 hours.
+      </AnswerSummary>
 
       {/* Featured projects as a draggable, flippable deck (links to /projects).
           Straight after the hero: proof before claims, and the page's one

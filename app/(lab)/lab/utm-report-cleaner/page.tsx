@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { UtmToolkitNav } from '@/components/lab/UtmToolkitNav'
@@ -68,6 +69,13 @@ export default function UtmReportCleanerPage() {
             <LabTour slug="utm-report-cleaner" />
           </div>
         </section>
+
+        <AnswerSummary question="Why is one campaign split across several rows?" width="max-w-5xl">
+          GA4 treats Spring_Sale, spring-sale and SPRING-SALE as three different values, so one
+          campaign shows up as several rows. The cleaner merges rows that match once capitals,
+          spaces and separators are ignored, and gives you the mapping. It cleans your copy of the
+          report; it does not change data in GA4.
+        </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-3xl rounded-2xl border p-5 sm:p-8">

@@ -2,6 +2,7 @@ import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { QrGenerator } from '@/components/lab/QrGenerator'
@@ -70,6 +71,13 @@ export default function QrCodeGeneratorPage() {
             <LabTour slug="qr-code-generator" />
           </div>
         </section>
+
+        <AnswerSummary question="Do these QR codes expire?" width="max-w-5xl">
+          No. These QR codes are static: what you type is stored inside the pattern itself, so there
+          is no redirect service and no subscription. They are made in your browser and nothing you
+          enter is uploaded. The trade-off is that a printed code cannot be pointed somewhere else
+          later.
+        </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-5xl rounded-2xl border p-5 sm:p-8">

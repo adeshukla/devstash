@@ -2,6 +2,7 @@ import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { IllustrationStudio } from '@/components/lab/IllustrationStudio'
@@ -58,6 +59,12 @@ export default function IllustrationGeneratorPage() {
             <LabTour slug="illustration-generator" />
           </div>
         </section>
+
+        <AnswerSummary question="Is this AI image generation?" width="max-w-5xl">
+          No. People scenes use Open Peeps characters by Pablo Stanley with props drawn for this
+          tool. Tech covers, charts, mockups and diagrams are drawn from what you type. There is no
+          image-generation model.
+        </AnswerSummary>
 
         <section className="px-4 py-8 sm:px-6 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-[1440px] rounded-2xl border p-3 sm:p-6">

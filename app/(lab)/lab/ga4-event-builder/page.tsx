@@ -2,6 +2,7 @@ import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { Ga4EventBuilder } from '@/components/lab/Ga4EventBuilder'
@@ -76,6 +77,13 @@ export default function Ga4EventBuilderPage() {
             <LabTour slug="ga4-event-builder" />
           </div>
         </section>
+
+        <AnswerSummary question="Why does GA4 drop an event?" width="max-w-5xl">
+          GA4 does not log events that break its rules: a name must start with a letter, use only
+          letters, numbers and underscores, stay within 40 characters, and avoid reserved names such
+          as page_view, scroll or click. Event names are case sensitive, so my_event and My_Event
+          are two different events. This builder checks a name before it ships.
+        </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-5xl rounded-2xl border p-5 sm:p-8">

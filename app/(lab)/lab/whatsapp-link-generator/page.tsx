@@ -2,6 +2,7 @@ import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { WhatsAppLink } from '@/components/lab/WhatsAppLink'
@@ -65,6 +66,13 @@ export default function WhatsAppLinkGeneratorPage() {
             <LabTour slug="whatsapp-link-generator" />
           </div>
         </section>
+
+        <AnswerSummary question="What is a WhatsApp click-to-chat link?" width="max-w-5xl">
+          A link that starts with wa.me followed by a phone number, and optionally a message. Anyone
+          who taps it opens a WhatsApp chat with that number, with your message already typed; they
+          still press send. This tool adds the country code, removes a leading 0 and shows the
+          number the link will open.
+        </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-5xl rounded-2xl border p-5 sm:p-8">

@@ -2,6 +2,7 @@ import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { MetaTagGenerator } from '@/components/lab/MetaTagGenerator'
@@ -80,6 +81,13 @@ export default function MetaTagGeneratorPage() {
             <LabTour slug="meta-tag-generator" />
           </div>
         </section>
+
+        <AnswerSummary question="What does the meta tag generator create?" width="max-w-5xl">
+          It shows how your link will look in Google, X and Facebook previews and generates HTML
+          meta tags, Next.js metadata, JSON-LD, FAQ schema, robots.ts, sitemap.ts and an
+          opengraph-image.tsx. FAQ schema probably will not give expandable results in Google now,
+          but the markup is valid and other search and AI tools can read it.
+        </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-4xl rounded-2xl border p-5 sm:p-8">

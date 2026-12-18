@@ -2,6 +2,7 @@ import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { OgImageMaker } from '@/components/lab/OgImageMaker'
 import { FaqSection } from '@/components/sections/FaqSection'
@@ -78,6 +79,13 @@ export default function OgImageMakerPage() {
             </p>
           </div>
         </section>
+
+        <AnswerSummary question="What can the OG image maker do?" width="max-w-5xl">
+          It makes a share image that looks like your site. The simple view covers what the image is
+          for, your words, a look, the colours and the download; Everything lets you set each text,
+          the layout, backgrounds, shapes, a frame and a logo. Your pictures and text stay in your
+          browser; only a web address you type is sent to fetch its picture.
+        </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-6xl rounded-2xl border p-5 sm:p-8">

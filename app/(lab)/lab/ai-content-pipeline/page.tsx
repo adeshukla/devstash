@@ -1,6 +1,7 @@
 import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { AiContentPipeline } from '@/components/lab/AiContentPipeline'
 import { FaqSection } from '@/components/sections/FaqSection'
@@ -69,6 +70,13 @@ export default function AiContentPipelinePage() {
             </p>
           </div>
         </section>
+
+        <AnswerSummary question="What does the AI content pipeline do?" width="max-w-5xl">
+          It runs a real three-step Groq chain: a first draft, a copy-edit that removes common AI
+          phrases, then SEO frontmatter, and lays the result out in five designed page styles. It
+          does not try to pass AI detectors: it leaves [TODO] markers wherever only you know the
+          facts, so you add real details before publishing.
+        </AnswerSummary>
 
         <section className="px-6 py-16">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-4xl rounded-2xl border p-8">

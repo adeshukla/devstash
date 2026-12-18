@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { UtmToolkitNav } from '@/components/lab/UtmToolkitNav'
@@ -102,6 +103,13 @@ export default function UtmLinkCheckerPage() {
             <LabTour slug="utm-link-checker" />
           </div>
         </section>
+
+        <AnswerSummary question="What does the UTM link checker look at?" width="max-w-5xl">
+          It reads each link for the five main UTM parameters and flags a missing source or medium,
+          capital letters and spaces, misspelled names, duplicates, parameters placed after a #, and
+          combinations GA4 files under Unassigned. It also builds a cleaned link. The check runs in
+          your browser and nothing is uploaded or stored.
+        </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-3xl rounded-2xl border p-5 sm:p-8">

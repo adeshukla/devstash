@@ -119,14 +119,6 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <AnswerSummary question="Who is Adesh Shukla?" className="mt-7">
-                Adesh Shukla is a front-end developer in India. He spent six years on the web, most
-                recently as a senior UI developer on Chetu India&apos;s marketing web team,
-                maintaining the company&apos;s website and building its campaign landing pages to
-                turn visitors into leads. He now builds tools, automations and websites, and is
-                available for frontend roles and freelance projects.
-              </AnswerSummary>
-
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/projects">See my work</Button>
                 <Button href="/contact" variant="outline">
@@ -140,6 +132,14 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <AnswerSummary question="Who is Adesh Shukla?">
+          Adesh Shukla is a front-end developer in India. He spent six years on the web, most
+          recently as a senior UI developer on Chetu India&apos;s marketing web team, maintaining
+          the company&apos;s website and building its campaign landing pages to turn visitors into
+          leads. He now builds tools, automations and websites, and is available for frontend roles
+          and freelance projects.
+        </AnswerSummary>
 
         {/* ── Intro video — click-to-load, so only the poster costs the page anything ── */}
         <section className="py-16 sm:py-20" aria-labelledby="intro-video-heading">

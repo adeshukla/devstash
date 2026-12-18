@@ -274,12 +274,6 @@ export default function ServicesPage() {
                 and worldwide. Six years of front-end work, most of it conversion-focused landing
                 pages, and I build the developer tools I wish existed.
               </p>
-              <AnswerSummary question="What does Adesh Shukla offer freelance?" className="mt-6">
-                Adesh Shukla is a freelance front-end developer who builds custom websites, landing
-                pages for ad campaigns, and website speed and accessibility fixes. Pages are
-                hand-coded in React and Next.js, or plain HTML and CSS for a simple landing page.
-                Each project is quoted individually, and he works remotely with clients worldwide.
-              </AnswerSummary>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button href="/contact" size="lg">
                   Start a project
@@ -327,6 +321,13 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <AnswerSummary question="What does Adesh Shukla offer freelance?">
+        Adesh Shukla is a freelance front-end developer who builds custom websites, landing pages
+        for ad campaigns, and website speed and accessibility fixes. Pages are hand-coded in React
+        and Next.js, or plain HTML and CSS for a simple landing page. Each project is quoted
+        individually, and he works remotely with clients worldwide.
+      </AnswerSummary>
 
       {/* ── Services explorer ── */}
       <section className="py-16 lg:py-20">

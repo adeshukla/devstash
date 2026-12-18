@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { UtmToolkitNav } from '@/components/lab/UtmToolkitNav'
@@ -74,6 +75,12 @@ export default function UtmBuilderPage() {
             <LabTour slug="utm-builder" />
           </div>
         </section>
+
+        <AnswerSummary question="What does the UTM builder do?" width="max-w-5xl">
+          It builds UTM-tagged campaign links and shows, under each link, which GA4 channel the
+          traffic will land in, and how to fix it when it would land in Unassigned. Links, saved
+          lists and team rules stay in your browser; nothing is uploaded.
+        </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
           <div className="border-ds-border bg-ds-surface mx-auto max-w-5xl rounded-2xl border p-5 sm:p-8">

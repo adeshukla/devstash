@@ -2,6 +2,7 @@ import { H1_HEADLINE } from '@/lib/utils/typography'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { CaseStudyLink } from '@/components/lab/CaseStudyLink'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { LabToolSchema } from '@/components/lab/LabToolSchema'
 import { LabTour } from '@/components/lab/LabTour'
 import { ShapeCustomizer } from '@/components/lab/ShapeCustomizer'
@@ -215,6 +216,13 @@ export default function CssShapesPlaygroundPage() {
             <LabTour slug="css-shapes-playground" />
           </div>
         </section>
+
+        <AnswerSummary question="What can I build with this CSS playground?" width="max-w-5xl">
+          Shapes (11 presets, four-corner radius sliders, or a polygon you draw), animations, glass,
+          gradient and layered-shadow surfaces, animated borders, button effects and box-shadow
+          animations. Each one gives you copyable CSS, and the animation CSS includes a
+          prefers-reduced-motion block.
+        </AnswerSummary>
 
         <nav
           aria-label="Playground sections"
