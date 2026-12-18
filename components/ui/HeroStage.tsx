@@ -238,7 +238,7 @@ export function HeroStage({
         if (grade) {
           const lv = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'fail'
           grade.textContent = lv
-          grade.className = `hero-grade ml-2 rounded-md px-1.5 py-0.5 text-[11px] ${
+          grade.className = `hero-grade ml-2 rounded-md px-1.5 py-0.5 text-[13px] ${
             lv === 'AAA'
               ? 'bg-ds-success/20 text-ds-success'
               : lv === 'AA'
@@ -340,7 +340,7 @@ export function HeroStage({
         // instead of pushing the whole page sideways.
         className="border-ds-border bg-ds-surface relative inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-xl border p-1"
       >
-        <span className="text-ds-muted px-2 font-mono text-[11px] tracking-wider uppercase max-[360px]:hidden">
+        <span className="text-ds-muted px-2 font-mono text-[13px] tracking-wider uppercase max-[400px]:hidden">
           view as
         </span>
         <span
@@ -356,7 +356,7 @@ export function HeroStage({
             data-view={v}
             aria-pressed={view === v}
             onClick={() => choose(v)}
-            className="text-ds-muted aria-pressed:text-ds-text hover:text-ds-text relative z-[1] rounded-lg px-3.5 py-1.5 text-[13px] font-semibold capitalize transition-colors"
+            className="text-ds-muted aria-pressed:text-ds-text hover:text-ds-text relative z-[1] rounded-lg px-3.5 py-1.5 text-[13px] font-semibold capitalize transition-colors max-[340px]:px-2.5"
           >
             {v}
           </button>

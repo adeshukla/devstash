@@ -734,7 +734,7 @@ export function OgImageMaker() {
                               type="button"
                               aria-label={`Use ${s.hex} as ${r === 'bg' ? 'background' : r === 'accent' ? 'accent' : 'text'} colour`}
                               onClick={() => role(s.hex, r)}
-                              className="border-ds-border text-ds-muted hover:border-ds-accent hover:text-ds-accent rounded-md border px-1.5 py-0.5 text-[11px]"
+                              className="border-ds-border text-ds-muted hover:border-ds-accent hover:text-ds-accent rounded-md border px-1.5 py-0.5 text-[13px]"
                             >
                               {r === 'bg' ? 'Bg' : r === 'accent' ? 'Accent' : 'Text'}
                             </button>

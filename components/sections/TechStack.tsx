@@ -335,10 +335,14 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
       </div>
 
       {/* The accessible version: every skill is a real button ───────── */}
-      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      {/* Phones: a swipeable row of groups; from sm up the grid. */}
+      <div className="snap-row mt-6 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-3 xl:grid-cols-5">
         {TECH_GROUPS.map((group, gi) => (
-          <div key={group} className="border-ds-border bg-ds-surface/60 rounded-card border p-5">
-            <h3 className="text-ds-muted mb-4 font-mono text-[11px] tracking-[0.08em] uppercase">
+          <div
+            key={group}
+            className="snap-item border-ds-border bg-ds-surface/60 rounded-card border p-5 sm:w-auto"
+          >
+            <h3 className="text-ds-muted mb-4 font-mono text-[13px] tracking-[0.08em] uppercase">
               {group}
             </h3>
             <div className="flex flex-col gap-2.5">
@@ -374,7 +378,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
             <strong className="text-ds-text">{skills[shown].name}</strong> — {skills[shown].proof}
           </>
         ) : (
-          'Hover a skill to read where it was used.'
+          <>Hover or tap a skill to read where it was used.</>
         )}
       </p>
     </div>

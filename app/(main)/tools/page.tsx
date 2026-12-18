@@ -110,6 +110,7 @@ export default function ToolsPage() {
 
       <section className="py-6">
         <CategoryIndex
+          slider
           groups={orderedCats.map((cat) => ({
             key: cat,
             label: CATEGORY_LABELS[cat],

@@ -1,5 +1,6 @@
 'use client'
 
+import { scrollRowToTop } from '@/lib/utils/scrollRow'
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { Badge, Button, CardTilt } from '@/components/ui'
@@ -177,9 +178,9 @@ function Detail({ tool }: { tool: Row }) {
           {shownTab === 'Try it' && (
             <div className="flex flex-col gap-5">
               <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm">
-                <dt className="text-ds-muted font-mono text-[11px] leading-5">YOU GIVE</dt>
+                <dt className="text-ds-muted font-mono text-[13px] leading-5">YOU GIVE</dt>
                 <dd className="text-ds-text">{tool.gives}</dd>
-                <dt className="text-ds-muted font-mono text-[11px] leading-5">YOU GET</dt>
+                <dt className="text-ds-muted font-mono text-[13px] leading-5">YOU GET</dt>
                 <dd className="text-ds-text">{tool.gets}</dd>
               </dl>
               {mini ? (
@@ -187,7 +188,7 @@ function Detail({ tool }: { tool: Row }) {
               ) : (
                 v.example && (
                   <div className="border-ds-border border-t pt-4">
-                    <p className="text-ds-muted font-mono text-[11px]">
+                    <p className="text-ds-muted font-mono text-[13px]">
                       REAL RESULT · {v.example.input}
                     </p>
                     <p className="border-ds-accent text-ds-text mt-2 border-l-2 py-0.5 pl-3 font-mono text-xs [overflow-wrap:anywhere]">
@@ -436,8 +437,9 @@ export function LabIndex({ groups }: { groups: JobGroup[] }) {
                       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
                       e.preventDefault()
                       setActiveId(t.id)
+                      scrollRowToTop(e.currentTarget)
                     }}
-                    className="group relative isolate flex w-full items-center gap-4 py-5 pr-3 pl-5 text-left no-underline"
+                    className="group relative isolate flex w-full scroll-mt-20 items-center gap-4 py-5 pr-3 pl-5 text-left no-underline"
                   >
                     {/* Hover/active wash: fades in behind the row, never moves it */}
                     <span

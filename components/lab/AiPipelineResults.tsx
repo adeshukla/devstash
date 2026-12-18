@@ -92,7 +92,7 @@ function MetricCard({
 }) {
   return (
     <div className="border-ds-border bg-ds-surface2 rounded-lg border p-3">
-      <p className="text-ds-muted mb-1 font-mono text-[11px] tracking-wide uppercase">{label}</p>
+      <p className="text-ds-muted mb-1 font-mono text-[13px] tracking-wide uppercase">{label}</p>
       <p className="text-ds-text text-sm font-medium">{tokens} tokens</p>
       <p className="text-ds-muted text-xs">
         {ms}ms · via {provider}

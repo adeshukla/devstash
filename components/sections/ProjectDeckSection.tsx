@@ -93,7 +93,7 @@ function Front({ project }: { project: Project }) {
       <p className="text-ds-muted mt-2 line-clamp-2 text-sm leading-relaxed">
         {project.description}
       </p>
-      <p className="text-ds-muted mt-2 font-mono text-[11px]" aria-hidden="true">
+      <p className="text-ds-muted mt-2 font-mono text-[13px]" aria-hidden="true">
         tap to flip ↻
       </p>
       <ProjectLinks project={project} />
@@ -104,7 +104,7 @@ function Front({ project }: { project: Project }) {
 function Back({ project }: { project: Project }) {
   return (
     <>
-      <p className="text-ds-muted font-mono text-[11px] tracking-widest uppercase">Spec sheet</p>
+      <p className="text-ds-muted font-mono text-[13px] tracking-widest uppercase">Spec sheet</p>
       <div className="mt-2 flex items-center gap-3">
         <Mark slug={project.slug} className="h-8 w-8 overflow-hidden rounded-[9px]" />
         <p className="text-ds-text text-lg leading-tight font-bold tracking-tight">

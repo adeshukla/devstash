@@ -236,7 +236,7 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
                   setHasInteracted(true)
                   scrollToIndex(i)
                 }}
-                className={`h-2 rounded-full transition-[width,background-color] ${
+                className={`h-2 rounded-full transition-colors ${
                   i === activeIndex ? 'bg-ds-accent w-6' : 'bg-ds-border hover:bg-ds-muted w-2'
                 }`}
               />

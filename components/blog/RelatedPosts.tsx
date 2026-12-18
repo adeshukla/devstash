@@ -12,9 +12,11 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
   return (
     <section>
       <h2 className="text-ds-text mb-6 font-sans text-xl font-semibold">Related Posts</h2>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="snap-row sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-3">
         {posts.map((post) => (
-          <BlogCard key={post.slug} post={post} />
+          <div key={post.slug} className="snap-item sm:w-auto">
+            <BlogCard post={post} />
+          </div>
         ))}
       </div>
     </section>

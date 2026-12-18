@@ -92,7 +92,7 @@ export function TOC({ items, compact = false }: TOCProps) {
           className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
         >
           <span className="min-w-0">
-            <span className="text-ds-muted block text-[11px] font-semibold tracking-widest uppercase">
+            <span className="text-ds-muted block text-[13px] font-semibold tracking-widest uppercase">
               On this page · {items.length} sections
             </span>
             <span className="text-ds-text mt-0.5 block truncate text-sm">
@@ -123,7 +123,7 @@ export function TOC({ items, compact = false }: TOCProps) {
 
   return (
     <nav aria-label="Table of contents">
-      <p className="text-ds-muted mb-3 text-[11px] font-semibold tracking-widest uppercase">
+      <p className="text-ds-muted mb-3 text-[13px] font-semibold tracking-widest uppercase">
         On this page
       </p>
       <div className="max-h-[calc(100vh-10rem)] overflow-y-auto pr-1">{list}</div>

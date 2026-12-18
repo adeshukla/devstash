@@ -40,8 +40,8 @@ function Word({ k, text, children }: { k: string; text: string; children?: React
 }
 
 const itemClass =
-  'hero-item border-ds-border bg-ds-bg grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-xl border px-3 py-2.5'
-const icoClass = 'grid h-8 w-8 place-items-center rounded-lg font-mono text-[11px] font-bold'
+  'hero-item border-ds-border bg-ds-bg grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5 max-[340px]:grid-cols-[auto_minmax(0,1fr)] max-[340px]:gap-x-2.5'
+const icoClass = 'grid h-8 w-8 place-items-center rounded-lg font-mono text-[13px] font-bold'
 
 function EvidencePanel() {
   return (
@@ -75,13 +75,13 @@ function EvidencePanel() {
         </span>
       </div>
 
-      <div className="grid">
+      <div className="grid [&>*]:min-w-0">
         <div
           id="hero-view-fast"
           role="tabpanel"
           aria-labelledby="hero-tab-fast"
           data-k="fast"
-          className="hero-view on flex flex-col gap-3.5 p-6"
+          className="hero-view on flex min-w-0 flex-col gap-3.5 p-6 max-[340px]:p-4"
         >
           <h2 className="text-ds-text text-lg font-bold tracking-tight">
             The speed budget every page is held to
@@ -102,7 +102,9 @@ function EvidencePanel() {
                 <b className="text-ds-text block text-sm font-semibold">{title}</b>
                 <small className="text-ds-muted text-xs">{sub}</small>
               </span>
-              <span className="text-ds-text font-mono text-[13px] font-semibold">{val}</span>
+              <span className="text-ds-text font-mono text-[13px] font-semibold max-[340px]:col-start-2">
+                {val}
+              </span>
             </div>
           ))}
           <p className="text-ds-muted mt-auto font-mono text-xs">
@@ -116,7 +118,7 @@ function EvidencePanel() {
           aria-labelledby="hero-tab-acc"
           data-k="acc"
           inert
-          className="hero-view flex flex-col gap-3.5 p-6"
+          className="hero-view flex min-w-0 flex-col gap-3.5 p-6 max-[340px]:p-4"
         >
           <h2 className="text-ds-text text-lg font-bold tracking-tight">
             Contrast, measured live in your browser
@@ -140,9 +142,9 @@ function EvidencePanel() {
                 <b className="text-ds-text block text-sm font-semibold">{title}</b>
                 <small className="text-ds-muted text-xs">{sub}</small>
               </span>
-              <span className="text-ds-text font-mono text-[13px] font-semibold whitespace-nowrap">
+              <span className="text-ds-text font-mono text-[13px] font-semibold whitespace-nowrap max-[340px]:col-start-2">
                 <span className="hero-ratio">—</span>
-                <span className="hero-grade ml-2 rounded-md px-1.5 py-0.5 text-[11px]" />
+                <span className="hero-grade ml-2 rounded-md px-1.5 py-0.5 text-[13px]" />
               </span>
             </div>
           ))}
@@ -157,7 +159,7 @@ function EvidencePanel() {
           aria-labelledby="hero-tab-last"
           data-k="last"
           inert
-          className="hero-view flex flex-col gap-3.5 p-6"
+          className="hero-view flex min-w-0 flex-col gap-3.5 p-6 max-[340px]:p-4"
         >
           <h2 className="text-ds-text text-lg font-bold tracking-tight">What keeps it standing</h2>
           <p className="text-ds-muted -mt-1.5 text-[13.5px] leading-snug">
@@ -167,7 +169,7 @@ function EvidencePanel() {
             [
               ['TS', 'TypeScript, strict mode', '0 errors before anything ships'],
               ['CI', 'Typecheck, lint and build on every push', 'GitHub Actions'],
-              ['QA', 'Responsive from 320px phones to 1440px', 'automated overflow checks'],
+              ['QA', 'Responsive from 290px phones to 1440px', 'automated overflow checks'],
               ['{}', 'Structured data on every page', 'for search engines and AI answers'],
             ] as const
           ).map(([ico, title, sub], n) => (
@@ -177,7 +179,10 @@ function EvidencePanel() {
                 <b className="text-ds-text block text-sm font-semibold">{title}</b>
                 <small className="text-ds-muted text-xs">{sub}</small>
               </span>
-              <span className="text-ds-success font-mono text-sm" aria-label="passing">
+              <span
+                className="text-ds-success font-mono text-sm max-[340px]:hidden"
+                aria-label="passing"
+              >
                 ✓
               </span>
             </div>
@@ -190,7 +195,7 @@ function EvidencePanel() {
 
 // ── Design overlay: the same hero as a wireframe with spec labels ──
 const tag =
-  'bg-ds-accent absolute -top-[22px] left-0 z-[2] rounded px-1.5 py-1 font-mono text-[10.5px] leading-none font-semibold whitespace-nowrap text-white'
+  'bg-ds-accent absolute -top-[22px] left-0 z-[2] rounded px-1.5 py-1 font-mono text-[13px] leading-none font-semibold whitespace-nowrap text-white'
 const block = 'bg-ds-surface2 block rounded-md'
 
 function DesignView() {
@@ -322,7 +327,7 @@ function CodeView() {
           <span className="bg-ds-warning/80 h-2.5 w-2.5 rounded-full" />
           <span className="bg-ds-success/80 h-2.5 w-2.5 rounded-full" />
           <span className="text-ds-text ml-2">HeroSection.tsx</span>
-          <span className="ml-auto">simplified</span>
+          <span className="ml-auto max-[340px]:hidden">simplified</span>
         </div>
         <pre className="hero-code text-ds-text m-0 overflow-x-auto px-6 py-5 font-mono text-[clamp(11px,1.25vw,15px)] leading-[1.85]">
           <code>

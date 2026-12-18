@@ -414,7 +414,7 @@ export function CoverStudio({
                   <svg viewBox="40 15 320 195" className="block h-auto w-full" aria-hidden="true">
                     <SceneContent scene={k} />
                   </svg>
-                  <span className="text-ds-text block truncate px-1.5 py-1 text-[11px]">
+                  <span className="text-ds-text block truncate px-1.5 py-1 text-[13px]">
                     {COVERS[k][1]}
                   </span>
                 </button>

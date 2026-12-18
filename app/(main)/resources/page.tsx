@@ -114,6 +114,7 @@ export default function ResourcesPage() {
 
       <section className="py-6">
         <CategoryIndex
+          finder
           groups={orderedCats.map((cat) => ({
             key: cat,
             label: CATEGORY_LABELS[cat],

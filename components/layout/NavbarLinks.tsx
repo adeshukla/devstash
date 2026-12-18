@@ -27,7 +27,7 @@ export function NavbarLinks({ items }: NavbarLinksProps) {
             key={href}
             href={href}
             className={cn(
-              'relative inline-flex h-10 items-center px-3.5 text-sm font-medium',
+              'relative inline-flex h-10 items-center px-3.5 text-[15px] font-medium',
               'rounded-lg transition-colors duration-200',
               'hover:text-ds-text hover:bg-ds-text/5',
               isActive ? 'text-ds-text' : 'text-ds-muted'

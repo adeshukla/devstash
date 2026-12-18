@@ -20,14 +20,14 @@ function Card({ src, title, subtitle, small }: Props & { small?: boolean }) {
         )}
       </div>
       <div className={small ? 'p-2' : 'p-3'}>
-        <p className="text-ds-muted font-mono text-[10px] tracking-wide uppercase">yoursite.com</p>
+        <p className="text-ds-muted font-mono text-[13px] tracking-wide uppercase">yoursite.com</p>
         <p
           className={`text-ds-text mt-0.5 line-clamp-2 font-semibold ${small ? 'text-xs' : 'text-sm'}`}
         >
           {title || 'Your title goes here'}
         </p>
         {subtitle && (
-          <p className={`text-ds-muted mt-0.5 line-clamp-2 ${small ? 'text-[10px]' : 'text-xs'}`}>
+          <p className={`text-ds-muted mt-0.5 line-clamp-2 ${small ? 'text-[13px]' : 'text-xs'}`}>
             {subtitle}
           </p>
         )}
@@ -48,7 +48,7 @@ function Phone({ children }: { children: ReactNode }) {
         <div className="bg-ds-surface relative flex aspect-[9/17.5] flex-col">
           <div aria-hidden="true">
             <span className="absolute top-2 left-1/2 h-[18px] w-[4.5rem] -translate-x-1/2 rounded-full bg-black" />
-            <div className="text-ds-text flex items-center justify-between px-5 pt-2.5 text-[10px] font-semibold">
+            <div className="text-ds-text flex items-center justify-between px-5 pt-2.5 text-[13px] font-semibold">
               <span>9:41</span>
               <span className="flex items-center gap-1">
                 <span className="flex items-end gap-[2px]">
@@ -61,7 +61,7 @@ function Phone({ children }: { children: ReactNode }) {
                 </span>
               </span>
             </div>
-            <div className="border-ds-border text-ds-muted mt-4 border-b px-3 pb-2 text-center text-[10px]">
+            <div className="border-ds-border text-ds-muted mt-4 border-b px-3 pb-2 text-center text-[13px]">
               Messages
             </div>
           </div>

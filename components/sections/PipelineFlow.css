@@ -1,0 +1,323 @@
+/* Workflow Automation card: a three-stage pipeline you can run and inspect.
+   Vertical below 640px, a row from there up. Motion is transform/opacity (+ one-off border
+   colour changes); everything rests on the finished state and honours reduced motion. */
+
+.pf {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.pf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pf-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-ds-border2);
+  border-radius: 9px;
+  background: var(--color-ds-surface2);
+  color: var(--color-ds-muted);
+  font: 600 13px/1 var(--font-mono);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.pf-replay:hover {
+  color: var(--color-ds-text);
+  border-color: var(--color-ds-accent);
+}
+
+/* ── the three stages and the rails between them ── */
+.pf-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .pf-track {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(56px, 0.42fr) minmax(0, 1fr) minmax(56px, 0.42fr)
+      minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.pf-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-ds-border2);
+  border-radius: 14px;
+  background: var(--color-ds-surface2);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.pf-node:hover {
+  border-color: color-mix(in srgb, var(--color-ds-accent) 60%, var(--color-ds-border2));
+}
+.pf-node[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--color-ds-accent) 7%, var(--color-ds-surface2));
+  box-shadow: inset 0 -3px 0 var(--color-ds-accent);
+}
+.pf-node[data-state='active'] {
+  border-color: var(--color-ds-accent);
+  animation: pf-work 1.1s ease-in-out infinite;
+}
+.pf-node[data-state='done'] {
+  border-color: color-mix(in srgb, var(--color-ds-accent) 55%, var(--color-ds-border));
+}
+.pf-node[data-last][data-state='done'] {
+  border-color: color-mix(in srgb, var(--color-ds-success) 60%, var(--color-ds-border));
+}
+@keyframes pf-work {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-ds-accent) 20%, transparent);
+  }
+}
+
+.pf-ico {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--color-ds-accent) 14%, transparent);
+  color: var(--color-ds-accent-strong, var(--color-ds-accent));
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.pf-node[data-last][data-state='done'] .pf-ico {
+  background: color-mix(in srgb, var(--color-ds-success) 16%, transparent);
+  color: var(--color-ds-success);
+}
+.pf-node[data-state='active'] .pf-ico svg {
+  animation: pf-spin 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes pf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.pf-txt {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+.pf-no {
+  color: var(--color-ds-muted);
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.pf-txt b {
+  color: var(--color-ds-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pf-txt small {
+  color: var(--color-ds-muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* A rail carries a named thing (payload, draft) from one stage to the next. */
+.pf-rail {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+.pf-rail::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--color-ds-border2);
+}
+.pf-fill {
+  position: absolute;
+  inset: 0 auto;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--color-ds-accent), var(--color-ds-purple));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pf-rail[data-on='true'] .pf-fill {
+  transform: none;
+}
+.pf-dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--color-ds-accent);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--color-ds-accent) 70%, transparent);
+  opacity: 0;
+}
+.pf-rail[data-on='true'] .pf-dot {
+  animation: pf-travel-y 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pf-rail em {
+  position: relative;
+  padding: 2px 8px;
+  border: 1px solid var(--color-ds-border2);
+  border-radius: 999px;
+  background: var(--color-ds-surface);
+  color: var(--color-ds-muted);
+  font: 500 12px/1.3 var(--font-mono);
+  font-style: normal;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.pf-rail[data-on='true'] em {
+  color: var(--color-ds-text);
+  border-color: color-mix(in srgb, var(--color-ds-accent) 55%, var(--color-ds-border2));
+}
+@keyframes pf-travel-y {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+}
+@keyframes pf-travel-x {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+@media (min-width: 640px) {
+  .pf-rail {
+    height: auto;
+    min-height: 44px;
+  }
+  .pf-rail::before,
+  .pf-fill {
+    inset: auto 0;
+    top: 50%;
+    left: 0;
+    width: auto;
+    height: 2px;
+    margin: -1px 0 0;
+  }
+  .pf-fill {
+    background: linear-gradient(to right, var(--color-ds-accent), var(--color-ds-purple));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .pf-dot {
+    top: 50%;
+    left: 0;
+    margin: -5px 0 0;
+    width: 10px;
+  }
+  .pf-rail[data-on='true'] .pf-dot {
+    animation: pf-travel-x 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+    /* travel the rail's own width: 100% of a 10px dot is not enough, so use the rail */
+    animation-name: pf-travel-rail;
+  }
+  .pf-rail em {
+    z-index: 1;
+  }
+}
+@keyframes pf-travel-rail {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+
+/* ── what the selected stage does ── */
+.pf-log {
+  display: grid;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--color-ds-border);
+  border-radius: 12px;
+  background: var(--color-ds-bg);
+}
+.pf-pane {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+.pf-pane[data-on='true'] {
+  visibility: visible;
+}
+.pf-cap {
+  margin: 0 0 8px;
+  color: var(--color-ds-accent-strong, var(--color-ds-accent));
+  font: 600 12px/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pf-line {
+  margin: 0 0 4px;
+  color: var(--color-ds-muted);
+  font: 400 13px/1.55 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.pf-line span {
+  color: var(--color-ds-accent);
+}
+.pf-pane[data-on='true'] .pf-line {
+  animation: pf-line 0.4s ease both;
+  animation-delay: calc(var(--n) * 90ms);
+}
+@keyframes pf-line {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-node[data-state='active'],
+  .pf-node[data-state='active'] .pf-ico svg,
+  .pf-pane[data-on='true'] .pf-line,
+  .pf-rail[data-on='true'] .pf-dot {
+    animation: none;
+  }
+  .pf-fill {
+    transition: none;
+  }
+}

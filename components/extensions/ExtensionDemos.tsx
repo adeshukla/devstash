@@ -31,7 +31,7 @@ function Frame({
         <span className="text-ds-text font-mono text-xs font-semibold tracking-wide uppercase">
           {label}
         </span>
-        <span className="text-ds-muted font-mono text-[11px]">Illustrative · {hint}</span>
+        <span className="text-ds-muted font-mono text-[13px]">Illustrative · {hint}</span>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
     </div>
@@ -281,7 +281,7 @@ function LiveDemo() {
         <div
           key={saves}
           className={cn(
-            'border-ds-border2 bg-ds-surface mx-auto h-[190px] w-[104px] rounded-[18px] border-4 p-2 text-[10px] leading-snug',
+            'border-ds-border2 bg-ds-surface mx-auto h-[190px] w-[104px] rounded-[18px] border-4 p-2 text-[13px] leading-snug',
             saves && 'ext-reload'
           )}
           aria-label="Phone preview"

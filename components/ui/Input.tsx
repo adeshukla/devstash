@@ -44,12 +44,12 @@ function FieldWrapper({
       {children}
 
       {hint && !error && (
-        <p id={hintId} className="text-ds-muted text-[12px]">
+        <p id={hintId} className="text-ds-muted text-[13px]">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} className="text-ds-error text-[12px]" role="alert">
+        <p id={errorId} className="text-ds-error text-[13px]" role="alert">
           {error}
         </p>
       )}

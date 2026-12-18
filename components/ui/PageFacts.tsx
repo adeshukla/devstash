@@ -24,7 +24,7 @@ export function PageFacts({ items }: { items: PageFact[] }) {
           key={label}
           className={`flex flex-col-reverse gap-2 pr-4 ${i > 0 ? 'sm:border-ds-border sm:border-l sm:pl-5' : ''}`}
         >
-          <dt className="text-ds-muted font-mono text-[11px] tracking-[0.12em] uppercase">
+          <dt className="text-ds-muted font-mono text-[13px] tracking-[0.12em] uppercase">
             {label}
           </dt>
           <dd className="text-ds-text text-[28px] leading-none font-bold tracking-tight">

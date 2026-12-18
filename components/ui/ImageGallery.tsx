@@ -152,7 +152,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
                 onClick={() => setCurrent(i)}
                 aria-label={`Go to image ${i + 1}`}
                 className={cn(
-                  'h-1.5 rounded-full transition-[width,background-color] duration-300 focus:outline-none',
+                  'h-1.5 rounded-full transition-colors duration-300 focus:outline-none',
                   i === current ? 'bg-ds-accent w-6' : 'bg-ds-border hover:bg-ds-muted w-1.5'
                 )}
               />

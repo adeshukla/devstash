@@ -43,8 +43,8 @@ const dotColors: Record<BadgeVariant, string> = {
 }
 
 const sizeStyles = {
-  sm: 'text-[10px] px-2   py-[3px] gap-1.5',
-  md: 'text-[11px] px-3   py-[5px] gap-1.5',
+  sm: 'text-[13px] px-2   py-[3px] gap-1.5',
+  md: 'text-[13px] px-3   py-[5px] gap-1.5',
 }
 
 export function Badge({

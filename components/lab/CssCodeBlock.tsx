@@ -22,7 +22,7 @@ export function CssCodeBlock({ code, label = 'CSS' }: { code: string; label?: st
   return (
     <div className="border-ds-border bg-ds-surface2 relative overflow-hidden rounded-lg border">
       <div className="border-ds-border flex items-center justify-between border-b px-3 py-1.5">
-        <span className="text-ds-muted font-mono text-[11px] tracking-wide uppercase">{label}</span>
+        <span className="text-ds-muted font-mono text-[13px] tracking-wide uppercase">{label}</span>
         <button
           type="button"
           onClick={handleCopy}

@@ -21,7 +21,7 @@ function Field({
   const id = useId()
   return (
     <div>
-      <label htmlFor={id} className="text-ds-muted mb-1 block font-mono text-[11px]">
+      <label htmlFor={id} className="text-ds-muted mb-1 block font-mono text-[13px]">
         {label}
       </label>
       <input
@@ -118,8 +118,8 @@ function Title() {
       <Field label="Page title" value={title} onChange={setTitle} />
       <div className="bg-ds-border h-1.5 overflow-hidden rounded-full" aria-hidden="true">
         <div
-          className={`h-full transition-[width] duration-200 ${long ? 'bg-ds-warning' : 'bg-ds-success'}`}
-          style={{ width: `${Math.min(100, (n / 60) * 100)}%` }}
+          className={`h-full w-full origin-left transition-transform duration-200 ${long ? 'bg-ds-warning' : 'bg-ds-success'}`}
+          style={{ transform: `scaleX(${Math.min(1, n / 60)})` }}
         />
       </div>
       <Result bad={long}>
@@ -165,7 +165,7 @@ export function LabMiniTry({ slug }: { slug: string }) {
   if (!Mini) return null
   return (
     <div className="border-ds-border flex flex-col gap-3 border-t pt-4">
-      <p className="text-ds-muted font-mono text-[11px]">TRY IT · EDIT THE BOXES</p>
+      <p className="text-ds-muted font-mono text-[13px]">TRY IT · EDIT THE BOXES</p>
       <Mini />
     </div>
   )

@@ -22,7 +22,7 @@ export function Separator({ label, className, orientation = 'horizontal' }: Sepa
     return (
       <div role="separator" className={cn('flex items-center gap-3', className)}>
         <div className="bg-ds-border h-px flex-1" />
-        <span className="text-ds-muted font-mono text-[12px]">{label}</span>
+        <span className="text-ds-muted font-mono text-[13px]">{label}</span>
         <div className="bg-ds-border h-px flex-1" />
       </div>
     )

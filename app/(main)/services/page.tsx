@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { StepSlider } from '@/components/ui/StepSlider'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { ServicesExplorer, type ServiceItem } from '@/components/sections/ServicesExplorer'
@@ -433,7 +434,7 @@ export default function ServicesPage() {
                     <div
                       className={`border-ds-border2 bg-ds-surface2 hover:border-ds-accent h-[72px] rounded-md border-[1.5px] transition-colors ${cls}`}
                     />
-                    <span className="text-ds-muted font-mono text-[11px]">{label}</span>
+                    <span className="text-ds-muted font-mono text-[13px]">{label}</span>
                   </div>
                 ))}
               </div>
@@ -455,17 +456,23 @@ export default function ServicesPage() {
               Four steps, no surprises on the invoice
             </h2>
           </Reveal>
-          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.n} delay={i * 80} className="list-none">
-                <div className="ring-hover border-ds-border bg-ds-surface h-full rounded-xl border p-5 sm:p-6">
-                  <span className="text-ds-accent font-mono text-sm">{s.n}</span>
-                  <h3 className="text-ds-text mt-3 text-lg font-semibold">{s.title}</h3>
-                  <p className="text-ds-muted mt-2 text-sm leading-relaxed">{s.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+          {/* Ordered steps: on phones one per swipe with a segmented progress bar; sm+: the grid. */}
+          <div className="mt-10">
+            <StepSlider
+              labels={STEPS.map((s) => s.title)}
+              className="sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {STEPS.map((s, i) => (
+                <Reveal as="li" key={s.n} delay={i * 80} className="snap-item list-none sm:w-auto">
+                  <div className="ring-hover border-ds-border bg-ds-surface h-full rounded-xl border p-5 sm:p-6">
+                    <span className="text-ds-accent font-mono text-sm">{s.n}</span>
+                    <h3 className="text-ds-text mt-3 text-lg font-semibold">{s.title}</h3>
+                    <p className="text-ds-muted mt-2 text-sm leading-relaxed">{s.body}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </StepSlider>
+          </div>
         </div>
       </section>
 

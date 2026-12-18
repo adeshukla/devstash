@@ -5,6 +5,7 @@
 // small token-coloured scene of the thing being sold, inside the same
 // cursor-following CardTilt frame the project covers use.
 
+import { scrollRowToTop } from '@/lib/utils/scrollRow'
 import { useState, type KeyboardEvent } from 'react'
 import Link from 'next/link'
 import { Button, CardTilt } from '@/components/ui'
@@ -224,7 +225,7 @@ function AppScene() {
         <div className="bg-ds-border h-1.5 w-full overflow-hidden rounded-full">
           <div className="bg-ds-success animate-pulse2 h-full w-[92%] rounded-full" />
         </div>
-        <p className="text-ds-muted mt-2 font-mono text-[11px]">Lighthouse target: 90+ on mobile</p>
+        <p className="text-ds-muted mt-2 font-mono text-[13px]">Lighthouse target: 90+ on mobile</p>
       </div>
     </div>
   )
@@ -242,7 +243,7 @@ function AutomationScene() {
         <div key={label} className="flex min-w-0 flex-1 items-center gap-1 sm:flex-none sm:gap-2">
           <div className="border-ds-border2 bg-ds-surface flex min-w-0 flex-1 flex-col items-center gap-2 rounded-xl border-[1.5px] px-1.5 py-3.5 sm:w-[84px] sm:flex-none sm:px-2">
             <Icon name={icon} className="text-ds-accent h-5 w-5" />
-            <span className="text-ds-muted text-center font-mono text-[10px] [overflow-wrap:anywhere]">
+            <span className="text-ds-muted text-center font-mono text-[13px] [overflow-wrap:anywhere]">
               {label}
             </span>
           </div>
@@ -358,8 +359,11 @@ export function ServicesExplorer({ services }: { services: ServiceItem[] }) {
                 type="button"
                 data-key={s.key}
                 aria-expanded={isActive}
-                onClick={() => setActiveKey(s.key)}
-                className="group relative isolate flex w-full items-center gap-4 py-5 pr-3 pl-5 text-left"
+                onClick={(e) => {
+                  setActiveKey(s.key)
+                  scrollRowToTop(e.currentTarget)
+                }}
+                className="group relative isolate flex w-full scroll-mt-20 items-center gap-4 py-5 pr-3 pl-5 text-left"
               >
                 <span
                   aria-hidden="true"

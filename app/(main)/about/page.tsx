@@ -57,14 +57,20 @@ const TIMELINE = [
 // Drawn icons, not emoji — emoji standing in for an icon system reads as
 // unfinished next to the rest of the site's hand-drawn 24x24 stroke set.
 const CURRENTLY: { icon: IconName; text: string }[] = [
-  { icon: 'devtools', text: 'Building DevStash — personal developer ecosystem' },
-  { icon: 'docs', text: `Deep-diving into ${stack.next} App Router & RSC patterns` },
+  {
+    icon: 'devtools',
+    text: 'Building DevStash — projects, a blog, free Lab tools and VS Code extensions in one place',
+  },
+  {
+    icon: 'frontend',
+    text: 'Growing the Lab — 11 free tools so far, from UTM links to an AI content pipeline',
+  },
+  { icon: 'editor', text: 'Publishing VS Code extensions for PHP, MySQL and live preview' },
   { icon: 'automation', text: 'Automating workflows with n8n and local LLMs (Ollama)' },
   {
     icon: 'career',
     text: 'Immediate joiner · open to frontend roles · remote worldwide, or hybrid in India',
   },
-  // TODO: Keep this section updated
 ]
 
 // ─── Page ─────────────────────────────────────────────────────────────────────

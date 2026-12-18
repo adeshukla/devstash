@@ -33,6 +33,15 @@
   border-color: color-mix(in srgb, var(--brand) 55%, var(--color-ds-border));
   background: color-mix(in srgb, var(--brand) 10%, var(--color-ds-surface2));
 }
+/* No hover on touch (or on a phone-width window): show the brand colour at rest, so the real logo
+   colours are visible without needing a hover. */
+@media (hover: none), (max-width: 639px) {
+  .brand-card .brand-logo {
+    color: var(--brand);
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--color-ds-border));
+    background: color-mix(in srgb, var(--brand) 9%, var(--color-ds-surface2));
+  }
+}
 .brand-card:hover .brand-logo svg,
 .brand-card:focus-visible .brand-logo svg,
 .brand-card:hover .brand-logo b,

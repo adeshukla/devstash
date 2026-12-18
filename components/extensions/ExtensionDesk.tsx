@@ -63,7 +63,7 @@ export function ExtensionDesk() {
                 <span className="text-ds-muted flex flex-wrap items-center gap-2 text-sm">
                   {e.name}
                   {e.windowsOnly && (
-                    <span className="border-ds-warning/50 bg-ds-bg text-ds-warning rounded border px-1.5 font-mono text-[11px]">
+                    <span className="border-ds-warning/50 bg-ds-bg text-ds-warning rounded border px-1.5 font-mono text-[13px]">
                       Windows
                     </span>
                   )}

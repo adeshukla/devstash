@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 
 @theme {
+  /* Floor for small text: Tailwind text-xs is 12px by default, too small in muted grey. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+
   /* ── Colors ── */
   --color-ds-bg: #0b0f19;
   --color-ds-surface: #111827;
@@ -388,162 +392,18 @@ select:focus-visible {
   }
 }
 
-/* A small dot traveling along a fixed-length connector line (pipeline
-   diagrams) — transform + opacity only, so it's cheap enough to run
-   unconditionally on mobile too (unlike the badge/gradient animations
-   below, which are desktop-only for perf reasons). Two orientations: nodes
-   stack in a column on mobile (connector runs top-to-bottom, h-8/32px) and
-   sit in a row from sm up (connector runs left-to-right, sm:w-12/48px) —
-   see FlowConnector in WhatIDoBento.tsx. */
-@keyframes flowDotVertical {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  15%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(32px);
-    opacity: 0;
-  }
-}
-@keyframes flowDot {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  15%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(48px);
-    opacity: 0;
-  }
-}
-
 /* NOTE on the infinite .animate-float below: decorative, so it only runs at
    >=768px with motion allowed — see the @media block below. Never animate
    `background-position` on always-visible elements: it's a PAINT-triggering,
    non-composited property that repaints every frame (it kept the hero H1
    from settling for LCP). */
 
-/* Automation card's node strip (WhatIDoBento.tsx): one run, once, when the
-   strip's Reveal turns .is-visible — Trigger fires, the payload travels,
-   the pipeline node works, the draft travels, Output checks. It then rests
-   on the finished state (connectors filled, Output green) instead of
-   looping. Connector k (0 or 1) starts at 0.6s + k × 1.9s. Transform,
-   opacity and a few one-off border/shadow changes only. Vertical below sm
-   (nodes stack), horizontal from sm up — same timing both ways. */
-.flow-fill {
-  transform: scaleY(0);
-  transform-origin: top;
-}
-@media (min-width: 640px) {
-  .flow-fill {
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-}
-.flow.is-visible .flow-fill {
-  transform: none;
-  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(0.6s + var(--k) * 1.9s);
-}
-.flow.is-visible .flow-label {
-  color: var(--color-ds-text);
-  transition: color 0.3s ease calc(0.9s + var(--k) * 1.9s);
-}
-.flow.is-visible .flow-node {
-  animation: flow-hit 0.7s ease-out forwards;
-}
-.flow.is-visible .flow-node-0 {
-  animation-delay: 0.3s;
-}
-.flow.is-visible .flow-node-1 {
-  animation:
-    flow-hit 0.7s ease-out 1.3s forwards,
-    flow-work 0.6s ease-in-out 1.6s 2;
-}
-.flow.is-visible .flow-node-2 {
-  animation: flow-done 0.7s ease-out 3.2s forwards;
-}
-.flow.is-visible .flow-node-0 .flow-icon,
-.flow.is-visible .flow-node-2 .flow-icon {
-  animation: flow-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
-}
-.flow.is-visible .flow-node-1 .flow-icon {
-  animation: flow-spin 1.2s cubic-bezier(0.65, 0, 0.35, 1) 1.3s;
-}
-.flow.is-visible .flow-node-2 .flow-icon {
-  animation-delay: 3.2s;
-  color: var(--color-ds-success);
-  transition: color 0.3s ease 3.2s;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .flow.is-visible .pipeline-dot {
-    animation: flowDotVertical 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(0.6s + var(--k) * 1.9s);
-  }
-  @media (min-width: 640px) {
-    .flow.is-visible .pipeline-dot {
-      animation-name: flowDot;
-    }
-  }
-}
-@keyframes flow-hit {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ds-accent) 45%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 8px transparent;
-    border-color: color-mix(in srgb, var(--color-ds-accent) 55%, var(--color-ds-border));
-  }
-}
-@keyframes flow-work {
-  50% {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-ds-accent) 22%, transparent);
-  }
-}
-@keyframes flow-done {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ds-success) 45%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 8px transparent;
-    border-color: color-mix(in srgb, var(--color-ds-success) 60%, var(--color-ds-border));
-  }
-}
-@keyframes flow-pop {
-  50% {
-    transform: scale(1.25);
-  }
-}
-@keyframes flow-spin {
-  to {
-    transform: rotate(180deg);
-  }
-}
-/* Reduced motion: straight to the finished state */
 @media (prefers-reduced-motion: reduce) {
   /* Hover/press transitions snap instead of moving. */
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-  }
-  .flow .flow-fill {
-    transform: none;
-  }
-  .flow .flow-node {
-    animation: none !important;
-    border-color: color-mix(in srgb, var(--color-ds-accent) 55%, var(--color-ds-border));
-  }
-  .flow .flow-node-2 {
-    border-color: color-mix(in srgb, var(--color-ds-success) 60%, var(--color-ds-border));
-  }
-  .flow .flow-node-2 .flow-icon {
-    color: var(--color-ds-success);
   }
 }
 
@@ -1661,4 +1521,56 @@ select:autofill {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Phone slider: a row you swipe, built from plain CSS scroll-snap (no library, no JS).
+   .snap-row is the scroller, .snap-item the slides; the next slide peeks in as the cue.
+   In the components layer so the sm:/lg: utilities on the same elements win and turn the
+   row back into a grid on wider screens. */
+@layer components {
+  .snap-row {
+    display: flex;
+    gap: 16px;
+    margin-inline: -24px;
+    padding: 2px 24px 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .snap-row::-webkit-scrollbar {
+    display: none;
+  }
+  .snap-item {
+    flex: none;
+    width: min(84%, 340px);
+    scroll-snap-align: start;
+  }
+}
+
+/* Phone slider polish: slides ease in and out as they cross the edges (scroll-driven, CSS only).
+   Browsers without animation-timeline just show plain slides; reduced motion gets none. */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .snap-item {
+      animation: snap-focus linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+@keyframes snap-focus {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+  25%,
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
 }

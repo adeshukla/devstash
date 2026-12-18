@@ -188,23 +188,23 @@ export function Footer() {
 
         {/* Bottom row */}
         <div className="border-ds-border mt-6 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-ds-muted font-mono text-[12px]">
+          <p className="text-ds-muted font-mono text-[13px]">
             © {year} {siteConfig.name} · crafted with <CoffeeCup /> in India
           </p>
           <nav aria-label="Legal links">
-            <ul className="m-0 flex list-none gap-4 p-0">
+            <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
               {legalLinks.map(({ label, href }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="link-underline text-ds-muted hover:text-ds-text inline-flex min-h-6 items-center font-mono text-[12px] transition-colors"
+                    className="link-underline text-ds-muted hover:text-ds-text inline-flex min-h-6 items-center font-mono text-[13px] whitespace-nowrap transition-colors"
                   >
                     {label}
                   </Link>
                 </li>
               ))}
               <li>
-                <CookieSettingsButton className="link-underline text-ds-muted hover:text-ds-text inline-flex min-h-6 items-center font-mono text-[12px] transition-colors" />
+                <CookieSettingsButton className="link-underline text-ds-muted hover:text-ds-text inline-flex min-h-6 items-center font-mono text-[13px] whitespace-nowrap transition-colors" />
               </li>
             </ul>
           </nav>

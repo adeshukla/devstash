@@ -1,0 +1,59 @@
+/* Segmented step progress (phones). Transform/opacity only. */
+.steps-row > * {
+  scroll-snap-stop: always;
+}
+.step-seg {
+  position: relative;
+  flex: 1;
+  height: 22px; /* the tap target; the visible bar is the ::before track */
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.step-seg::before {
+  content: '';
+  position: absolute;
+  inset: 8px 0;
+  border-radius: 999px;
+  background: var(--color-ds-border2);
+}
+.step-seg i {
+  position: absolute;
+  inset: 8px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-ds-accent), var(--color-ds-purple));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+.step-seg[data-state='done'] i {
+  transform: scaleX(1);
+}
+.step-seg[data-state='on'] i {
+  transform: scaleX(1);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-ds-accent) 55%, transparent);
+}
+.step-seg:focus-visible {
+  outline: 2px solid var(--color-ds-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.step-label {
+  animation: step-label-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes step-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-seg i,
+  .step-label {
+    transition: none;
+    animation: none;
+  }
+}

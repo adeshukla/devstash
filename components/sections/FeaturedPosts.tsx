@@ -34,9 +34,10 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
+        {/* Phones: a swipeable row (CSS scroll-snap, the next card peeks in). From sm up: the grid. */}
+        <div className="snap-row sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:p-0 xl:grid-cols-4">
           {posts.slice(0, 4).map((post, i) => (
-            <Reveal key={post.slug} delay={i * 60}>
+            <Reveal key={post.slug} delay={i * 60} className="snap-item sm:w-auto">
               <CardTilt>
                 <Link
                   href={`/blog/${post.slug}`}

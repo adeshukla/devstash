@@ -92,7 +92,7 @@ export default function ExtensionsPage() {
                 >
                   Install PHP Server
                 </a>
-                <span className="border-ds-warning/50 text-ds-warning rounded border px-1.5 font-mono text-[11px]">
+                <span className="border-ds-warning/50 text-ds-warning rounded border px-1.5 font-mono text-[13px]">
                   PHP Server: Windows
                 </span>
               </div>

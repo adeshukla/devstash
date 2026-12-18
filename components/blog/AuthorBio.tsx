@@ -31,9 +31,9 @@ export function AuthorBio({ author }: AuthorBioProps) {
   const avatarExists = fs.existsSync(avatarAbs)
 
   return (
-    <div className="border-ds-border bg-ds-surface flex gap-4 rounded-xl border p-5">
+    <div className="border-ds-border bg-ds-surface grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-xl border p-5 sm:items-start">
       {/* Avatar */}
-      <div className="border-ds-border relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2">
+      <div className="border-ds-border relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 sm:row-span-3">
         {avatarExists ? (
           <Image src={data.avatar} alt={data.name} fill className="object-cover" sizes="56px" />
         ) : (
@@ -43,10 +43,12 @@ export function AuthorBio({ author }: AuthorBioProps) {
         )}
       </div>
 
-      {/* Info */}
-      <div className="min-w-0 flex-1">
-        <p className="text-ds-text mb-0.5 font-semibold">{data.name}</p>
-        <p className="text-ds-muted mb-2 text-sm leading-relaxed">{data.bio}</p>
+      {/* Phones: avatar + name on one row, bio and links full width below. sm+: avatar left. */}
+      <p className="text-ds-text font-semibold sm:col-start-2">{data.name}</p>
+      <p className="text-ds-muted col-span-2 text-sm leading-relaxed sm:col-span-1 sm:col-start-2">
+        {data.bio}
+      </p>
+      <div className="col-span-2 sm:col-span-1 sm:col-start-2">
         <div className="text-ds-muted flex flex-wrap gap-x-3 gap-y-1 text-xs">
           <Link
             href={data.github}

@@ -1,5 +1,6 @@
 'use client'
 
+import { scrollRowToTop } from '@/lib/utils/scrollRow'
 import { useEffect, useId, useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -163,7 +164,7 @@ function Detail({ project }: { project: ExplorerProject }) {
             <dl className="flex flex-col gap-5 text-sm leading-relaxed lg:grid lg:grid-cols-2 lg:gap-x-8">
               {project.problem && (
                 <div>
-                  <dt className="text-ds-text mb-1 font-mono text-[11px] tracking-[0.12em] uppercase">
+                  <dt className="text-ds-text mb-1 font-mono text-[13px] tracking-[0.12em] uppercase">
                     Problem
                   </dt>
                   <dd className="text-ds-muted line-clamp-5 lg:line-clamp-none">
@@ -173,7 +174,7 @@ function Detail({ project }: { project: ExplorerProject }) {
               )}
               {project.approach && (
                 <div className="hidden lg:block">
-                  <dt className="text-ds-text mb-1 font-mono text-[11px] tracking-[0.12em] uppercase">
+                  <dt className="text-ds-text mb-1 font-mono text-[13px] tracking-[0.12em] uppercase">
                     Approach
                   </dt>
                   <dd className="text-ds-muted">{project.approach}</dd>
@@ -181,7 +182,7 @@ function Detail({ project }: { project: ExplorerProject }) {
               )}
               {project.decisions && project.decisions.length > 0 && (
                 <div className="hidden lg:col-span-2 lg:block">
-                  <dt className="text-ds-text mb-1 font-mono text-[11px] tracking-[0.12em] uppercase">
+                  <dt className="text-ds-text mb-1 font-mono text-[13px] tracking-[0.12em] uppercase">
                     Key decisions
                   </dt>
                   <dd>
@@ -198,7 +199,7 @@ function Detail({ project }: { project: ExplorerProject }) {
               )}
               {project.outcome && (
                 <div className="lg:col-span-2">
-                  <dt className="text-ds-text mb-1 font-mono text-[11px] tracking-[0.12em] uppercase">
+                  <dt className="text-ds-text mb-1 font-mono text-[13px] tracking-[0.12em] uppercase">
                     Outcome
                   </dt>
                   <dd className="text-ds-muted line-clamp-5 lg:line-clamp-none">
@@ -360,8 +361,11 @@ export function ProjectsExplorer({ projects }: { projects: ExplorerProject[] }) 
                       type="button"
                       data-slug={p.slug}
                       aria-expanded={isActive}
-                      onClick={() => setActiveSlug(p.slug)}
-                      className="group relative isolate flex w-full items-center gap-4 py-5 pr-3 pl-5 text-left"
+                      onClick={(e) => {
+                        setActiveSlug(p.slug)
+                        scrollRowToTop(e.currentTarget)
+                      }}
+                      className="group relative isolate flex w-full scroll-mt-20 items-center gap-4 py-5 pr-3 pl-5 text-left"
                     >
                       {/* Hover/active wash: fades in behind the row, never moves it */}
                       <span

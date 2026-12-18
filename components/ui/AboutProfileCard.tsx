@@ -35,7 +35,7 @@ export function AboutProfileCard() {
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
           />
-          <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-black/55 py-1 pr-3 pl-2.5 font-mono text-[11px] text-white backdrop-blur-sm">
+          <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-black/55 py-1 pr-3 pl-2.5 font-mono text-[13px] text-white backdrop-blur-sm">
             <span className="bg-ds-success h-2 w-2 rounded-full" aria-hidden="true" />
             immediate joiner
           </span>
@@ -53,7 +53,7 @@ export function AboutProfileCard() {
         </div>
 
         <div className="px-5 pt-5 pb-5">
-          <p className="text-ds-muted font-mono text-[11px] tracking-wide uppercase">
+          <p className="text-ds-muted font-mono text-[13px] tracking-wide uppercase">
             {'// the path so far'}
           </p>
           <ol className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5 min-[440px]:grid-cols-4 min-[440px]:gap-3">
@@ -74,7 +74,7 @@ export function AboutProfileCard() {
                     }`}
                   />
                   <p
-                    className={`mt-2.5 font-mono text-[11px] tracking-wide uppercase ${
+                    className={`mt-2.5 font-mono text-[13px] tracking-wide uppercase ${
                       now ? 'text-ds-text' : 'text-ds-muted'
                     }`}
                   >
