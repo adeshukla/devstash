@@ -78,7 +78,11 @@ export default function Ga4EventBuilderPage() {
           </div>
         </section>
 
-        <AnswerSummary question="Why does GA4 drop an event?" width="max-w-5xl">
+        <AnswerSummary
+          question="Why does GA4 drop an event?"
+          facts={[{ label: 'Case study', href: '/lab/ga4-event-builder/case-study' }]}
+          width="max-w-5xl"
+        >
           GA4 does not log events that break its rules: a name must start with a letter, use only
           letters, numbers and underscores, stay within 40 characters, and avoid reserved names such
           as page_view, scroll or click. Event names are case sensitive, so my_event and My_Event

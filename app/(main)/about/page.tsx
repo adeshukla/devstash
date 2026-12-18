@@ -133,7 +133,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <AnswerSummary question="Who is Adesh Shukla?">
+        <AnswerSummary
+          question="Who is Adesh Shukla?"
+          facts={[
+            { label: 'Based in Ghaziabad, India' },
+            { label: 'Available now' },
+            { label: 'Résumé (PDF)', href: '/resume-adesh-shukla.pdf' },
+          ]}
+        >
           Adesh Shukla is a front-end developer in India. He spent six years on the web, most
           recently as a senior UI developer on Chetu India&apos;s marketing web team, maintaining
           the company&apos;s website and building its campaign landing pages to turn visitors into

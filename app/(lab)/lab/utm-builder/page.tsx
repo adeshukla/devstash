@@ -76,7 +76,16 @@ export default function UtmBuilderPage() {
           </div>
         </section>
 
-        <AnswerSummary question="What does the UTM builder do?" width="max-w-5xl">
+        <AnswerSummary
+          question="What does the UTM builder do?"
+          facts={[
+            { label: 'Free' },
+            { label: 'No signup' },
+            { label: 'Stays in your browser' },
+            { label: 'Case study', href: '/lab/utm-builder/case-study' },
+          ]}
+          width="max-w-5xl"
+        >
           It builds UTM-tagged campaign links and shows, under each link, which GA4 channel the
           traffic will land in, and how to fix it when it would land in Unassigned. Links, saved
           lists and team rules stay in your browser; nothing is uploaded.

@@ -217,7 +217,11 @@ export default function CssShapesPlaygroundPage() {
           </div>
         </section>
 
-        <AnswerSummary question="What can I build with this CSS playground?" width="max-w-5xl">
+        <AnswerSummary
+          question="What can I build with this CSS playground?"
+          facts={[{ label: 'Case study', href: '/lab/css-shapes-playground/case-study' }]}
+          width="max-w-5xl"
+        >
           Shapes (11 presets, four-corner radius sliders, or a polygon you draw), animations, glass,
           gradient and layered-shadow surfaces, animated borders, button effects and box-shadow
           animations. Each one gives you copyable CSS, and the animation CSS includes a

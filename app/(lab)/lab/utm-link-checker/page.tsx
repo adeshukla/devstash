@@ -104,7 +104,16 @@ export default function UtmLinkCheckerPage() {
           </div>
         </section>
 
-        <AnswerSummary question="What does the UTM link checker look at?" width="max-w-5xl">
+        <AnswerSummary
+          question="What does the UTM link checker look at?"
+          facts={[
+            { label: 'Free' },
+            { label: 'No signup' },
+            { label: 'Stays in your browser' },
+            { label: 'Case study', href: '/lab/utm-link-checker/case-study' },
+          ]}
+          width="max-w-5xl"
+        >
           It reads each link for the five main UTM parameters and flags a missing source or medium,
           capital letters and spaces, misspelled names, duplicates, parameters placed after a #, and
           combinations GA4 files under Unassigned. It also builds a cleaned link. The check runs in

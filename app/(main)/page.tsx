@@ -60,7 +60,15 @@ export default function HomePage() {
       {/* Hero */}
       <HeroSection />
 
-      <AnswerSummary question="What does Adesh Shukla do?" className="border-t">
+      <AnswerSummary
+        question="What does Adesh Shukla do?"
+        facts={[
+          { label: 'Open to roles and freelance' },
+          { label: 'Replies in 24 hours' },
+          { label: 'See the projects', href: '/projects' },
+        ]}
+        className="border-t"
+      >
         Adesh Shukla is a front-end developer in India who builds fast, accessible websites and
         conversion-focused landing pages with React, Next.js and plain HTML and CSS, plus free tools
         and VS Code extensions for developers. He is available now for frontend roles and freelance

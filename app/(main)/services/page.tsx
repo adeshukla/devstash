@@ -322,11 +322,19 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <AnswerSummary question="What does Adesh Shukla offer freelance?">
-        Adesh Shukla is a freelance front-end developer who builds custom websites, landing pages
-        for ad campaigns, and website speed and accessibility fixes. Pages are hand-coded in React
-        and Next.js, or plain HTML and CSS for a simple landing page. Each project is quoted
-        individually, and he works remotely with clients worldwide.
+      <AnswerSummary
+        question="Does Adesh Shukla take freelance projects?"
+        facts={[
+          { label: 'Open now' },
+          { label: 'Remote, worldwide' },
+          { label: 'Quoted per project' },
+          { label: 'Start a project', href: '/contact' },
+        ]}
+      >
+        Yes. Adesh Shukla is a freelance front-end developer in India who builds custom websites,
+        landing pages for ad campaigns, and website speed and accessibility fixes. Pages are
+        hand-coded in React and Next.js, or plain HTML and CSS for a simple landing page. Each
+        project is quoted individually, and he works remotely with clients worldwide.
       </AnswerSummary>
 
       {/* ── Services explorer ── */}

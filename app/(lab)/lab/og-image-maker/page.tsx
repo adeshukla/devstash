@@ -80,7 +80,11 @@ export default function OgImageMakerPage() {
           </div>
         </section>
 
-        <AnswerSummary question="What can the OG image maker do?" width="max-w-5xl">
+        <AnswerSummary
+          question="What can the OG image maker do?"
+          facts={[{ label: 'Case study', href: '/lab/og-image-maker/case-study' }]}
+          width="max-w-5xl"
+        >
           It makes a share image that looks like your site. The simple view covers what the image is
           for, your words, a look, the colours and the download; Everything lets you set each text,
           the layout, backgrounds, shapes, a frame and a logo. Your pictures and text stay in your

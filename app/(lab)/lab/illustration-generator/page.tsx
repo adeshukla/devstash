@@ -60,7 +60,11 @@ export default function IllustrationGeneratorPage() {
           </div>
         </section>
 
-        <AnswerSummary question="Is this AI image generation?" width="max-w-5xl">
+        <AnswerSummary
+          question="Is this AI image generation?"
+          facts={[{ label: 'Case study', href: '/lab/illustration-generator/case-study' }]}
+          width="max-w-5xl"
+        >
           No. People scenes use Open Peeps characters by Pablo Stanley with props drawn for this
           tool. Tech covers, charts, mockups and diagrams are drawn from what you type. There is no
           image-generation model.

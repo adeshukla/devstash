@@ -82,7 +82,11 @@ export default function MetaTagGeneratorPage() {
           </div>
         </section>
 
-        <AnswerSummary question="What does the meta tag generator create?" width="max-w-5xl">
+        <AnswerSummary
+          question="What does the meta tag generator create?"
+          facts={[{ label: 'Case study', href: '/lab/meta-tag-generator/case-study' }]}
+          width="max-w-5xl"
+        >
           It shows how your link will look in Google, X and Facebook previews and generates HTML
           meta tags, Next.js metadata, JSON-LD, FAQ schema, robots.ts, sitemap.ts and an
           opengraph-image.tsx. FAQ schema probably will not give expandable results in Google now,

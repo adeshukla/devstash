@@ -1,0 +1,35 @@
+/* Short-answer band: a hairline draws across the top, then the facts arrive
+   one by one. Both only run once the band scrolls into view (Reveal adds
+   .is-visible) and only for people who have not asked for reduced motion.
+   Backwards fill means nothing is hidden before that: with no JS the band is
+   simply there. Transform and opacity only. */
+.answer-band {
+  position: relative;
+}
+.answer-band::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-ds-accent), transparent 65%);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .answer-band.is-visible::before {
+    animation: answer-rule 1s var(--ds-ease-smooth) 0.1s backwards;
+  }
+  .answer-band.is-visible .answer-fact {
+    animation: answer-fact 0.45s var(--ds-ease-smooth) calc(0.35s + var(--i, 0) * 80ms) backwards;
+  }
+}
+@keyframes answer-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes answer-fact {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

@@ -67,7 +67,16 @@ export default function WhatsAppLinkGeneratorPage() {
           </div>
         </section>
 
-        <AnswerSummary question="What is a WhatsApp click-to-chat link?" width="max-w-5xl">
+        <AnswerSummary
+          question="What is a WhatsApp click-to-chat link?"
+          facts={[
+            { label: 'Free' },
+            { label: 'No signup' },
+            { label: 'Stays in your browser' },
+            { label: 'Case study', href: '/lab/whatsapp-link-generator/case-study' },
+          ]}
+          width="max-w-5xl"
+        >
           A link that starts with wa.me followed by a phone number, and optionally a message. Anyone
           who taps it opens a WhatsApp chat with that number, with your message already typed; they
           still press send. This tool adds the country code, removes a leading 0 and shows the

@@ -70,7 +70,16 @@ export default function UtmReportCleanerPage() {
           </div>
         </section>
 
-        <AnswerSummary question="Why is one campaign split across several rows?" width="max-w-5xl">
+        <AnswerSummary
+          question="Why is one campaign split across several rows?"
+          facts={[
+            { label: 'Free' },
+            { label: 'No signup' },
+            { label: 'Stays in your browser' },
+            { label: 'Case study', href: '/lab/utm-report-cleaner/case-study' },
+          ]}
+          width="max-w-5xl"
+        >
           GA4 treats Spring_Sale, spring-sale and SPRING-SALE as three different values, so one
           campaign shows up as several rows. The cleaner merges rows that match once capitals,
           spaces and separators are ignored, and gives you the mapping. It cleans your copy of the

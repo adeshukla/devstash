@@ -72,7 +72,16 @@ export default function QrCodeGeneratorPage() {
           </div>
         </section>
 
-        <AnswerSummary question="Do these QR codes expire?" width="max-w-5xl">
+        <AnswerSummary
+          question="Do these QR codes expire?"
+          facts={[
+            { label: 'Free' },
+            { label: 'No signup' },
+            { label: 'Stays in your browser' },
+            { label: 'Case study', href: '/lab/qr-code-generator/case-study' },
+          ]}
+          width="max-w-5xl"
+        >
           No. These QR codes are static: what you type is stored inside the pattern itself, so there
           is no redirect service and no subscription. They are made in your browser and nothing you
           enter is uploaded. The trade-off is that a printed code cannot be pointed somewhere else
