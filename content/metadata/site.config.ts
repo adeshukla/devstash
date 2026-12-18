@@ -22,6 +22,8 @@ export const siteConfig = {
     github: 'https://github.com/adeshukla',
     linkedin: 'https://www.linkedin.com/in/adeshukla',
     x: 'https://x.com/adeshukla',
+    devto: 'https://dev.to/adeshukla',
+    medium: 'https://medium.com/@adeshukla',
   },
 } as const
 

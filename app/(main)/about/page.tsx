@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildIntroVideoSchema, buildPersonSchema } from '@/lib/schema/builders'
 import { stack } from '@/lib/site/stack'
 import { Button, Reveal, AboutProfileCard } from '@/components/ui'
+import { AnswerSummary } from '@/components/ui/AnswerSummary'
 import { Icon, type IconName } from '@/components/icons/Icon'
 import { TechStack } from '@/components/sections/TechStack'
 import { IntroVideo } from '@/components/ui/IntroVideo'
@@ -35,7 +36,7 @@ const TIMELINE = [
     // as Team Lead are in the résumé bullets, not the title line.
     role: 'Senior UI Developer',
     company: 'Chetu India Pvt. Ltd.',
-    desc: "Built PPC landing pages and marketing sites for the company's own campaigns, as part of the internal marketing web team: responsive CSS, accessibility and page speed. Last working day: 30 November 2026.",
+    desc: "Maintained the company's own website and built its campaign landing pages, designed to turn visitors into leads. Internal marketing web team: responsive CSS, accessibility and page speed. Last working day: 30 November 2026.",
   },
   {
     // Company name and dates aligned to docs/resume.html, which was rebuilt
@@ -117,6 +118,14 @@ export default function AboutPage() {
                   Pare, Build Components, Praxis, the free Lab and a set of VS Code extensions.
                 </p>
               </div>
+
+              <AnswerSummary question="Who is Adesh Shukla?" className="mt-7">
+                Adesh Shukla is a front-end developer in India. He spent six years on the web, most
+                recently as a senior UI developer on Chetu India&apos;s marketing web team,
+                maintaining the company&apos;s website and building its campaign landing pages to
+                turn visitors into leads. He now builds tools, automations and websites, and is
+                available for frontend roles and freelance projects.
+              </AnswerSummary>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/projects">See my work</Button>

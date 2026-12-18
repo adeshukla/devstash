@@ -84,7 +84,7 @@ export function buildTechSkills(tailwindLabel: string): TechSkill[] {
       'HTML',
       'html5',
       'structure',
-      'Semantic structure behind every landing page I have built.',
+      'Semantic structure behind the campaign pages and company site I maintained.',
       0
     ),
     brand('CSS', 'css3', 'style', 'Hand-written CSS and SCSS behind those pages.', 0),

@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { TextFragmentScroll } from '@/components/layout/TextFragmentScroll'
 import { ExitIntentOffer } from '@/components/layout/ExitIntentOffer'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { ReactNode } from 'react'
@@ -10,6 +11,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <Navbar />
       <main className="min-h-svh">{children}</main>
       <Footer />
+      <TextFragmentScroll />
       <ExitIntentOffer />
       {/* Inject Speed Insights right before the closing body tag */}
       <SpeedInsights />

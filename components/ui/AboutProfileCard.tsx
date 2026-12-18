@@ -8,7 +8,7 @@ import Image from 'next/image'
 const STEPS: { label: string; note: string }[] = [
   { label: 'Accounts', note: 'CA student, then tax compliance' },
   { label: 'UX', note: 'Pulled toward the web, tried Figma' },
-  { label: 'Front-end', note: 'Landing pages and marketing sites' },
+  { label: 'Front-end', note: 'Company site and lead-generating campaign pages' },
   { label: 'Now', note: 'Building tools, automations and websites' },
 ]
 

@@ -41,7 +41,13 @@ export function buildPersonSchema(): WithContext<Person> {
       'Front-end developer in India. Builds fast, accessible websites and conversion-focused landing pages with React and Next.js, plus free developer tools and VS Code extensions.',
     // Every profile that corroborates the same identity. The X handle was
     // already in site.config but had never been emitted here.
-    sameAs: [siteConfig.author.github, siteConfig.author.linkedin, siteConfig.author.x],
+    sameAs: [
+      siteConfig.author.github,
+      siteConfig.author.linkedin,
+      siteConfig.author.x,
+      siteConfig.author.devto,
+      siteConfig.author.medium,
+    ],
     // Matches the location stated on /about and in the homepage hero.
     address: {
       '@type': 'PostalAddress',
