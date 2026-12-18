@@ -185,7 +185,6 @@ export default function UtmLinkCheckerPage() {
           items={FAQ}
           title="Link checker questions"
           intro="What it checks, what it cannot, and how GA4 sorts traffic."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

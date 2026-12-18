@@ -96,7 +96,6 @@ export default function IllustrationGeneratorPage() {
           items={FAQ}
           title="Illustration generator questions"
           intro="What you can change, how you may use the pictures, and what it does not do."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

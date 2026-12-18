@@ -97,7 +97,6 @@ export default function QrCodeGeneratorPage() {
           items={FAQ}
           title="QR code questions"
           intro="Expiry, privacy, WhatsApp numbers and printing."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

@@ -430,7 +430,6 @@ export default function CssShapesPlaygroundPage() {
           items={FAQ}
           title="CSS shapes questions"
           intro="What you can build, what the output looks like, and what stays on your device."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

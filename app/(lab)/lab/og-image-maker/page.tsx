@@ -100,7 +100,6 @@ export default function OgImageMakerPage() {
           items={FAQ}
           title="OG image questions"
           intro="How simple and full control differ, how the style is copied, and what stays on your device."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

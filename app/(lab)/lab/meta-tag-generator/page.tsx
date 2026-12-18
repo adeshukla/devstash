@@ -184,7 +184,6 @@ export default function MetaTagGeneratorPage() {
           items={FAQ}
           title="Next.js SEO kit questions"
           intro="What it generates, what it does not check, and the one Google change worth knowing."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

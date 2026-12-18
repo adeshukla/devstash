@@ -92,7 +92,6 @@ export default function WhatsAppLinkGeneratorPage() {
           items={FAQ}
           title="WhatsApp link questions"
           intro="What the link does, what it cannot track, and what stays on your device."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

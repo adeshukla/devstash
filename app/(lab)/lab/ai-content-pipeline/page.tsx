@@ -130,7 +130,6 @@ export default function AiContentPipelinePage() {
           items={FAQ}
           title="AI content pipeline questions"
           intro="What each step does, what it will not do, and what happens to your key."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

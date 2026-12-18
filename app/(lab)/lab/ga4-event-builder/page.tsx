@@ -98,7 +98,6 @@ export default function Ga4EventBuilderPage() {
           items={FAQ}
           title="GA4 event questions"
           intro="What GA4 accepts, how to send it, and why it may not show up."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

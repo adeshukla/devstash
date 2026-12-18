@@ -106,7 +106,6 @@ export default function UtmReportCleanerPage() {
           items={FAQ}
           title="Report cleaner questions"
           intro="Why rows split, what is merged, and what stays the same in GA4."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">

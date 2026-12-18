@@ -168,7 +168,6 @@ export default function UtmBuilderPage() {
           items={FAQ}
           title="UTM builder questions"
           intro="Privacy, GA4 channels, team rules and QR codes."
-          ask={false}
         />
 
         <p className="text-ds-muted border-ds-border border-t px-6 py-8 text-center font-mono text-xs">
