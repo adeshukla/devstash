@@ -44,7 +44,8 @@ _Jul 2021 – Nov 2026 · 5+ yrs · Internal Marketing Web Team, Noida_
 - Owned the company website and its subdomain landing sites end to end — build, updates and post-launch fixes.
 - Maintained a long-lived **Bootstrap 3** codebase, making layout and responsive changes without breaking existing pages.
 - Improved **Core Web Vitals** (PageSpeed Insights) and fixed accessibility issues found via **WAVE** audits — semantic structure, contrast, alt text, asset weight.
-- Worked directly with overseas stakeholders on requirements and delivery cycles; Team Lead for 4–5 months, supporting and reviewing the team's work.
+- Worked directly with overseas stakeholders on requirements and delivery cycles.
+- Team Lead for 4–5 months, reviewing the team's work, until a company-wide cost-reduction restructuring merged teams and moved me back to Senior UI Developer.
 
 ### Frontend Developer — IS Software Solutions Pvt. Ltd.
 
@@ -53,11 +54,10 @@ _Feb 2020 – Jul 2021 · 1.5 yrs_
 - Built responsive web pages and **admin panel UIs** using HTML5, CSS3, JavaScript and Bootstrap — mobile-first and cross-device.
 - Maintained **WordPress** sites — content updates, template edits and CSS-heavy layout work.
 - Joined as an intern and was retained as a full-time employee.
-
-**Live client sites:** [benhams.com](https://benhams.com) (Benham & Reeves, London
-estate agents) · [instyledirect.com](https://instyledirect.com) ·
-[london-propertymanagement.com](https://london-propertymanagement.com) ·
-[retailfurnishing.com](https://retailfurnishing.com)
+- Client work: [instyledirect.com](https://instyledirect.com) ·
+  [benhams.com](https://benhams.com) ·
+  [london-propertymanagement.com](https://london-propertymanagement.com) ·
+  [retailfurnishing.com](https://retailfurnishing.com)
 
 ## Selected Work
 
@@ -69,4 +69,4 @@ estate agents) · [instyledirect.com](https://instyledirect.com) ·
 ## Education
 
 - **B.Com** — CCS University · 2017
-- **CA Intermediate** — ICAI · 2011–2019 · transitioned to frontend development
+- **CA Intermediate (not completed)** — ICAI · 2011–2019 · left the course and moved into IT
