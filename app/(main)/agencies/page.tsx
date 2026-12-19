@@ -13,7 +13,7 @@ import { StepSlider } from '@/components/ui/StepSlider'
 import { Icon } from '@/components/icons/Icon'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { AgencyProvider } from '@/components/sections/AgencyContext'
-import { AgencyHeroLayers } from '@/components/sections/AgencyHeroLayers'
+import { AgencyBrandWord, AgencyHeroLayers } from '@/components/sections/AgencyHeroLayers'
 import { UtmCleaner, VitalsProbe } from '@/components/sections/AgencyProbes'
 import { AgencyLifecycle } from '@/components/sections/AgencyLifecycle'
 import '@/components/sections/AgencyScenes.css'
@@ -37,7 +37,7 @@ export const metadata: Metadata = buildMetadata({
 const FACTS = [
   ['Works with', 'Agencies, consultants'],
   ['Delivery', 'White-label, your brand'],
-  ['Pricing', 'Fixed, from $200'],
+  ['Pricing', 'Fixed, from $120'],
   ['Quote', 'In writing, 24 hours'],
   ['Calls', '8–11 pm IST'],
 ] as const
@@ -62,7 +62,7 @@ const TERMS = [
   ['NDA', 'Yes, send yours'],
   ['Ownership', 'Yours on final payment'],
   ['Credit', 'White-label, none to me'],
-  ['Contact', 'Email or Slack'],
+  ['Contact', 'Email, or Slack (tick it in the brief)'],
 ] as const
 
 const FAQ = [
@@ -84,7 +84,7 @@ const FAQ = [
   {
     question: 'How do you handle the time difference?',
     answer:
-      'Most of it is written: you send a brief, I reply in writing. Calls are 8–11 pm IST, which is your morning in the US.',
+      'Most of it is written: you send a brief, I reply in writing, by email, or by Slack if you tick it in the brief and I send the invite. Email stays the record. Calls are 8–11 pm IST, which is your morning in the US.',
   },
   {
     question: 'What if the client wants changes after handover?',
@@ -98,7 +98,12 @@ const FAQ = [
   {
     question: 'How do you price?',
     answer:
-      'Fixed per job, never hourly. The prices on this page are starting prices for a standard scope. The final price is in the quote, in writing, before work starts.',
+      'Fixed per job, never hourly. The prices on this page are launch prices for my first 5 agency jobs, after which they go up. They are starting prices for a standard scope. The final price is in the quote, in writing, before work starts.',
+  },
+  {
+    question: 'Do you guarantee a Lighthouse or Core Web Vitals score?',
+    answer:
+      'No. I build to Google’s “good” thresholds (LCP 2.5s, INP 200ms, CLS 0.1) and test before handover. If heavy third-party scripts such as chat widgets, ad tags or tag managers push a page over, I show you which ones and what they cost. Keeping them is your call.',
   },
 ]
 
@@ -144,7 +149,7 @@ export default function AgenciesPage() {
                 <span className="text-ds-muted mb-[0.14em] block text-[0.58em] font-semibold tracking-[-0.02em]">
                   Front-end developer for agencies
                 </span>
-                Landing pages, speed fixes &amp; clean tracking, under your brand.
+                Landing pages, speed fixes &amp; clean tracking, under <AgencyBrandWord /> brand.
               </h1>
               <p className="text-ds-muted mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
                 You send the design or the slow page. I send back a fast, hand-coded result with
@@ -351,8 +356,9 @@ export default function AgenciesPage() {
             <Eyebrow n="06">Prices</Eyebrow>
             <h2 className={h2Cls}>Pick the jobs. See the price before you write to me.</h2>
             <p className="text-ds-muted mt-3 max-w-2xl leading-relaxed">
-              Starting prices for a standard scope. I confirm the final fixed price in writing
-              within 24 hours, after I have seen the design or the page.
+              Launch prices for my first 5 agency jobs, then they go up. Starting prices for a
+              standard scope: I confirm the final fixed price in writing within 24 hours, after I
+              have seen the design or the page.
             </p>
           </Reveal>
           <div className="mt-10">

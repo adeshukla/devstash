@@ -31,6 +31,7 @@ export function AgencyBrief() {
   const [when, setWhen] = useState<(typeof WHEN)[number]>(WHEN[0])
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [slack, setSlack] = useState(false)
   const [err, setErr] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
   const honey = useRef<HTMLInputElement>(null)
@@ -59,6 +60,7 @@ export function AgencyBrief() {
       `Starting price: $${price} (${lo}–${hi} days)`,
       `Page or link: ${url.trim() || 'not given yet'}${fromChecker ? ' (from the link checker)' : ''}`,
       `Needed: ${when}`,
+      `Updates by: ${slack ? 'Slack, send an invite to this email' : 'email'}`,
     ].join('\n')
     try {
       const recaptchaToken = await getRecaptchaToken(RECAPTCHA_ACTION)
@@ -195,6 +197,18 @@ export function AgencyBrief() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@agency.com"
           />
+          <label className="text-ds-muted flex items-start gap-2.5 text-sm">
+            <input
+              type="checkbox"
+              checked={slack}
+              onChange={(e) => setSlack(e.target.checked)}
+              className="accent-ds-accent mt-1 size-4 shrink-0"
+            />
+            <span>
+              <span className="text-ds-text font-medium">Prefer Slack for updates?</span> I send a
+              Slack invite to this email. Quotes and invoices stay on email.
+            </span>
+          </label>
           {/* Honeypot: hidden from people and screen readers; only bots fill it. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
             <label>
@@ -240,6 +254,7 @@ export function AgencyBrief() {
           <p className="text-ds-success mt-3 text-lg font-semibold">Brief received</p>
           <p className="text-ds-muted mt-1 text-sm">
             You will get a fixed quote within 24 hours, at the email you gave.
+            {slack ? ' The Slack invite goes to the same address.' : ''}
           </p>
         </div>
       )}

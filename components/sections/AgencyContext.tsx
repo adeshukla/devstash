@@ -16,6 +16,9 @@ interface AgencyState {
   /** True when `url` came from the link checker, so the form can say so. */
   fromChecker: boolean
   carryLink: (v: string) => void
+  /** The agency name typed into the hero drawing, echoed in the headline. */
+  brandName: string
+  setBrandName: (v: string) => void
 }
 
 const Ctx = createContext<AgencyState | null>(null)
@@ -24,6 +27,7 @@ export function AgencyProvider({ children }: { children: ReactNode }) {
   const [sel, setSel] = useState<AgencyJobId[]>([])
   const [url, setUrlState] = useState('')
   const [fromChecker, setFromChecker] = useState(false)
+  const [brandName, setBrandName] = useState('')
 
   const add = useCallback((id: AgencyJobId) => {
     setSel((s) => {
@@ -48,8 +52,8 @@ export function AgencyProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ sel, toggle, add, url, setUrl, fromChecker, carryLink }),
-    [sel, toggle, add, url, setUrl, fromChecker, carryLink]
+    () => ({ sel, toggle, add, url, setUrl, fromChecker, carryLink, brandName, setBrandName }),
+    [sel, toggle, add, url, setUrl, fromChecker, carryLink, brandName]
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

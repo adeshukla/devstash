@@ -32,12 +32,12 @@ export const AGENCY_JOBS: AgencyJob[] = [
     body: 'Your approved design becomes a fast, hand-coded page. Links, forms and events are set up so your client’s campaign data comes out clean.',
     gets: [
       'Hand-coded, with no page-builder plugins',
-      'Built to LCP, INP and CLS limits, not just a score',
+      'Built to the LCP, INP and CLS targets, not just a score',
       'Forms and UTM-safe links ready for GA4',
       'Keyboard support, visible labels, readable contrast',
     ],
     fit: 'your design is approved and it needs to go live without a page builder slowing it down.',
-    price: 500,
+    price: 350,
     days: [5, 7],
   },
   {
@@ -55,7 +55,7 @@ export const AGENCY_JOBS: AgencyJob[] = [
       'A straight answer if the platform itself is the limit',
     ],
     fit: 'you need an answer and a plan, but not the fixing.',
-    price: 200,
+    price: 120,
     days: [2, 3],
   },
   {
@@ -73,7 +73,7 @@ export const AGENCY_JOBS: AgencyJob[] = [
       'A note on anything that needs the platform or hosting',
     ],
     fit: 'a client site scores badly on phones or loses paid clicks before the page appears.',
-    price: 450,
+    price: 300,
     days: [4, 6],
   },
   {
@@ -91,7 +91,7 @@ export const AGENCY_JOBS: AgencyJob[] = [
       'A one-page naming guide',
     ],
     fit: 'reports show the same campaign split across several rows.',
-    price: 250,
+    price: 150,
     days: [2, 3],
   },
 ]

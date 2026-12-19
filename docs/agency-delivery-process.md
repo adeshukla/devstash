@@ -20,7 +20,7 @@ Send once, after the first brief is accepted:
 1. **Welcome email** (template below): what happens next, who to write to, response time (24h for quotes), call hours (8-11 pm IST).
 2. **Access list**: only what the job needs. Design file (view access), live URL or staging, GA4/GTM _viewer or editor_ on a named account, hosting only if a fix needs it. Ask for the minimum; never ask for the agency's own passwords: use invited accounts.
 3. **NDA**: if they send one, review and sign before they share the design.
-4. **Shared channel**: email by default, Slack if they prefer. One thread per job, subject `[Client] job name`.
+4. **Shared channel**: email by default, Slack: workspace adeshukla.slack.com exists (free plan). On the free plan external contact is one-to-one only (Slack Connect DMs, no shared channels) and history is limited to 90 days, so email stays the record. I send the invite from the agency contact's email. One thread per job, subject `[Client] job name`.
 5. **Brand notes**: how they want files named, whether any code comments or footer text must carry their name.
 
 Welcome email skeleton:
@@ -56,7 +56,7 @@ Fields every invoice carries:
 | Tax note             | export-of-services wording **[CA]**                                                                  |
 | Terms                | late-payment rule **[DECIDE]**, e.g. work paused until paid                                          |
 
-Worked example for the $500 landing page: invoice 1 = $250 deposit, invoice 2 = $250 on delivery. Prices live in `lib/utils/agencyJobs.ts`; the page computes both halves from there.
+Worked example for the $350 landing page: invoice 1 = $175 deposit, invoice 2 = $175 on delivery. Prices live in `lib/utils/agencyJobs.ts`; the page computes both halves from there.
 
 ## 5. Getting paid from outside India **[CA] [DECIDE]**
 

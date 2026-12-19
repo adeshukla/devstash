@@ -371,3 +371,34 @@
     transform: scaleX(1);
   }
 }
+
+/* text swaps: the caption under the hero drawing, and the name in the headline.
+   Transform and opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-swap {
+    animation: ab-swap 0.32s var(--ds-ease-smooth, ease) both;
+  }
+  .ab-roll {
+    animation: ab-roll 0.45s var(--ds-ease-smooth, ease) both;
+  }
+}
+@keyframes ab-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ab-roll {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -16,8 +16,8 @@ const DEPOSIT = LP.price / 2
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`
 
 const QA_CHECKS = [
-  'LCP under 2.5s on mobile',
-  'INP under 200ms, CLS under 0.1',
+  'LCP target 2.5s on mobile',
+  'INP target 200ms, CLS target 0.1',
   'Whole page works by keyboard',
   'Forms submit and show errors clearly',
   'Campaign links resolve, lowercase UTMs',
@@ -126,8 +126,9 @@ const STAGES: Stage[] = [
     when: 'before you see it',
     title: 'QA gate',
     who: 'I test',
-    body: 'Speed, accessibility and tracking are tested against hard limits. A page that misses a limit is not handed over.',
-    control: 'The checklist is a gate, not a courtesy. Failing items go back into the build.',
+    body: 'Speed, accessibility and tracking are tested against set targets before you see the page. Anything that misses is fixed, or flagged to you in writing.',
+    control:
+      'The checklist is a gate, not a courtesy. Failing items go back into the build, or you are told which third-party script is the cause.',
     doc: () => (
       <Doc name="qa-checklist">
         <ul className="flex flex-col gap-1.5">

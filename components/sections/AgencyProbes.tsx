@@ -77,7 +77,7 @@ export function VitalsProbe() {
         )
       })}
       <li className="text-ds-muted text-sm leading-relaxed">
-        Drag each marker to where your page sits today. Green is the limit I hold every page to.
+        Drag each marker to where your page sits today. Green is the target I build to.
       </li>
     </ul>
   )

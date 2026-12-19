@@ -35,7 +35,7 @@ Checked on 2026-12-19 by web search. Most sources are vendors or blogs, so treat
 
 ## 3. Offers (fixed scope, price per job)
 
-Starting prices live on /agencies (source: lib/utils/agencyJobs.ts): landing page $500, speed audit $200, speed fix $450, UTM and GA4 cleanup $250 (set 2026-12-19 below the US freelance range: scoped landing pages $1,500+, Core Web Vitals sprints $750-950, audits up to ~$495). 50% to start, 50% on delivery, 2 revision rounds. Raise after about 3 agency clients with reviews.
+Starting prices live on /agencies (source: lib/utils/agencyJobs.ts): landing page $350, speed audit $120, speed fix $300, UTM and GA4 cleanup $150 (launch prices set 2026-12-20 for the first 5 agency jobs, then raise; first set 2026-12-19 was $500/$200/$450/$250, itself below the US freelance range: scoped landing pages $1,500+, Core Web Vitals sprints $750-950, audits up to ~$495). 50% to start, 50% on delivery, 2 revision rounds. Raise after about 3 agency clients with reviews.
 
 1. **Landing page build** from a design file, mobile-first, fast, with tracking ready.
 2. **Speed and accessibility fix** for an existing page: audit, fixes, before/after PageSpeed result.

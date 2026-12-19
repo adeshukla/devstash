@@ -9,6 +9,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { cn } from '@/lib/utils/cn'
+import { useAgency } from './AgencyContext'
 import './AgencyHeroLayers.css'
 
 const BRANDS = ['Your agency', 'Agency B', 'Agency C'] as const
@@ -27,7 +28,7 @@ const LAYERS = [
   {
     id: 'styles',
     label: 'styles',
-    text: 'Your colours, type and spacing, mobile first, held to speed limits.',
+    text: 'Your colours, type and spacing, mobile first, built to speed targets.',
   },
   {
     id: 'tracking',
@@ -266,7 +267,8 @@ export function AgencyHeroLayers() {
   const [hover, setHover] = useState<number | null>(null)
   const [active, setActive] = useState<number | null>(null)
   const [brand, setBrand] = useState(0)
-  const [custom, setCustom] = useState('')
+  const { brandName: custom, setBrandName: setCustom } = useAgency()
+  const hoverT = useRef(0)
   const [auto, setAuto] = useState(true)
   const [seen, setSeen] = useState(false)
   const [grabbing, setGrabbing] = useState(false)
@@ -278,6 +280,8 @@ export function AgencyHeroLayers() {
   const sm = useRef({ x: 0, y: 0 })
   const drag = useRef<{ x: number; y: number; on: boolean; moved: boolean } | null>(null)
   const raf = useRef(0)
+  // Where the rotation is easing to after a name is typed (null = free).
+  const target = useRef<{ yaw: number; pitch: number } | null>(null)
 
   useEffect(() => {
     reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -291,6 +295,8 @@ export function AgencyHeroLayers() {
       window.clearTimeout(t)
       io?.disconnect()
       cancelAnimationFrame(raf.current)
+      raf.current = 0 // a stale id would make kick() think a loop is still running
+      window.clearTimeout(hoverT.current)
     }
   }, [])
 
@@ -312,7 +318,13 @@ export function AgencyHeroLayers() {
     const r = rot.current
     const h = hov.current
     const m = sm.current
-    if (!drag.current?.on) {
+    const t = target.current
+    if (t && !drag.current?.on) {
+      r.yaw += (t.yaw - r.yaw) * 0.14
+      r.pitch += (t.pitch - r.pitch) * 0.14
+      r.vy = r.vp = 0
+      if (Math.abs(t.yaw - r.yaw) + Math.abs(t.pitch - r.pitch) < 0.2) target.current = null
+    } else if (!drag.current?.on) {
       r.yaw += r.vy
       r.pitch = Math.min(90, Math.max(0, r.pitch + r.vp))
       r.vy *= 0.88
@@ -323,6 +335,7 @@ export function AgencyHeroLayers() {
     rig.current?.style.setProperty('--rz', `${(r.yaw + m.x * 9).toFixed(2)}deg`)
     rig.current?.style.setProperty('--rx', `${(r.pitch - m.y * 5).toFixed(2)}deg`)
     const busy =
+      !!target.current ||
       drag.current?.on ||
       Math.abs(r.vy) + Math.abs(r.vp) > 0.03 ||
       Math.abs(h.x - m.x) + Math.abs(h.y - m.y) > 0.003
@@ -343,7 +356,10 @@ export function AgencyHeroLayers() {
       if (!d.on && Math.hypot(dx, dy) > 5) {
         d.on = true
         d.moved = true
+        target.current = null
         setGrabbing(true)
+        window.clearTimeout(hoverT.current)
+        setHover(null)
         setAuto(false)
         e.currentTarget.setPointerCapture(e.pointerId)
       }
@@ -398,6 +414,7 @@ export function AgencyHeroLayers() {
     kick()
   }
   function reset() {
+    target.current = null
     rot.current = { yaw: -27, pitch: 63, vy: 0, vp: 0 }
     kick()
   }
@@ -405,6 +422,25 @@ export function AgencyHeroLayers() {
   const focus = hover ?? active
   const gap = open ? GAP_OPEN : GAP_SHUT
   const b = custom.trim() || BRANDS[brand]
+
+  // Layers overlap in projection, so a cursor near an edge can sit over two of
+  // them. Switching only after a short pause stops the highlight flickering.
+  const hoverTo = (n: number | null) => {
+    window.clearTimeout(hoverT.current)
+    hoverT.current = window.setTimeout(() => setHover(n), n === null ? 160 : 90)
+  }
+
+  // Typing a name: put the pieces together and turn the live page to face the
+  // reader, so the name is readable on it. Rotation takes the shortest way round.
+  function typeName(v: string) {
+    setCustom(v.slice(0, 22))
+    if (!v.trim()) return
+    setAuto(false)
+    setActive(null)
+    setOpen(false)
+    target.current = { yaw: Math.round(rot.current.yaw / 360) * 360, pitch: 0 }
+    kick()
+  }
 
   function choose(n: number) {
     setAuto(false)
@@ -465,9 +501,9 @@ export function AgencyHeroLayers() {
                   className="al-plane"
                   data-on={focus === n ? '' : undefined}
                   data-dim={focus !== null && focus !== n ? '' : undefined}
-                  style={{ '--z': `${n * gap + (focus === n ? 3.5 : 0)}cqw` } as CSSProperties}
-                  onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(n)}
-                  onPointerLeave={() => setHover(null)}
+                  style={{ '--z': `${n * gap + (active === n ? 3.5 : 0)}cqw` } as CSSProperties}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && hoverTo(n)}
+                  onPointerLeave={() => hoverTo(null)}
                   onClick={() => choose(n)}
                 >
                   <div
@@ -550,7 +586,11 @@ export function AgencyHeroLayers() {
           </button>
         ))}
       </div>
-      <p className="text-ds-muted mt-3 min-h-[3.2em] text-sm leading-relaxed" aria-live="polite">
+      <p
+        key={focus ?? 'idle'}
+        className="ab-swap text-ds-muted mt-3 min-h-[3.2em] text-sm leading-relaxed"
+        aria-live="polite"
+      >
         {focus !== null ? (
           <>
             <span className="text-ds-text font-medium">{LAYERS[focus].label}. </span>
@@ -564,12 +604,27 @@ export function AgencyHeroLayers() {
         <span className="text-ds-muted shrink-0">try your name</span>
         <input
           value={custom}
-          onChange={(e) => setCustom(e.target.value.slice(0, 22))}
+          onChange={(e) => typeName(e.target.value)}
           placeholder="Your agency name"
           maxLength={22}
           className="border-ds-border2 bg-ds-surface text-ds-text placeholder:text-ds-muted/70 focus-visible:border-ds-accent min-h-9 w-full min-w-0 flex-1 rounded-md border px-2.5 outline-none sm:max-w-56"
         />
       </label>
     </div>
+  )
+}
+
+/** "your" in the page headline. It stays "your" until a name is typed into the
+    drawing, then rolls over to "<name>'s", so the white-label promise is shown
+    in the headline itself. Server-rendered as "your", so the h1 never starts empty. */
+export function AgencyBrandWord() {
+  const { brandName } = useAgency()
+  const name = brandName.trim()
+  if (!name) return <>your</>
+  return (
+    <span key={name} className="ab-roll inline-block">
+      {name}
+      {'’'}s
+    </span>
   )
 }
