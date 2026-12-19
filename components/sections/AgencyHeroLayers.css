@@ -1,0 +1,93 @@
+/* The /agencies hero object: the page you resell, as an exploded technical
+   drawing. Pure CSS 3D, transform and opacity only. Sizes are in cqw (the
+   stage's own width) so the whole drawing scales as one piece. The base state
+   (no JS) is the exploded view, so reduced motion and no-JS both get a complete,
+   readable picture. */
+
+.al-holder {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: clip;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.al-objwrap {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  perspective: 2000px;
+}
+
+.al-rig {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  transform: scale(0.92) rotateX(var(--rx, 63deg)) rotateZ(var(--rz, -27deg));
+  will-change: transform;
+}
+
+/* the stack is pulled back by half its height so the rig turns about the
+   middle of the stack, not its base: it stays centred at every angle */
+.al-stack {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--mid, 0cqw) * -1));
+  transition: transform 0.95s var(--ds-ease-smooth);
+}
+
+.al-plane {
+  position: absolute;
+  left: 13%;
+  top: 27%;
+  width: 74%;
+  height: 46%;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z, 0));
+  border: 1px solid var(--color-ds-border2);
+  border-radius: 1.4cqw;
+  background: var(--color-ds-surface);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.95s var(--ds-ease-smooth),
+    opacity 0.35s,
+    border-color 0.25s,
+    box-shadow 0.3s;
+}
+.al-plane[data-on] {
+  border-color: var(--color-ds-accent);
+  box-shadow: 0 0 0 1px var(--color-ds-accent);
+}
+.al-plane[data-dim] {
+  opacity: 0.45;
+}
+
+/* dashed corner rails that appear when the stack is exploded, like the guide
+   lines on an engineering drawing. scaleY runs along local Y, which rotateX
+   turns into the Z axis. */
+.al-rail {
+  position: absolute;
+  width: 0;
+  height: var(--rail, 32cqw);
+  border-left: 1px dashed color-mix(in srgb, var(--color-ds-accent) 55%, transparent);
+  transform-origin: 0 0;
+  transform: rotateX(90deg) scaleY(var(--open, 1));
+  transition: transform 0.95s var(--ds-ease-smooth);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-stack,
+  .al-plane,
+  .al-rail {
+    transition: none;
+  }
+}
+
+.al-holder.is-grabbing {
+  cursor: grabbing;
+}

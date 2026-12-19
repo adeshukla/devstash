@@ -22,6 +22,8 @@ export const ANALYTICS_EVENTS = {
   // One event for every Lab tool action. Carries the tool and the action only,
   // never anything the visitor typed or pasted.
   labToolAction: 'lab_tool_action',
+  // /agencies: link checked, job added, brief step reached. Action name only.
+  agencyAction: 'agency_action',
 } as const
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS]

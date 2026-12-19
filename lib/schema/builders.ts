@@ -288,6 +288,34 @@ export function buildServicesSchema(
   }
 }
 
+// ── Agency services (Person.makesOffer, starting prices in USD) ─
+export function buildAgencyServicesSchema(
+  jobs: { title: string; body: string; price: number }[]
+): WithContext<Person> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: siteConfig.author.name,
+    url: siteConfig.url,
+    makesOffer: jobs.map(({ title, body, price }) => ({
+      '@type': 'Offer',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: price,
+        priceCurrency: 'USD',
+      },
+      itemOffered: {
+        '@type': 'Service',
+        name: title,
+        description: body,
+        audience: { '@type': 'Audience', audienceType: 'Digital agencies and consultants' },
+        provider: { '@id': PERSON_ID },
+      },
+    })),
+  }
+}
+
 // ── ItemList ──────────────────────────────────────────────────
 export function buildItemListSchema(items: { name: string; url: string }[]): WithContext<ItemList> {
   return {

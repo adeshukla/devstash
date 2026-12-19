@@ -22,6 +22,7 @@ const RECAPTCHA_ACTION = 'contact_form'
 const TOPICS = {
   hiring: { label: 'Hiring', color: '#166534', background: '#dcfce7' },
   freelance: { label: 'Freelance', color: '#92400e', background: '#fef3c7' },
+  agency: { label: 'Agency', color: '#115e59', background: '#ccfbf1' },
   collaboration: { label: 'Collaboration', color: '#6b21a8', background: '#f3e8ff' },
   feedback: { label: 'Feedback', color: '#1e40af', background: '#dbeafe' },
   general: { label: 'General', color: '#475569', background: '#e2e8f0' },
@@ -232,6 +233,35 @@ export async function POST(request: Request) {
         { error: 'Failed to send email. Please try again later.' },
         { status: 500 }
       )
+    }
+
+    // Agency briefs promise a quote, so the sender gets proof it arrived. A
+    // failure here must not fail the request: the owner copy is already sent.
+    if (topic === 'agency') {
+      const receipt = renderNotificationEmail({
+        icon: '✅',
+        heading: 'Brief received',
+        preheader: 'Your brief is in. A fixed quote follows within 24 hours.',
+        lead: `Hi ${firstName}, I have your brief. You will get a fixed quote, in writing, within 24 hours.`,
+        bodyHtml: escapeHtml(message),
+        bodyText: message,
+        fields: [
+          { label: 'Subject', value: subject },
+          { label: 'Next step', value: 'Scope, price and delivery date, by email' },
+          { label: 'Questions', value: 'Reply to this email' },
+        ],
+        footerNote:
+          'You got this because this address was entered on devstash.me/agencies. If that was not you, ignore it. Nothing else will be sent.',
+      })
+      const { error: receiptError } = await resend.emails.send({
+        from: FROM_EMAIL,
+        to: [email],
+        replyTo: TO_EMAIL,
+        subject: `Got your brief: ${subject.replace(/^Agency brief:\s*/i, '')}`,
+        html: receipt.html,
+        text: receipt.text,
+      })
+      if (receiptError) console.error('[contact/route] Receipt email error:', receiptError)
     }
 
     return NextResponse.json({

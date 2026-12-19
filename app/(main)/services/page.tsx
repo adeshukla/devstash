@@ -267,7 +267,7 @@ export default function ServicesPage() {
                 <span className="text-ds-muted mb-[0.14em] block text-[0.58em] font-semibold tracking-[-0.02em]">
                   Freelance frontend developer
                 </span>
-                custom websites, landing pages &amp; speed fixes.
+                Custom websites, landing pages &amp; speed fixes.
               </h1>
               <p className="text-ds-muted mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
                 I build fast, accessible, SEO-ready sites and landing pages for clients in the US
@@ -528,6 +528,10 @@ export default function ServicesPage() {
             or see the{' '}
             <Link href="/about" className={linkCls}>
               about page
+            </Link>
+            . Run an agency or consultancy?{' '}
+            <Link href="/agencies" className={linkCls}>
+              See the white-label offer
             </Link>
             .
           </p>

@@ -361,7 +361,7 @@ export function HeroSection() {
                 <span className="text-ds-muted mb-[0.14em] block text-[0.58em] font-semibold tracking-[-0.02em]">
                   Web interfaces that ship —
                 </span>
-                <Word k="fast" text="fast" />,{' '}
+                <Word k="fast" text="Fast" />,{' '}
                 <Word k="acc" text="accessible">
                   <span className="hero-ring" />
                 </Word>
