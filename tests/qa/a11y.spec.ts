@@ -20,7 +20,6 @@ const ROUTES = [
   '/lab',
   '/contact',
   '/resources',
-  '/tools',
 ]
 
 for (const route of ROUTES) {

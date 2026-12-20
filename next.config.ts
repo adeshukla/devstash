@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // /tools (gear list) merged into /uses, 2026-12.
+      { source: '/tools', destination: '/uses', permanent: true },
       // /blog used to filter and paginate with query strings.
       ...[
         { key: 'category', value: '(?<to>[a-z-]+)', destination: '/blog/category/:to' },

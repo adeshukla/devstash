@@ -5,11 +5,14 @@ import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { buildOgImageUrl } from '@/lib/seo/ogImage'
 import { Breadcrumb } from '@/components/layout'
 import { PageFacts } from '@/components/ui/PageFacts'
+import { type IconName } from '@/components/icons/Icon'
 import { CategoryIndex, type IndexGroup } from '@/components/sections/CategoryIndex'
+import { BrandWall } from '@/components/sections/BrandWall'
+import toolsData from '@/content/tools/tools.json'
 
-const title = 'Uses — The Stack Behind This Site'
+const title = 'Uses — Stack and Tools Adesh Builds With'
 const description =
-  'The languages, frameworks and services this site and its projects are built on, each confirmed from the repo: Next.js, TypeScript, Tailwind, Vercel and n8n.'
+  'What this site is built on (Next.js, TypeScript, Tailwind, Vercel, n8n) and the editor, AI, terminal and design tools Adesh uses daily. No affiliate links.'
 
 export const metadata: Metadata = buildMetadata({
   title,
@@ -17,6 +20,53 @@ export const metadata: Metadata = buildMetadata({
   canonical: '/uses',
   ogImage: buildOgImageUrl({ title, description, type: 'website' }),
 })
+
+interface Tool {
+  id: string
+  name: string
+  description: string
+  url: string
+  category: 'editor' | 'terminal' | 'browser' | 'design' | 'productivity' | 'ai' | 'devtools'
+  tags: string[]
+  free: boolean
+  brand?: string
+}
+
+const TOOL_CATEGORIES: Record<Tool['category'], { label: string; icon: IconName }> = {
+  editor: { label: 'Editor', icon: 'editor' },
+  ai: { label: 'AI & LLMs', icon: 'ai' },
+  terminal: { label: 'Terminal & Shell', icon: 'terminal' },
+  design: { label: 'Design', icon: 'design' },
+  devtools: { label: 'Dev & Deployment', icon: 'devtools' },
+  productivity: { label: 'Productivity', icon: 'productivity' },
+  browser: { label: 'Browser', icon: 'browser' },
+}
+
+const tools = toolsData as Tool[]
+
+// The daily-driver tools (what used to be /tools), grouped by category.
+const TOOL_GROUPS: IndexGroup[] = (Object.keys(TOOL_CATEGORIES) as Tool['category'][]).flatMap(
+  (cat) => {
+    const entries = tools.filter((t) => t.category === cat)
+    if (!entries.length) return []
+    return [
+      {
+        key: cat,
+        label: TOOL_CATEGORIES[cat].label,
+        icon: TOOL_CATEGORIES[cat].icon,
+        entries: entries.map((t) => ({
+          id: t.id,
+          title: t.name,
+          href: t.url,
+          meta: new URL(t.url).hostname.replace(/^www\./, ''),
+          paid: !t.free,
+          description: t.description,
+          brand: t.brand,
+        })),
+      },
+    ]
+  }
+)
 
 // Every entry is confirmed from this repo's own package.json / CLAUDE.md —
 // nothing here is a guess or a generic dev-blog default (RULE 5).
@@ -175,7 +225,8 @@ const GROUPS: IndexGroup[] = [
 ]
 
 export default function UsesPage() {
-  const total = GROUPS.reduce((n, g) => n + g.entries.length, 0)
+  const all = [...GROUPS, ...TOOL_GROUPS]
+  const total = all.reduce((n, g) => n + g.entries.length, 0)
 
   return (
     <div>
@@ -187,27 +238,33 @@ export default function UsesPage() {
               { name: 'Uses', url: 'https://devstash.me/uses' },
             ]}
           />
-          <h1 className={`${H1_DISPLAY} mt-6`}>The stack this site runs on</h1>
-          <p className="text-ds-muted mt-4 max-w-[68ch] text-lg leading-relaxed">
-            Everything here ships in this repo: what the site is built with, tested with and
-            deployed on. Each entry is checked against the project&apos;s own package.json, not a
-            wishlist. Looking for the tools on my machine instead? That&apos;s{' '}
-            <Link href="/tools" className="text-ds-accent underline underline-offset-4">
-              /tools
-            </Link>
-            .
-          </p>
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              <h1 className={H1_DISPLAY}>What I build with</h1>
+              <p className="text-ds-muted mt-4 max-w-[68ch] text-lg leading-relaxed">
+                The first four groups ship in this repo: what the site is built with, tested with
+                and deployed on, each checked against the project&apos;s own package.json. The rest
+                is what is on my machine, which I open in a normal week. No affiliate links, no
+                sponsored picks. Looking for tools you can use in the browser? Those are in the{' '}
+                <Link href="/lab" className="text-ds-accent underline underline-offset-4">
+                  Lab
+                </Link>
+                .
+              </p>
+            </div>
+            <BrandWall items={tools} />
+          </div>
           <PageFacts
             items={[
-              { value: total, label: 'in the stack' },
-              { value: GROUPS.length, label: 'groups' },
+              { value: total, label: 'entries' },
+              { value: all.length, label: 'groups' },
             ]}
           />
         </div>
       </section>
 
       <section className="py-6">
-        <CategoryIndex slider groups={GROUPS} />
+        <CategoryIndex slider groups={all} />
       </section>
 
       <section className="border-ds-border border-t py-12">

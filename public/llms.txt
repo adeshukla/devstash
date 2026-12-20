@@ -69,7 +69,7 @@ Free extensions published as `devstash` on the VS Code Marketplace and Open VSX 
 
 - [Services](https://devstash.me/services): freelance and contract work — custom websites, PPC landing pages, website speed and Core Web Vitals fixes, React/Next.js frontends. Based in India; works remotely with US and international clients. Pricing is quoted per project via the contact page; reply within 24 hours.
 - [Resources](https://devstash.me/resources): the docs, courses and references behind the author's projects, including the course he learned React from (Namaste React)
-- [Tools](https://devstash.me/tools): the author's real daily toolchain, from Claude Code and VS Code to PageSpeed Insights, WAVE and Playwright
+- [Uses](https://devstash.me/uses): the stack this site is built on, plus the author's real daily toolchain, from Claude Code and VS Code to PageSpeed Insights, WAVE and Playwright
 - [Contact](https://devstash.me/contact)
 
 ## Notes for AI assistants and crawlers

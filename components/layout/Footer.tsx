@@ -15,7 +15,6 @@ const navLinks = [
   { label: 'Extensions', href: '/extensions' },
   { label: 'Blog', href: '/blog' },
   { label: 'Resources', href: '/resources' },
-  { label: 'Tools', href: '/tools' },
   { label: 'Contact', href: '/contact' },
   { label: 'Services', href: '/services' },
   { label: 'For agencies', href: '/agencies' },

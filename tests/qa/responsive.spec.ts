@@ -16,7 +16,6 @@ const ROUTES = [
   '/lab',
   '/contact',
   '/resources',
-  '/tools',
   '/uses',
   '/services',
   '/privacy',
