@@ -211,6 +211,15 @@ export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
     return { px, py, width: rect.width, height: rect.height }
   }
 
+  // Small boxes get no moving ring/trace at all (see globals.css [data-calm]).
+  function markSize() {
+    const el = ref.current
+    if (!el) return
+    const { width, height } = el.getBoundingClientRect()
+    if (width < SMALL_BOX_PX || height < SHORT_BOX_PX) el.setAttribute('data-calm', '')
+    else el.removeAttribute('data-calm')
+  }
+
   function handleMove(e: MouseEvent<HTMLDivElement>) {
     const el = ref.current
     if (!el) return
@@ -240,6 +249,7 @@ export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
     if (!el || !touch) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    markSize()
     setSpotTarget(el, touch.clientX, touch.clientY)
     // Snap instantly rather than lerping in — a tap has no preceding
     // pointer motion to ease from, so easing here would just read as lag.
@@ -254,6 +264,7 @@ export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
   return (
     <div
       ref={ref}
+      onMouseEnter={markSize}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       onPointerLeave={handleLeave}

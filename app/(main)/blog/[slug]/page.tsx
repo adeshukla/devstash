@@ -15,6 +15,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBlogPostingSchema, buildFAQSchema } from '@/lib/schema/builders'
 import { Breadcrumb } from '@/components/layout'
 import { Badge, Button, Reveal, MountReveal } from '@/components/ui'
+import { BlogHeroCover } from '@/components/blog/BlogHeroCover'
 import { CtaCard } from '@/components/sections/CtaCard'
 import { CategoryIllustration } from '@/components/illustrations/CategoryIllustration'
 import { TOC } from '@/components/blog/TOC'
@@ -175,7 +176,7 @@ export default async function BlogPostPage({ params }: Props) {
                 the generated illustration, whose box matches its own aspect
                 ratio so nothing is cropped or letterboxed. */}
             <MountReveal delay={80}>
-              <div className="border-ds-border bg-ds-surface2 rounded-card relative aspect-[320/195] overflow-hidden border">
+              <BlogHeroCover>
                 {post.featuredImage ? (
                   <Image
                     src={post.featuredImage}
@@ -188,7 +189,7 @@ export default async function BlogPostPage({ params }: Props) {
                 ) : (
                   <CategoryIllustration category={post.category} kind="blog" seed={post.slug} />
                 )}
-              </div>
+              </BlogHeroCover>
             </MountReveal>
           </header>
         </div>

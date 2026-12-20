@@ -595,6 +595,13 @@ select:focus-visible {
   }
 }
 
+/* Small boxes (CardTilt sets data-calm): the cursor-following ring and the
+   run-around trace both read as noisy on a box this size, so they stay off. */
+[data-calm] .card-spotlight::before,
+[data-calm] .card-spotlight::after {
+  display: none;
+}
+
 /* Hover trace: the ring runs once around the card's border when the pointer
    (or keyboard focus) arrives, in the card's brand colour where it has one
    (--ring-a/--ring-b). Hover/focus only, never on scroll: it used to play as
@@ -1597,5 +1604,58 @@ html[data-theme-switching] *::after {
   100% {
     opacity: 0.45;
     transform: scale(0.94);
+  }
+}
+
+/* ── Blog hero cover (BlogHeroCover) ───────────────────────────────── */
+.hero-cover-stage {
+  perspective: 1100px;
+}
+.hero-cover {
+  --rx: 0deg;
+  --ry: 0deg;
+  --hx: 50%;
+  --hy: 50%;
+  position: relative;
+  aspect-ratio: 320 / 195;
+  overflow: hidden;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s var(--ds-ease-smooth);
+}
+.hero-cover-art {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--hx) var(--hy);
+  transition: transform 0.45s var(--ds-ease-smooth);
+}
+.hero-cover[data-live] .hero-cover-art {
+  transform: scale(1.35);
+}
+.hero-cover-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--hx) var(--hy),
+    color-mix(in srgb, var(--color-ds-text) 14%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.3s;
+}
+.hero-cover[data-live] .hero-cover-glare {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-engaged] .hero-cover:not([data-live]) .hero-cover-art {
+    animation: hero-cover-drift 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes hero-cover-drift {
+  from {
+    transform: scale(1.02) translate(-1.2%, -0.8%);
+  }
+  to {
+    transform: scale(1.07) translate(1.2%, 0.8%);
   }
 }
