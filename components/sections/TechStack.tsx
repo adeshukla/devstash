@@ -336,16 +336,19 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
 
       {/* The accessible version: every skill is a real button ───────── */}
       {/* Phones: a swipeable row of groups; from sm up the grid. */}
-      <div className="snap-row mt-6 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="snap-row border-ds-border mt-6 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-(--color-ds-border) lg:overflow-hidden lg:rounded-[var(--radius-card)] lg:border">
         {TECH_GROUPS.map((group, gi) => (
           <div
             key={group}
-            className="snap-item border-ds-border bg-ds-surface/60 rounded-card border p-5 sm:w-auto"
+            className="snap-item border-ds-border bg-ds-surface/60 rounded-card border p-5 sm:w-auto lg:grid lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start lg:gap-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-7 lg:py-5"
           >
-            <h3 className="text-ds-muted mb-4 font-mono text-[13px] tracking-[0.08em] uppercase">
+            <h3 className="text-ds-muted mb-4 font-mono text-[13px] tracking-[0.08em] uppercase lg:mb-0 lg:pt-2.5">
               {group}
+              <span className="text-ds-muted/70 mt-1 block text-[11px] tracking-normal normal-case">
+                {skills.filter((s) => s.group === gi).length} marks
+              </span>
             </h3>
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-2.5 lg:grid lg:grid-cols-3 xl:grid-cols-6">
               {skills.map((s, i) =>
                 s.group === gi ? (
                   <button
