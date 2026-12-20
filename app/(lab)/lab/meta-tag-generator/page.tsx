@@ -93,7 +93,7 @@ export default function MetaTagGeneratorPage() {
         </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
-          <div className="border-ds-border bg-ds-surface mx-auto max-w-4xl rounded-2xl border p-5 sm:p-8">
+          <div className="border-ds-border bg-ds-surface rounded-card mx-auto max-w-4xl border p-5 sm:p-8">
             <MetaTagGenerator />
           </div>
         </section>
@@ -106,7 +106,7 @@ export default function MetaTagGeneratorPage() {
               title, description, canonical link, viewport, robots and the social tags. It reads
               what you paste; it does not fetch your site.
             </p>
-            <div className="border-ds-border bg-ds-surface rounded-2xl border p-5 sm:p-8">
+            <div className="border-ds-border bg-ds-surface rounded-card border p-5 sm:p-8">
               <MetaAudit />
             </div>
           </div>
@@ -124,7 +124,7 @@ export default function MetaTagGeneratorPage() {
               over <code className="text-ds-accent">*</code>, and the longest matching rule wins.
               The robots.ts tab above can write the opt-out for you.
             </p>
-            <div className="border-ds-border bg-ds-surface rounded-2xl border p-5 sm:p-8">
+            <div className="border-ds-border bg-ds-surface rounded-card border p-5 sm:p-8">
               <AiCrawlerCheck />
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function MetaTagGeneratorPage() {
               <code className="text-ds-accent">opengraph-image.tsx</code> for the App Router. Fill
               in a few fields and copy the file.
             </p>
-            <div className="border-ds-border bg-ds-surface rounded-2xl border p-5 sm:p-8">
+            <div className="border-ds-border bg-ds-surface rounded-card border p-5 sm:p-8">
               <SeoKit />
             </div>
           </div>

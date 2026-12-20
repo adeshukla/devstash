@@ -870,7 +870,7 @@ export function UtmBuilder() {
 
         {/* The three steps and the saved list are the tool; everything else lives here, closed. */}
         <details
-          className="border-ds-border rounded-2xl border p-4 sm:p-5"
+          className="border-ds-border rounded-card border p-4 sm:p-5"
           open={locked || undefined}
         >
           <summary className="text-ds-text cursor-pointer text-base font-semibold">

@@ -70,7 +70,7 @@ export default function IllustrationGeneratorPage() {
         </AnswerSummary>
 
         <section className="px-4 py-8 sm:px-6 sm:py-12">
-          <div className="border-ds-border bg-ds-surface mx-auto max-w-[1440px] rounded-2xl border p-3 sm:p-6">
+          <div className="border-ds-border bg-ds-surface rounded-card mx-auto max-w-[1440px] border p-3 sm:p-6">
             <IllustrationStudio />
           </div>
         </section>

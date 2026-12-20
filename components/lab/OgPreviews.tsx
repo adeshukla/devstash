@@ -66,7 +66,9 @@ function Phone({ children }: { children: ReactNode }) {
             </div>
           </div>
           <div className="flex-1 px-3 pt-3">
-            <div className="bg-ds-surface2 w-[94%] rounded-2xl rounded-tl-md p-1.5">{children}</div>
+            <div className="bg-ds-surface2 rounded-card w-[94%] rounded-tl-md p-1.5">
+              {children}
+            </div>
           </div>
           <div aria-hidden="true" className="px-3 pb-2">
             <div className="border-ds-border2 h-6 rounded-full border" />

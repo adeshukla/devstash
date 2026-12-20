@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params }: Props) {
                 really exists (lib/markdown/blog.ts guarantees it), otherwise
                 the generated illustration. Keeps list → post consistent. */}
               <div
-                className={`border-ds-border bg-ds-surface2 relative mb-8 overflow-hidden rounded-2xl border ${post.featuredImage ? 'h-56 sm:h-80' : 'aspect-[320/195] max-w-3xl'}`}
+                className={`border-ds-border bg-ds-surface2 rounded-card relative mb-8 overflow-hidden border ${post.featuredImage ? 'h-56 sm:h-80' : 'aspect-[320/195] max-w-3xl'}`}
               >
                 {post.featuredImage ? (
                   <Image

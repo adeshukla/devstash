@@ -116,9 +116,9 @@ export default function HomePage() {
             <CardTilt>
               <Link
                 href="/lab"
-                className="group focus-visible:ring-ds-accent focus-visible:ring-offset-ds-bg block rounded-2xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="group focus-visible:ring-ds-accent focus-visible:ring-offset-ds-bg rounded-card block focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                <div className="border-ds-border bg-ds-surface card-spotlight card-glow grid items-center gap-8 rounded-2xl border p-4 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+                <div className="border-ds-border bg-ds-surface card-spotlight card-glow rounded-card grid items-center gap-8 border p-4 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
                   <div>
                     <h2 className="text-ds-text mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
                       Play with what I&apos;ve built

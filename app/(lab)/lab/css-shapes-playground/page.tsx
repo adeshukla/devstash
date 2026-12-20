@@ -184,7 +184,7 @@ function DemoCard({
   children: React.ReactNode
 }) {
   return (
-    <div className="border-ds-border bg-ds-surface flex flex-col gap-5 rounded-2xl border p-6">
+    <div className="border-ds-border bg-ds-surface rounded-card flex flex-col gap-5 border p-6">
       <div className="flex h-48 items-center justify-center">{children}</div>
       <div>
         <h3 className="text-ds-text font-semibold">{title}</h3>
@@ -229,7 +229,7 @@ export default function CssShapesPlaygroundPage() {
 
         <nav
           aria-label="Playground sections"
-          className="border-ds-border bg-ds-bg/95 sticky top-0 z-40 border-b backdrop-blur"
+          className="border-ds-border bg-ds-bg sticky top-0 z-40 border-b"
         >
           <ul className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 py-2">
             {SECTIONS.map((s) => (

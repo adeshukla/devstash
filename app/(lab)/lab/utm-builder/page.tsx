@@ -91,7 +91,7 @@ export default function UtmBuilderPage() {
         </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
-          <div className="border-ds-border bg-ds-surface mx-auto max-w-5xl rounded-2xl border p-5 sm:p-8">
+          <div className="border-ds-border bg-ds-surface rounded-card mx-auto max-w-5xl border p-5 sm:p-8">
             <UtmBuilder />
           </div>
           <p className="text-ds-muted mx-auto mt-4 max-w-5xl text-center text-sm">

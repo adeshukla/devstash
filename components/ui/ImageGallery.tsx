@@ -65,7 +65,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
       {/* ── Slider ─────────────────────────────────────────────── */}
       <div className={cn('w-full select-none', className)}>
         <div
-          className="border-ds-border bg-ds-surface group relative aspect-video w-full overflow-hidden rounded-2xl border"
+          className="border-ds-border bg-ds-surface group rounded-card relative aspect-video w-full overflow-hidden border"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >

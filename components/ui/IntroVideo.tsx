@@ -62,7 +62,7 @@ export function IntroVideo() {
   }
 
   return (
-    <div className="border-ds-border bg-ds-surface relative aspect-video w-full overflow-hidden rounded-2xl border shadow-2xl shadow-black/30">
+    <div className="border-ds-border bg-ds-surface rounded-card relative aspect-video w-full overflow-hidden border shadow-2xl shadow-black/30">
       {playing ? (
         <video
           ref={videoRef}

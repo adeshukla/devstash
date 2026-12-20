@@ -59,7 +59,7 @@ export function AiPipelineTour({ open, step, onStepChange, onClose }: AiPipeline
       aria-modal="true"
       aria-label="How the AI content pipeline works"
     >
-      <div className="border-ds-border bg-ds-surface relative w-full max-w-md rounded-2xl border p-6">
+      <div className="border-ds-border bg-ds-surface rounded-card relative w-full max-w-md border p-6">
         <div key={step} className="tour-slide-enter">
           <p className="text-ds-accent mb-2 font-mono text-xs">
             STEP {step + 1} OF {TOUR_SLIDES.length}

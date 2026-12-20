@@ -103,7 +103,7 @@ export function FooterScene({ bleed = false }: { bleed?: boolean }) {
 
   return (
     <div
-      className={`bg-ds-surface2 relative aspect-[700/560] overflow-hidden sm:aspect-[1360/560] lg:aspect-[1920/560] ${bleed ? '' : 'border-ds-border rounded-2xl border'}`}
+      className={`bg-ds-surface2 relative aspect-[700/560] overflow-hidden sm:aspect-[1360/560] lg:aspect-[1920/560] ${bleed ? '' : 'border-ds-border rounded-card border'}`}
     >
       <div ref={host} className="absolute inset-0 [&>svg]:block [&>svg]:h-full [&>svg]:w-full" />
       {ready && (

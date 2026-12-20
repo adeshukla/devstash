@@ -321,7 +321,7 @@ const CODE: ReactNode[] = [
 function CodeView() {
   return (
     <div className="flex h-full items-center pt-8">
-      <div className="border-ds-border bg-ds-surface w-full overflow-hidden rounded-2xl border">
+      <div className="border-ds-border bg-ds-surface rounded-card w-full overflow-hidden border">
         <div className="border-ds-border text-ds-muted flex items-center gap-2 border-b px-4 py-3 font-mono text-xs">
           <span className="bg-ds-error/80 h-2.5 w-2.5 rounded-full" />
           <span className="bg-ds-warning/80 h-2.5 w-2.5 rounded-full" />

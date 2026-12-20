@@ -18,10 +18,10 @@ export function AboutProfileCard() {
       {/* Offset outline behind the card: a quiet second edge that gives it depth. */}
       <div
         aria-hidden="true"
-        className="border-ds-border2 absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border"
+        className="border-ds-border2 rounded-card absolute inset-0 translate-x-3 translate-y-3 border"
       />
 
-      <div className="border-ds-border bg-ds-surface relative overflow-hidden rounded-2xl border shadow-2xl shadow-black/30">
+      <div className="border-ds-border bg-ds-surface rounded-card relative overflow-hidden border shadow-2xl shadow-black/30">
         <div className="relative aspect-[16/11] w-full">
           <Image
             src="/images/about-portrait.webp"
@@ -35,7 +35,7 @@ export function AboutProfileCard() {
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
           />
-          <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-black/55 py-1 pr-3 pl-2.5 font-mono text-[13px] text-white backdrop-blur-sm">
+          <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-black/55 py-1 pr-3 pl-2.5 font-mono text-[13px] text-white">
             <span className="bg-ds-success h-2 w-2 shrink-0 rounded-full" aria-hidden="true" />
             available now
           </span>

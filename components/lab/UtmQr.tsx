@@ -33,7 +33,7 @@ export function UtmQr({ url, onClose }: { url: string; onClose: () => void }) {
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && dialog.current?.close()}
       aria-label="QR code for this link"
-      className="border-ds-border bg-ds-surface text-ds-text m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border p-5 backdrop:bg-black/60"
+      className="border-ds-border bg-ds-surface text-ds-text rounded-card m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto border p-5 backdrop:bg-black/60"
     >
       <h2 className="text-lg font-semibold">QR code</h2>
       <p className="text-ds-muted mt-1 mb-4 text-sm">

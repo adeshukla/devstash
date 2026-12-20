@@ -91,7 +91,7 @@ export default function OgImageMakerPage() {
         </AnswerSummary>
 
         <section className="px-6 py-8 sm:py-12">
-          <div className="border-ds-border bg-ds-surface mx-auto max-w-6xl rounded-2xl border p-5 sm:p-8">
+          <div className="border-ds-border bg-ds-surface rounded-card mx-auto max-w-6xl border p-5 sm:p-8">
             <OgImageMaker />
           </div>
         </section>

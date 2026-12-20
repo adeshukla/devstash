@@ -223,7 +223,7 @@ export function BorderCustomizer() {
         }}
       />
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[280px_1fr]">
-        <div className="border-ds-border bg-ds-surface flex aspect-square items-center justify-center rounded-2xl border p-8">
+        <div className="border-ds-border bg-ds-surface rounded-card flex aspect-square items-center justify-center border p-8">
           <div className="h-32 w-32" style={previewStyle}>
             {previewInnerStyle && <div style={previewInnerStyle} />}
           </div>

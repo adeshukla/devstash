@@ -146,7 +146,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 decorative stand-in on top of that). */}
             {(!project.interface || project.interface.length === 0) && (
               <MountReveal delay={80}>
-                <div className="border-ds-border bg-ds-surface2 mt-6 h-56 overflow-hidden rounded-2xl border sm:h-64">
+                <div className="border-ds-border bg-ds-surface2 rounded-card mt-6 h-56 overflow-hidden border sm:h-64">
                   <AnimatedCover slug={project.slug} stats={project.coverStats} />
                 </div>
               </MountReveal>

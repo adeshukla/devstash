@@ -47,7 +47,7 @@
   --container-site: 88rem;
 
   /* ── Border Radius ── */
-  --radius-card: 16px;
+  --radius-card: 12px;
   --radius-pill: 100px;
 
   /* ── Animations ── */
@@ -323,6 +323,11 @@ html {
 body {
   min-height: 100vh;
   background-color: var(--color-ds-bg);
+  /* Matte finish: a 160px film-grain tile (~3% alpha) baked into the page
+     background, so big flat areas read as paper, not a screen. No extra layer
+     or blend mode, so it costs nothing at scroll. Remove this one line (and
+     the .card-glow hover shadow below) to go back to the flat look. */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   color: var(--color-ds-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -449,8 +454,9 @@ select:focus-visible {
    (CardTilt), and a box-shadow transition repaints the card every frame while
    it runs — the lift alone is a composited transform. */
 .card-glow:hover {
-  box-shadow: 0 10px 24px -13px
-    color-mix(in srgb, var(--ring-a, var(--color-ds-accent)) 32%, transparent);
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, var(--color-ds-text) 6%, transparent) inset,
+    0 14px 26px -18px rgb(0 0 0 / 0.55);
 }
 /* Light theme: a REST-state ambient shadow on every rounded-card surface
    (Card.tsx, WhatIDoBento's card divs) — not just on hover. Dark theme's
