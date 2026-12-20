@@ -537,9 +537,8 @@
     display: none; /* decorative checklist; the chips below carry the same state */
   }
   .ts-stagebox {
-    height: 380px;
-    min-height: 0;
-    overflow-y: auto;
+    height: auto;
+    min-height: 380px;
   }
   .ts-cloud {
     min-height: 0;

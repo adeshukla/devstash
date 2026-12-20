@@ -14,7 +14,8 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <TextFragmentScroll />
       <ExitIntentOffer />
       {/* Inject Speed Insights right before the closing body tag */}
-      <SpeedInsights />
+      {/* The debug build it loads in dev is blocked by our CSP and fills the console */}
+      {process.env.NODE_ENV === 'production' && <SpeedInsights />}
     </>
   )
 }

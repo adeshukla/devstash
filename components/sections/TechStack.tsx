@@ -70,6 +70,38 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
   const skills = useMemo(() => buildTechSkills(tailwindLabel), [tailwindLabel])
   const [pinned, setPinned] = useState<ReadonlySet<number>>(() => new Set())
   const [hover, setHover] = useState<number | null>(null)
+  // Mouse drag-to-scroll for the group row (touch and trackpad scroll natively); same idea as
+  // the testimonials slider. Window listeners, not pointer capture, so chip clicks still land.
+  const rowRef = useRef<HTMLDivElement>(null)
+  const dragged = useRef(false)
+  const rowDown = (e: PointerEvent<HTMLDivElement>) => {
+    const el = rowRef.current
+    if (!el || e.pointerType !== 'mouse' || e.button !== 0) return
+    const x0 = e.clientX
+    const left0 = el.scrollLeft
+    dragged.current = false
+    const move = (ev: globalThis.PointerEvent) => {
+      if (Math.abs(ev.clientX - x0) > 4) {
+        dragged.current = true
+        el.style.scrollSnapType = 'none'
+      }
+      if (dragged.current) el.scrollLeft = left0 - (ev.clientX - x0)
+    }
+    const up = () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      el.style.scrollSnapType = ''
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+  }
+  const rowClick = (e: React.MouseEvent) => {
+    if (dragged.current) {
+      e.preventDefault()
+      e.stopPropagation()
+      dragged.current = false
+    }
+  }
   const [last, setLast] = useState<number | null>(null)
   const [noWebgl, setNoWebgl] = useState(false)
   const light = useSyncExternalStore(subscribeTheme, isLightTheme, () => false)
@@ -335,7 +367,12 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
       </div>
 
       {/* The accessible version: every skill is a real button. One scrolling row of group cards. */}
-      <div className="snap-row mt-6 sm:[scrollbar-width:thin]">
+      <div
+        ref={rowRef}
+        className="snap-row slider-cursor mt-6"
+        onPointerDown={rowDown}
+        onClickCapture={rowClick}
+      >
         {TECH_GROUPS.map((group, gi) => (
           <div
             key={group}

@@ -127,7 +127,7 @@ export default function AgenciesPage() {
       <JsonLd data={buildAgencyServicesSchema(AGENCY_JOBS)} />
 
       {/* ── Hero ── */}
-      <section className="border-ds-border border-b py-16 lg:py-20">
+      <section className="border-ds-border border-b py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Breadcrumb
             items={[
@@ -208,7 +208,7 @@ export default function AgenciesPage() {
       </AnswerSummary>
 
       {/* ── Try it first ── */}
-      <section className="py-16 lg:py-20">
+      <section className="py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <Eyebrow n="01">Try it first</Eyebrow>
@@ -225,7 +225,7 @@ export default function AgenciesPage() {
       </section>
 
       {/* ── Jobs ── */}
-      <section className="border-ds-border border-t py-16 lg:py-20">
+      <section className="border-ds-border border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <Eyebrow n="02">What I do for your clients</Eyebrow>
@@ -238,7 +238,7 @@ export default function AgenciesPage() {
       </section>
 
       {/* ── Why ── */}
-      <section className="border-ds-border bg-ds-surface/50 border-t py-16 lg:py-20">
+      <section className="border-ds-border bg-ds-surface/50 border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <div className="grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
             <Reveal className="lg:sticky lg:top-24 lg:self-start">
@@ -260,7 +260,7 @@ export default function AgenciesPage() {
       </section>
 
       {/* ── Every job ── */}
-      <section className="border-ds-border border-t py-16 lg:py-20">
+      <section className="border-ds-border border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <Eyebrow n="04">Every job</Eyebrow>
@@ -333,7 +333,7 @@ export default function AgenciesPage() {
       </section>
 
       {/* ── Process ── */}
-      <section className="border-ds-border border-t py-16 lg:py-20">
+      <section className="border-ds-border border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <Eyebrow n="05">How a job runs</Eyebrow>
@@ -350,7 +350,7 @@ export default function AgenciesPage() {
       </section>
 
       {/* ── Prices ── */}
-      <section id="plan" className="border-ds-border scroll-mt-20 border-t py-16 lg:py-20">
+      <section id="plan" className="border-ds-border scroll-mt-20 border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <Eyebrow n="06">Prices</Eyebrow>
@@ -368,7 +368,7 @@ export default function AgenciesPage() {
       </section>
 
       {/* ── Hours and terms ── */}
-      <section className="border-ds-border border-t py-16 lg:py-20">
+      <section className="border-ds-border border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <Eyebrow n="07">Hours and terms</Eyebrow>
@@ -397,7 +397,10 @@ export default function AgenciesPage() {
       <FaqSection items={FAQ} intro="Straight answers before you write." />
 
       {/* ── Brief ── */}
-      <section id="brief" className="border-ds-border scroll-mt-20 border-t py-16 lg:py-20">
+      <section
+        id="brief"
+        className="border-ds-border scroll-mt-20 border-t py-12 sm:py-16 lg:py-20"
+      >
         <div className="max-w-site mx-auto px-6">
           <div className="grid items-start gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
             <Reveal>

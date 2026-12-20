@@ -246,7 +246,7 @@ export default function ServicesPage() {
       <JsonLd data={buildServicesSchema(SERVICES)} />
 
       {/* ── Hero ── */}
-      <section className="border-ds-border border-b py-16 lg:py-20">
+      <section className="border-ds-border border-b py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Breadcrumb
             items={[
@@ -338,7 +338,7 @@ export default function ServicesPage() {
       </AnswerSummary>
 
       {/* ── Services explorer ── */}
-      <section className="py-16 lg:py-20">
+      <section className="py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <p className="text-ds-accent font-mono text-sm">What I build</p>
@@ -353,7 +353,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ── Included in every build ── */}
-      <section className="border-ds-border border-t py-16 lg:py-20">
+      <section className="border-ds-border border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <p className="text-ds-accent font-mono text-sm">Every build</p>
@@ -468,7 +468,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ── Process ── */}
-      <section className="border-ds-border border-t py-16 lg:py-20">
+      <section className="border-ds-border border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <p className="text-ds-accent font-mono text-sm">How a project runs</p>
@@ -497,7 +497,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ── Ways to work together ── */}
-      <section className="border-ds-border border-t py-16 lg:py-20">
+      <section className="border-ds-border border-t py-12 sm:py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
             <p className="text-ds-accent font-mono text-sm">Ways to work together</p>

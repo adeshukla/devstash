@@ -162,7 +162,7 @@ export default function AboutPage() {
         </AnswerSummary>
 
         {/* ── Intro video — click-to-load, so only the poster costs the page anything ── */}
-        <section className="py-16 sm:py-20" aria-labelledby="intro-video-heading">
+        <section className="py-12 sm:py-20" aria-labelledby="intro-video-heading">
           <div className="max-w-site mx-auto grid grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
             <Reveal>
               <p className="text-ds-accent font-mono text-sm">01 —</p>
@@ -184,7 +184,7 @@ export default function AboutPage() {
         </section>
 
         {/* ── Skills: all five groups in one row on wide screens ── */}
-        <section className="border-ds-border border-t py-16 sm:py-20">
+        <section className="border-ds-border border-t py-12 sm:py-20">
           <div className="max-w-site mx-auto px-6">
             <SectionHead
               n="02"
@@ -198,7 +198,7 @@ export default function AboutPage() {
         </section>
 
         {/* ── Experience + Currently, side by side ── */}
-        <section className="border-ds-border border-t py-16 sm:py-20">
+        <section className="border-ds-border border-t py-12 sm:py-20">
           <div className="max-w-site mx-auto grid grid-cols-1 gap-14 px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
             <div>
               <SectionHead n="03" title="Experience" />
@@ -251,7 +251,7 @@ export default function AboutPage() {
         {/* ── What is DevStash ── plain, literal sentences on purpose: this is
             what an assistant quotes when asked "what is DevStash", and the
             name is shared with several unrelated products. */}
-        <section className="border-ds-border border-t py-16 sm:py-20">
+        <section className="border-ds-border border-t py-12 sm:py-20">
           <div className="max-w-site mx-auto grid grid-cols-1 gap-8 px-6 lg:grid-cols-[1fr_2fr] lg:gap-20">
             <SectionHead n="05" title="What is DevStash?" />
             <div className="text-ds-muted flex max-w-[70ch] flex-col gap-4 text-lg leading-relaxed">
@@ -285,7 +285,7 @@ export default function AboutPage() {
         </section>
 
         {/* ── CTA ── */}
-        <section className="border-ds-border border-t py-16 sm:py-20">
+        <section className="border-ds-border border-t py-12 sm:py-20">
           <div className="max-w-site mx-auto px-6">
             <Reveal>
               <CtaCard
