@@ -65,7 +65,7 @@ function EvidencePanel() {
             aria-controls={`hero-view-${k}`}
             aria-selected={n === 0}
             data-k={k}
-            className="hero-tab text-ds-muted hover:text-ds-text aria-selected:text-ds-text flex-1 px-2 py-3.5 font-mono text-[13px] font-semibold transition-colors"
+            className="hero-tab text-ds-muted hover:text-ds-text aria-selected:text-ds-text flex-1 px-1 py-3.5 font-mono text-[12px] font-semibold tracking-tight whitespace-nowrap transition-colors sm:px-2 sm:text-[13px] sm:tracking-normal"
           >
             {label}
           </button>
@@ -81,7 +81,7 @@ function EvidencePanel() {
           role="tabpanel"
           aria-labelledby="hero-tab-fast"
           data-k="fast"
-          className="hero-view on flex min-w-0 flex-col gap-3.5 p-6 max-[340px]:p-4"
+          className="hero-view on flex min-w-0 flex-col gap-3.5 p-5 max-[340px]:p-4 sm:p-6"
         >
           <h2 className="text-ds-text text-lg font-bold tracking-tight">
             The speed budget every page is held to
@@ -108,7 +108,7 @@ function EvidencePanel() {
             </div>
           ))}
           <p className="text-ds-muted mt-auto font-mono text-xs">
-            {'// heavy extras (video, animations) load only when you reach them'}
+            Heavy extras (video, animations) load only when you reach them.
           </p>
         </div>
 
@@ -118,7 +118,7 @@ function EvidencePanel() {
           aria-labelledby="hero-tab-acc"
           data-k="acc"
           inert
-          className="hero-view flex min-w-0 flex-col gap-3.5 p-6 max-[340px]:p-4"
+          className="hero-view flex min-w-0 flex-col gap-3.5 p-5 max-[340px]:p-4 sm:p-6"
         >
           <h2 className="text-ds-text text-lg font-bold tracking-tight">
             Contrast, measured live in your browser
@@ -149,7 +149,7 @@ function EvidencePanel() {
             </div>
           ))}
           <p className="text-ds-muted mt-auto font-mono text-xs">
-            {'// plus automated axe checks on 9 routes, keyboard focus on everything'}
+            Plus automated axe checks on 9 routes, keyboard focus on everything.
           </p>
         </div>
 
@@ -159,7 +159,7 @@ function EvidencePanel() {
           aria-labelledby="hero-tab-last"
           data-k="last"
           inert
-          className="hero-view flex min-w-0 flex-col gap-3.5 p-6 max-[340px]:p-4"
+          className="hero-view flex min-w-0 flex-col gap-3.5 p-5 max-[340px]:p-4 sm:p-6"
         >
           <h2 className="text-ds-text text-lg font-bold tracking-tight">What keeps it standing</h2>
           <p className="text-ds-muted -mt-1.5 text-[13.5px] leading-snug">

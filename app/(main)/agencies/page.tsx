@@ -111,16 +111,6 @@ const linkCls = 'text-ds-accent underline-offset-4 hover:underline'
 const h2Cls =
   'text-ds-text mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl'
 
-/** Mono eyebrow with a section index, so the page reads as a numbered spec. */
-function Eyebrow({ n, children }: { n: string; children: string }) {
-  return (
-    <p className="text-ds-accent font-mono text-sm">
-      <span className="text-ds-muted mr-3">{n}</span>
-      {children}
-    </p>
-  )
-}
-
 export default function AgenciesPage() {
   return (
     <AgencyProvider>
@@ -211,7 +201,6 @@ export default function AgenciesPage() {
       <section className="py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <Eyebrow n="01">Try it first</Eyebrow>
             <h2 className={h2Cls}>Does your client’s campaign link survive GA4?</h2>
             <p className="text-ds-muted mt-3 max-w-2xl leading-relaxed">
               Paste one live link. You get the problems in plain words and a fixed link, before you
@@ -228,11 +217,27 @@ export default function AgenciesPage() {
       <section className="border-ds-border border-t py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <Eyebrow n="02">What I do for your clients</Eyebrow>
             <h2 className={h2Cls}>You send one thing. You get one thing back.</h2>
           </Reveal>
           <div className="mt-10">
             <AgencyJobs />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Prices ── */}
+      <section id="plan" className="border-ds-border scroll-mt-20 border-t py-16 lg:py-20">
+        <div className="max-w-site mx-auto px-6">
+          <Reveal>
+            <h2 className={h2Cls}>Pick the jobs. See the price before you write to me.</h2>
+            <p className="text-ds-muted mt-3 max-w-2xl leading-relaxed">
+              Launch prices for my first 5 agency jobs, then they go up. Starting prices for a
+              standard scope: I confirm the final fixed price in writing within 24 hours, after I
+              have seen the design or the page.
+            </p>
+          </Reveal>
+          <div className="mt-10">
+            <AgencyPlan />
           </div>
         </div>
       </section>
@@ -242,7 +247,6 @@ export default function AgenciesPage() {
         <div className="max-w-site mx-auto px-6">
           <div className="grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
             <Reveal className="lg:sticky lg:top-24 lg:self-start">
-              <Eyebrow n="03">Why agencies use me</Eyebrow>
               <h2 className={h2Cls}>Built so you can resell it without worry.</h2>
             </Reveal>
             <ul className="border-ds-border divide-ds-border divide-y border-y">
@@ -263,7 +267,6 @@ export default function AgenciesPage() {
       <section className="border-ds-border border-t py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <Eyebrow n="04">Every job</Eyebrow>
             <h2 className={h2Cls}>The same standard on a small fix or a full page</h2>
           </Reveal>
           <div className="mt-10">
@@ -336,7 +339,6 @@ export default function AgenciesPage() {
       <section className="border-ds-border border-t py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <Eyebrow n="05">How a job runs</Eyebrow>
             <h2 className={h2Cls}>A paper trail at every step, so nothing is a surprise</h2>
             <p className="text-ds-muted mt-3 max-w-2xl leading-relaxed">
               Each stage ends in a document you can forward to your client: a brief, a fixed quote,
@@ -349,29 +351,10 @@ export default function AgenciesPage() {
         </div>
       </section>
 
-      {/* ── Prices ── */}
-      <section id="plan" className="border-ds-border scroll-mt-20 border-t py-16 lg:py-20">
-        <div className="max-w-site mx-auto px-6">
-          <Reveal>
-            <Eyebrow n="06">Prices</Eyebrow>
-            <h2 className={h2Cls}>Pick the jobs. See the price before you write to me.</h2>
-            <p className="text-ds-muted mt-3 max-w-2xl leading-relaxed">
-              Launch prices for my first 5 agency jobs, then they go up. Starting prices for a
-              standard scope: I confirm the final fixed price in writing within 24 hours, after I
-              have seen the design or the page.
-            </p>
-          </Reveal>
-          <div className="mt-10">
-            <AgencyPlan />
-          </div>
-        </div>
-      </section>
-
       {/* ── Hours and terms ── */}
       <section className="border-ds-border border-t py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <Eyebrow n="07">Hours and terms</Eyebrow>
             <h2 className={h2Cls}>I am in India. You still get a live overlap.</h2>
           </Reveal>
           <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -401,7 +384,6 @@ export default function AgenciesPage() {
         <div className="max-w-site mx-auto px-6">
           <div className="grid items-start gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
             <Reveal>
-              <Eyebrow n="08">Send a brief</Eyebrow>
               <h2 className={h2Cls}>Tell me the job. Get a fixed quote within 24 hours.</h2>
               <p className="text-ds-muted mt-3 max-w-md leading-relaxed">
                 Three short questions. Nothing to sign and no call needed.

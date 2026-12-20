@@ -54,7 +54,7 @@ export function AboutProfileCard() {
 
         <div className="px-5 pt-5 pb-5">
           <p className="text-ds-muted font-mono text-[13px] tracking-wide uppercase">
-            {'// the path so far'}
+            The path so far
           </p>
           <ol className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5 min-[440px]:grid-cols-4 min-[440px]:gap-3">
             {STEPS.map((s, i) => {

@@ -120,7 +120,6 @@ export default function HomePage() {
               >
                 <div className="border-ds-border bg-ds-surface card-spotlight card-glow grid items-center gap-8 rounded-2xl border p-4 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
                   <div>
-                    <p className="text-ds-accent font-mono text-sm">{'// lab'}</p>
                     <h2 className="text-ds-text mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
                       Play with what I&apos;ve built
                     </h2>

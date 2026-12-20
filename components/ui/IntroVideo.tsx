@@ -109,7 +109,7 @@ export function IntroVideo() {
                 </span>
                 <span>
                   <span className="text-ds-accent block font-mono text-[clamp(10px,1.5cqw,13px)]">
-                    {'// narrated tour · captions on'}
+                    Narrated tour · captions on
                   </span>
                   <span className="text-ds-text mt-[1.2cqw] block text-[clamp(22px,5.4cqw,48px)] leading-[1.04] font-bold tracking-[-0.035em]">
                     Five builds,

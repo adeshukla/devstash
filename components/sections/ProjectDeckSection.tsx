@@ -157,7 +157,6 @@ export function ProjectDeckSection({ projects }: { projects: Project[] }) {
     <section className="overflow-x-clip py-16" aria-labelledby="home-projects-heading">
       <div className="max-w-site mx-auto grid items-center gap-10 px-6 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-20">
         <Reveal>
-          <p className="text-ds-accent font-mono text-sm">{'// the stash'}</p>
           <h2
             id="home-projects-heading"
             className="text-ds-text mt-2 text-[clamp(36px,4.4vw,64px)] leading-[1.02] font-bold tracking-[-0.035em]"

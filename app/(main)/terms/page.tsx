@@ -27,7 +27,6 @@ export default function TermsPage() {
       <div>
         <section className="border-ds-border border-b py-16">
           <div className="mx-auto max-w-3xl px-6">
-            <p className="text-ds-accent font-mono text-sm">Legal</p>
             <h1 className={`${H1_DISPLAY} mt-2`}>Terms of Service</h1>
             <p className="text-ds-muted mt-3 font-mono text-sm">
               Last updated:{' '}

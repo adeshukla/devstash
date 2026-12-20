@@ -173,19 +173,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Closing band: the footer room, an animated night scene (FooterScene). */}
-        <div className="border-ds-border mt-14 border-t pt-12">
-          <p className="text-ds-accent font-mono text-xs tracking-widest uppercase">
-            {'// end of page'}
-          </p>
-          <p className="text-ds-text mt-3 mb-8 text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
-            Thanks for scrolling all the way down.
-          </p>
-          <FooterScene />
-        </div>
-
         {/* Bottom row */}
-        <div className="border-ds-border mt-6 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-ds-border mt-14 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-ds-muted font-mono text-[13px]">
             © {year} {siteConfig.name} · crafted with <CoffeeCup />
             <span className="sr-only">coffee</span> in India
@@ -208,6 +197,15 @@ export function Footer() {
             </ul>
           </nav>
         </div>
+      </div>
+      {/* Closing band: the footer room (FooterScene), edge to edge below the legal row. */}
+      <div className="border-ds-border border-t">
+        <div className="max-w-site mx-auto px-6 pt-10 pb-6">
+          <p className="text-ds-text text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
+            Thanks for scrolling all the way down.
+          </p>
+        </div>
+        <FooterScene bleed />
       </div>
     </footer>
   )

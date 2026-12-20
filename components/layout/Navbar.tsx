@@ -50,7 +50,7 @@ export const navItems = [
 // ── Navbar (Server Component) ─────────────────────────────────
 export function Navbar() {
   return (
-    <header className="bg-ds-bg/85 relative sticky top-0 z-50 w-full backdrop-blur-[16px]">
+    <header className="bg-ds-bg/60 relative sticky top-0 z-50 w-full backdrop-blur-[20px] backdrop-saturate-150">
       {/* A flat border-b read as thin/generic against the taller bar below —
           the same accent→purple duo as everywhere else in the site (cards,
           buttons, the active-nav indicator), just as a 1px hairline instead

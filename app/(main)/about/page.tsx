@@ -74,10 +74,9 @@ const CURRENTLY: { icon: IconName; text: string }[] = [
 
 // Section heading used by every block below: mono index + title, and an
 // optional one-line lede. Full site width (max-w-site), like the home page.
-function SectionHead({ n, title, lede }: { n: string; title: string; lede?: string }) {
+function SectionHead({ title, lede }: { title: string; lede?: string }) {
   return (
     <Reveal>
-      <p className="text-ds-accent font-mono text-sm">{n} —</p>
       <h2 className="text-ds-text mt-2 text-[clamp(28px,3vw,40px)] leading-tight font-bold tracking-tight">
         {title}
       </h2>
@@ -110,7 +109,6 @@ export default function AboutPage() {
         <section className="border-ds-border border-b pt-12 pb-14 sm:pt-20 sm:pb-16">
           <div className="max-w-site mx-auto grid grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
             <div>
-              <p className="text-ds-accent font-mono text-sm">{'// about'}</p>
               <h1 className={`${H1_DISPLAY} mt-3`}>Hey, I&apos;m Adesh.</h1>
 
               <p className="text-ds-text mt-5 max-w-[30ch] text-[clamp(20px,2vw,28px)] leading-snug font-semibold tracking-tight">
@@ -165,7 +163,6 @@ export default function AboutPage() {
         <section className="py-16 sm:py-20" aria-labelledby="intro-video-heading">
           <div className="max-w-site mx-auto grid grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
             <Reveal>
-              <p className="text-ds-accent font-mono text-sm">01 —</p>
               <h2
                 id="intro-video-heading"
                 className="text-ds-text mt-2 text-[clamp(28px,3vw,40px)] leading-tight font-bold tracking-tight"
@@ -187,7 +184,6 @@ export default function AboutPage() {
         <section className="border-ds-border border-t py-16 sm:py-20">
           <div className="max-w-site mx-auto px-6">
             <SectionHead
-              n="02"
               title="Tech I use"
               lede="Ordered by what I can defend in an interview, not by what looks impressive in a list."
             />
@@ -201,7 +197,7 @@ export default function AboutPage() {
         <section className="border-ds-border border-t py-16 sm:py-20">
           <div className="max-w-site mx-auto grid grid-cols-1 gap-14 px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
             <div>
-              <SectionHead n="03" title="Experience" />
+              <SectionHead title="Experience" />
               <ol className="mt-10 flex flex-col">
                 {TIMELINE.map((item, i) => (
                   <Reveal key={item.company} delay={i * 80} as="li" className="flex gap-6">
@@ -225,7 +221,7 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <SectionHead n="04" title="Currently" />
+              <SectionHead title="Currently" />
               <ul className="mt-10 grid gap-3">
                 {CURRENTLY.map(({ icon, text }, i) => (
                   <Reveal
@@ -253,7 +249,7 @@ export default function AboutPage() {
             name is shared with several unrelated products. */}
         <section className="border-ds-border border-t py-16 sm:py-20">
           <div className="max-w-site mx-auto grid grid-cols-1 gap-8 px-6 lg:grid-cols-[1fr_2fr] lg:gap-20">
-            <SectionHead n="05" title="What is DevStash?" />
+            <SectionHead title="What is DevStash?" />
             <div className="text-ds-muted flex max-w-[70ch] flex-col gap-4 text-lg leading-relaxed">
               <p>
                 DevStash (devstash.me) is the personal site of Adesh Shukla, a front-end developer

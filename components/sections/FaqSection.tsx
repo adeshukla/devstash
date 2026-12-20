@@ -50,7 +50,6 @@ export function FaqSection({
       <JsonLd data={buildFAQSchema(items)} />
       <div className="max-w-site mx-auto grid gap-10 px-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-          <p className="text-ds-accent font-mono text-sm">FAQ</p>
           <h2 className="text-ds-text mt-3 text-2xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-3xl">
             {title}
           </h2>

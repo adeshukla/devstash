@@ -26,7 +26,7 @@ function setPlaying(svg: SVGSVGElement | null, play: boolean) {
  * scene), and pauses whenever it is off screen. Visitors can pause it (WCAG
  * 2.2.2); reduced motion gets the finished frame from the scene's own CSS.
  */
-export function FooterScene() {
+export function FooterScene({ bleed = false }: { bleed?: boolean }) {
   const host = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
   const visible = useRef(false)
@@ -102,7 +102,9 @@ export function FooterScene() {
   }, [])
 
   return (
-    <div className="border-ds-border bg-ds-surface2 relative aspect-[700/560] overflow-hidden rounded-2xl border sm:aspect-[1360/560] lg:aspect-[1920/560]">
+    <div
+      className={`bg-ds-surface2 relative aspect-[700/560] overflow-hidden sm:aspect-[1360/560] lg:aspect-[1920/560] ${bleed ? '' : 'border-ds-border rounded-2xl border'}`}
+    >
       <div ref={host} className="absolute inset-0 [&>svg]:block [&>svg]:h-full [&>svg]:w-full" />
       {ready && (
         <button

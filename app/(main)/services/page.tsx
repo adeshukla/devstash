@@ -341,7 +341,6 @@ export default function ServicesPage() {
       <section className="py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <p className="text-ds-accent font-mono text-sm">What I build</p>
             <h2 className="text-ds-text mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
               Pick a service to see what you get
             </h2>
@@ -356,7 +355,6 @@ export default function ServicesPage() {
       <section className="border-ds-border border-t py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <p className="text-ds-accent font-mono text-sm">Every build</p>
             <h2 className="text-ds-text mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
               The same standard on a landing page or a full app
             </h2>
@@ -471,7 +469,6 @@ export default function ServicesPage() {
       <section className="border-ds-border border-t py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <p className="text-ds-accent font-mono text-sm">How a project runs</p>
             <h2 className="text-ds-text mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
               Four steps, no surprises on the invoice
             </h2>
@@ -500,7 +497,6 @@ export default function ServicesPage() {
       <section className="border-ds-border border-t py-16 lg:py-20">
         <div className="max-w-site mx-auto px-6">
           <Reveal>
-            <p className="text-ds-accent font-mono text-sm">Ways to work together</p>
             <h2 className="text-ds-text mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
               A project, a contract or a team seat
             </h2>

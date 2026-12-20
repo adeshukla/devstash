@@ -38,7 +38,6 @@ export function AnswerSummary({
           className={`${width} mx-auto grid gap-4 px-6 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14 md:py-10`}
         >
           <div>
-            <p className="text-ds-accent font-mono text-xs">{'// short answer'}</p>
             <h2 className="text-ds-text mt-2 text-[clamp(20px,2.2vw,28px)] leading-tight font-bold tracking-tight">
               {question}
             </h2>
