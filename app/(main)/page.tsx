@@ -127,7 +127,7 @@ export default function HomePage() {
                       An AI content pipeline, CSS and SVG generators, a meta tag previewer, a UTM
                       builder and more. Free to use, no signup.
                     </p>
-                    <span className="keycap bg-ds-cta mt-6 inline-flex min-h-12 items-center rounded-xl px-6 text-[15px] font-semibold text-white [--edge:var(--color-ds-cta-edge)]">
+                    <span className="keycap bg-ds-cta group-hover:bg-ds-cta-hover mt-6 inline-flex min-h-12 items-center rounded-xl px-6 text-[15px] font-semibold text-white [--edge:var(--color-ds-cta-edge)]">
                       Explore the Lab →
                     </span>
                   </div>

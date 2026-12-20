@@ -429,7 +429,7 @@ export function ExtensionsBuild({ looks }: { looks: ExtensionLook[] }) {
         <div className="cta">
           <Link
             href="/extensions"
-            className="keycap bg-ds-cta inline-flex min-h-12 items-center justify-center rounded-xl px-6 text-[15px] font-semibold text-white [--edge:var(--color-ds-cta-edge)]"
+            className="keycap bg-ds-cta hover:bg-ds-cta-hover inline-flex min-h-12 items-center justify-center rounded-xl px-6 text-[15px] font-semibold text-white [--edge:var(--color-ds-cta-edge)]"
           >
             Get the extensions →
           </Link>

@@ -284,8 +284,13 @@
 }
 .ts-meter button.is-primary {
   color: #fff;
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--color-ds-cta);
+  border-color: var(--color-ds-cta);
+}
+.ts-meter button.is-primary:hover,
+.ts-meter button.is-primary:focus-visible {
+  background: var(--color-ds-cta-hover);
+  border-color: var(--color-ds-cta-hover);
 }
 /* Tall enough for the fully built sample page (every effect on, measured), so
    hovering a mark never changes the page height and the layout below stays put. */

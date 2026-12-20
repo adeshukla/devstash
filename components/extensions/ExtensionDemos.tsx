@@ -399,7 +399,7 @@ function DatabaseDemo() {
           type="button"
           disabled={applied}
           onClick={() => setApplied(true)}
-          className="keycap bg-ds-cta rounded-lg px-4 py-2 text-sm font-semibold text-white [--edge:var(--color-ds-cta-edge)] disabled:opacity-60"
+          className="keycap bg-ds-cta hover:bg-ds-cta-hover rounded-lg px-4 py-2 text-sm font-semibold text-white [--edge:var(--color-ds-cta-edge)] disabled:opacity-60"
         >
           {applied ? '✓ Filled in' : 'Accept change'}
         </button>

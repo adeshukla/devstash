@@ -114,31 +114,9 @@ export default async function BlogPostPage({ params }: Props) {
           />
 
           {/* ── Hero ── */}
-          <header className="mt-6">
-            <MountReveal>
-              {/* Same image the listing card shows — featuredImage when the file
-                really exists (lib/markdown/blog.ts guarantees it), otherwise
-                the generated illustration. Keeps list → post consistent. */}
-              <div
-                className={`border-ds-border bg-ds-surface2 rounded-card relative mb-8 overflow-hidden border ${post.featuredImage ? 'h-56 sm:h-80' : 'aspect-[320/195] max-w-3xl'}`}
-              >
-                {post.featuredImage ? (
-                  <Image
-                    src={post.featuredImage}
-                    alt={post.title}
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(min-width: 1280px) 1152px, (min-width: 768px) 90vw, 100vw"
-                  />
-                ) : (
-                  <CategoryIllustration category={post.category} kind="blog" seed={post.slug} />
-                )}
-              </div>
-            </MountReveal>
-
-            <div className="max-w-3xl">
-              <MountReveal delay={80}>
+          <header className="mt-6 grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+            <div>
+              <MountReveal>
                 <div className="mb-4 flex items-center gap-3">
                   <Link href={`/blog/category/${post.category}`}>
                     <Badge variant="blue">{post.category.replace('-', ' ')}</Badge>
@@ -147,15 +125,14 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               </MountReveal>
 
-              <MountReveal delay={160}>
-                <h1 className={`${H1_HEADLINE} mb-4`}>{post.title}</h1>
-              </MountReveal>
+              {/* No reveal on the h1: it is the LCP element. */}
+              <h1 className={`${H1_HEADLINE} mb-4`}>{post.title}</h1>
 
-              <MountReveal delay={240}>
+              <MountReveal delay={120}>
                 <p className="text-ds-muted mb-6 text-lg leading-relaxed">{post.description}</p>
               </MountReveal>
 
-              <MountReveal delay={320}>
+              <MountReveal delay={200}>
                 <div className="text-ds-muted flex flex-wrap items-center gap-3 text-sm">
                   <span>{post.author}</span>
                   <span>·</span>
@@ -170,7 +147,7 @@ export default async function BlogPostPage({ params }: Props) {
               </MountReveal>
 
               {post.tags.length > 0 && (
-                <MountReveal delay={380}>
+                <MountReveal delay={260}>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {post.tags.map((tag) => (
                       <a
@@ -185,6 +162,27 @@ export default async function BlogPostPage({ params }: Props) {
                 </MountReveal>
               )}
             </div>
+
+            {/* Same image the listing card shows — featuredImage when the file
+                really exists (lib/markdown/blog.ts guarantees it), otherwise
+                the generated illustration, whose box matches its own aspect
+                ratio so nothing is cropped or letterboxed. */}
+            <MountReveal delay={80}>
+              <div className="border-ds-border bg-ds-surface2 rounded-card relative aspect-[320/195] overflow-hidden border">
+                {post.featuredImage ? (
+                  <Image
+                    src={post.featuredImage}
+                    alt={post.title}
+                    fill
+                    priority
+                    className="object-cover"
+                    sizes="(min-width: 1024px) 560px, 100vw"
+                  />
+                ) : (
+                  <CategoryIllustration category={post.category} kind="blog" seed={post.slug} />
+                )}
+              </div>
+            </MountReveal>
           </header>
         </div>
       </section>
