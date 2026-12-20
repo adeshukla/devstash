@@ -63,7 +63,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
           tabIndex={-1}
           className={cn(
             'relative block shrink-0 overflow-hidden',
-            featured ? 'h-64 md:h-auto md:w-80' : 'h-64'
+            featured ? 'aspect-[320/195] md:aspect-auto md:w-80' : 'aspect-[320/195]'
           )}
         >
           {post.featuredImage ? (

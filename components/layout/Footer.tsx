@@ -150,7 +150,7 @@ export function Footer() {
             <p className="text-ds-accent mb-4 font-mono text-xs font-semibold tracking-widest uppercase">
               Connect
             </p>
-            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+            <ul className="m-0 flex list-none flex-row gap-3 p-0 sm:flex-col">
               {socialLinks.map(({ label, href, icon }) => (
                 <li key={label}>
                   <a
@@ -165,7 +165,7 @@ export function Footer() {
                     >
                       <Icon name={icon} className="h-5 w-5" />
                     </span>
-                    {label}
+                    <span className="sr-only sm:not-sr-only">{label}</span>
                   </a>
                 </li>
               ))}

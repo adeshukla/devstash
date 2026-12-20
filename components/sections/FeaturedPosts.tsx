@@ -44,7 +44,7 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
                   className="group focus-visible:ring-ds-accent focus-visible:ring-offset-ds-bg rounded-card block focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   <Card variant="spotlight" className="flex h-full flex-col" padding="none">
-                    <div className="relative h-56 w-full overflow-hidden">
+                    <div className="relative aspect-[320/195] w-full overflow-hidden">
                       {post.featuredImage ? (
                         <Image
                           src={post.featuredImage}
