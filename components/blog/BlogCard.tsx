@@ -91,7 +91,7 @@ export function BlogCard({ post, featured = false, compact = false, className }:
         </Link>
 
         {/* Content */}
-        <div className={cn('flex flex-1 flex-col', compact ? 'p-4' : 'p-5 sm:p-6')}>
+        <div className={cn('flex flex-1 flex-col', 'p-5 sm:p-6')}>
           {/* Category + read time */}
           <div className="mb-3 flex items-center justify-between gap-2">
             <Badge variant={badgeVariant} icon={badgeIcon ? <Icon name={badgeIcon} /> : undefined}>

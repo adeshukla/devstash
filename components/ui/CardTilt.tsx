@@ -45,6 +45,7 @@ const LERP = 0.22
 const TILT_FULL_UNTIL_PX = 400
 const NO_TILT_FROM_PX = 640
 const SMALL_BOX_PX = 420
+const SHORT_BOX_PX = 220
 const SETTLE_EPSILON = 0.01
 
 // ── Scroll-centered touch glow ──────────────────────────────────
@@ -207,7 +208,7 @@ export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
     const py = (clientY - rect.top) / rect.height - 0.5
     target.current.spotX = (px + 0.5) * 100
     target.current.spotY = (py + 0.5) * 100
-    return { px, py, width: rect.width }
+    return { px, py, width: rect.width, height: rect.height }
   }
 
   function handleMove(e: MouseEvent<HTMLDivElement>) {
@@ -215,13 +216,13 @@ export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
     if (!el) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const { px, py, width } = setSpotTarget(el, e.clientX, e.clientY)
-    // Small boxes swing hard for the same 8deg and read as jittery, so below
-    // SMALL_BOX_PX the angle is halved (and CtaCard compact turns it off).
+    const { px, py, width, height } = setSpotTarget(el, e.clientX, e.clientY)
+    // Small boxes (narrow or short) swing hard at 8deg and read as jittery: they keep
+    // the lift + cursor ring but never rotate. CtaCard never tilts.
     const maxTilt =
-      !tilt || width > NO_TILT_FROM_PX
+      !tilt || width > NO_TILT_FROM_PX || width < SMALL_BOX_PX || height < SHORT_BOX_PX
         ? 0
-        : MAX_TILT_DEG * Math.min(1, TILT_FULL_UNTIL_PX / width) * (width < SMALL_BOX_PX ? 0.4 : 1)
+        : MAX_TILT_DEG * Math.min(1, TILT_FULL_UNTIL_PX / width) * 1
     target.current.tiltX = py * maxTilt
     target.current.tiltY = -px * maxTilt
     ensureLoop()

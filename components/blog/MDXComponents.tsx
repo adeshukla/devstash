@@ -73,26 +73,26 @@ export const mdxComponents: MDXComponents = {
     </h1>
   ),
   h2: ({ children, id }) => (
-    <h2 id={id} className="text-ds-text mt-10 mb-4 scroll-mt-24 font-sans text-2xl font-semibold">
-      <a
-        href={`#${id}`}
-        className="group hover:text-ds-accent inline-flex items-center gap-2 no-underline transition-colors"
-      >
+    <h2
+      id={id}
+      className="text-ds-text mt-10 mb-4 scroll-mt-24 font-sans text-xl font-semibold text-balance sm:text-2xl [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.78em] [&_code]:[overflow-wrap:normal] [&_code]:whitespace-nowrap"
+    >
+      <a href={`#${id}`} className="group hover:text-ds-accent no-underline transition-colors">
         {children}
-        <span className="text-ds-muted text-base font-normal opacity-0 transition-opacity select-none group-hover:opacity-100">
+        <span className="text-ds-muted ml-2 text-base font-normal opacity-0 transition-opacity select-none group-hover:opacity-100">
           #
         </span>
       </a>
     </h2>
   ),
   h3: ({ children, id }) => (
-    <h3 id={id} className="text-ds-text mt-8 mb-3 scroll-mt-24 font-sans text-xl font-semibold">
-      <a
-        href={`#${id}`}
-        className="group hover:text-ds-accent inline-flex items-center gap-2 no-underline transition-colors"
-      >
+    <h3
+      id={id}
+      className="text-ds-text mt-8 mb-3 scroll-mt-24 font-sans text-lg font-semibold text-balance sm:text-xl [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.78em] [&_code]:[overflow-wrap:normal] [&_code]:whitespace-nowrap"
+    >
+      <a href={`#${id}`} className="group hover:text-ds-accent no-underline transition-colors">
         {children}
-        <span className="text-ds-muted text-sm font-normal opacity-0 transition-opacity select-none group-hover:opacity-100">
+        <span className="text-ds-muted ml-2 text-sm font-normal opacity-0 transition-opacity select-none group-hover:opacity-100">
           #
         </span>
       </a>
