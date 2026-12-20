@@ -78,7 +78,9 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
                       </h3>
 
                       {/* Excerpt */}
-                      <p className="text-ds-muted line-clamp-3 text-sm">{post.description}</p>
+                      <p className="text-ds-muted line-clamp-2 text-sm sm:line-clamp-3">
+                        {post.description}
+                      </p>
 
                       {/* Date */}
                       <time

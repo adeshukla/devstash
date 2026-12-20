@@ -10,6 +10,8 @@ import { cn } from '@/lib/utils/cn'
 interface BlogCardProps {
   post: BlogPost
   featured?: boolean
+  /** Shorter card for "related" rows: no description, no tags. */
+  compact?: boolean
   className?: string
 }
 
@@ -42,7 +44,7 @@ function formatDate(dateStr: string): string {
   })
 }
 
-export function BlogCard({ post, featured = false, className }: BlogCardProps) {
+export function BlogCard({ post, featured = false, compact = false, className }: BlogCardProps) {
   const badgeVariant = CATEGORY_COLORS[post.category] ?? 'default'
   const badgeIcon = CATEGORY_ICONS[post.category]
 
@@ -89,7 +91,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
         </Link>
 
         {/* Content */}
-        <div className="flex flex-1 flex-col p-6">
+        <div className={cn('flex flex-1 flex-col', compact ? 'p-4' : 'p-5 sm:p-6')}>
           {/* Category + read time */}
           <div className="mb-3 flex items-center justify-between gap-2">
             <Badge variant={badgeVariant} icon={badgeIcon ? <Icon name={badgeIcon} /> : undefined}>
@@ -100,19 +102,21 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
 
           {/* Title */}
           <Link href={`/blog/${post.slug}`} className="group/title">
-            <h2 className="text-ds-text group-hover/title:text-ds-accent mb-2 line-clamp-2 font-sans text-xl leading-snug font-semibold transition-colors">
+            <h2 className="text-ds-text group-hover/title:text-ds-accent mb-2 line-clamp-2 font-sans text-lg leading-snug font-semibold transition-colors sm:text-xl">
               {post.title}
             </h2>
           </Link>
 
           {/* Description */}
-          <p className="text-ds-muted mb-4 line-clamp-2 flex-1 text-sm leading-relaxed">
-            {post.description}
-          </p>
+          {!compact && (
+            <p className="text-ds-muted mb-4 line-clamp-2 flex-1 text-sm leading-relaxed">
+              {post.description}
+            </p>
+          )}
 
           {/* Tags */}
-          {post.tags.length > 0 && (
-            <div className="mb-4 flex flex-wrap gap-1.5">
+          {!compact && post.tags.length > 0 && (
+            <div className="mb-4 hidden flex-wrap gap-1.5 sm:flex">
               {post.tags.slice(0, 3).map((tag) => (
                 <Link
                   key={tag}
@@ -126,7 +130,12 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
           )}
 
           {/* Meta footer */}
-          <div className="border-ds-border text-ds-muted flex items-center gap-2 border-t pt-4 text-xs">
+          <div
+            className={cn(
+              'border-ds-border text-ds-muted mt-auto flex items-center gap-2 border-t text-xs',
+              compact ? 'pt-3' : 'pt-4'
+            )}
+          >
             <time dateTime={post.createdAt}>{formatDate(post.createdAt)}</time>
             <span>·</span>
             <span>{post.author}</span>

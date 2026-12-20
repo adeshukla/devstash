@@ -64,7 +64,9 @@ export function TOC({ items, compact = false }: TOCProps) {
                 setOpen(false)
               }}
               className={cn(
-                '-ml-px block border-l-2 py-1.5 pr-1 text-[13px] leading-snug transition-colors',
+                '-ml-px flex items-center border-l-2 pr-1 leading-snug transition-colors',
+                // Phone sheet: 44px-tall rows and 15px text so each heading is an easy tap.
+                compact ? 'min-h-11 py-2 text-[15px]' : 'py-1.5 text-[13px]',
                 level === 3 ? 'pl-6' : 'pl-3.5',
                 active
                   ? 'border-ds-accent text-ds-text font-medium'
@@ -116,7 +118,7 @@ export function TOC({ items, compact = false }: TOCProps) {
             />
           </svg>
         </button>
-        {open && <div className="border-ds-border border-t px-4 py-3">{list}</div>}
+        {open && <div className="border-ds-border border-t px-3 py-2">{list}</div>}
       </nav>
     )
   }

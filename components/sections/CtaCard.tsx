@@ -25,7 +25,7 @@ export function CtaCard({
   className?: string
 }) {
   return (
-    <CardTilt className={className}>
+    <CardTilt className={className} tilt={!compact}>
       <div
         className={cn(
           'card-spotlight card-glow rounded-card border-ds-border from-ds-accent/[0.14] via-ds-surface to-ds-purple/[0.12] relative overflow-hidden border bg-gradient-to-br',

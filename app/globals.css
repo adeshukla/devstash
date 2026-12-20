@@ -1533,6 +1533,13 @@ select:autofill {
   background-color: var(--color-ds-surface2);
 }
 
+/* Set by ThemeToggle for the instant the theme flips: no colour fades on top of the switch. */
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+}
+
 /* Theme ink wipe (ThemeToggle): the clip-path circle is animated in JS, so switch off the
    default cross-fade that would otherwise fight it. */
 ::view-transition-old(root),

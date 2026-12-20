@@ -15,7 +15,7 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
       <div className="snap-row sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-3">
         {posts.map((post) => (
           <div key={post.slug} className="snap-item sm:w-auto">
-            <BlogCard post={post} />
+            <BlogCard post={post} compact />
           </div>
         ))}
       </div>

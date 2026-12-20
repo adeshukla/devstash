@@ -12,6 +12,8 @@ import {
 interface CardTiltProps {
   children: ReactNode
   className?: string
+  /** false = keep the lift and cursor ring, no rotation (small boxes). */
+  tilt?: boolean
 }
 
 // How long the glow stays visible after a tap, since touch has no hover to
@@ -42,6 +44,7 @@ const LERP = 0.22
 // they keep the lift, the cursor ring and the hover trace.
 const TILT_FULL_UNTIL_PX = 400
 const NO_TILT_FROM_PX = 640
+const SMALL_BOX_PX = 420
 const SETTLE_EPSILON = 0.01
 
 // ── Scroll-centered touch glow ──────────────────────────────────
@@ -119,7 +122,7 @@ function scheduleCenteredRecompute() {
  * attribute, same CSS, so the two triggers (tap vs. scroll) are visually
  * identical; only how they get set differs.
  */
-export function CardTilt({ children, className }: CardTiltProps) {
+export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
   const ref = useRef<HTMLDivElement>(null)
   const touchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const [touched, setTouched] = useState(false)
@@ -213,8 +216,12 @@ export function CardTilt({ children, className }: CardTiltProps) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const { px, py, width } = setSpotTarget(el, e.clientX, e.clientY)
+    // Small boxes swing hard for the same 8deg and read as jittery, so below
+    // SMALL_BOX_PX the angle is halved (and CtaCard compact turns it off).
     const maxTilt =
-      width > NO_TILT_FROM_PX ? 0 : MAX_TILT_DEG * Math.min(1, TILT_FULL_UNTIL_PX / width)
+      !tilt || width > NO_TILT_FROM_PX
+        ? 0
+        : MAX_TILT_DEG * Math.min(1, TILT_FULL_UNTIL_PX / width) * (width < SMALL_BOX_PX ? 0.4 : 1)
     target.current.tiltX = py * maxTilt
     target.current.tiltY = -px * maxTilt
     ensureLoop()

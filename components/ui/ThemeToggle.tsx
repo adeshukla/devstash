@@ -64,25 +64,37 @@ export function ThemeToggle({ className }: { className?: string }) {
       }
     }
     setTheme(next)
+    const root = document.documentElement
+    // While the theme flips, every colour transition is switched off. Left on, the
+    // body/card colour fades run on top of the wipe (or on their own when there is no
+    // wipe) and read as a jerk.
+    root.setAttribute('data-theme-switching', '')
+    const done = () => root.removeAttribute('data-theme-switching')
     // Ink wipe: the new theme grows as a circle from the button. Feature-detected, and
-    // skipped (instant switch) under reduced motion.
+    // skipped (instant switch) under reduced motion, and inside the phone menu: that
+    // menu is a <dialog> in the top layer, so a page-wide wipe ran across the open
+    // panel and the dimmed page behind it at different times.
     if (
       !document.startViewTransition ||
+      e.currentTarget.closest('dialog') ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-      return apply()
+    ) {
+      apply()
+      requestAnimationFrame(() => requestAnimationFrame(done))
+      return
+    }
     const box = e.currentTarget.getBoundingClientRect()
     const x = box.left + box.width / 2
     const y = box.top + box.height / 2
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-    document
-      .startViewTransition(apply)
-      .ready.then(() =>
-        document.documentElement.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 520, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
-        )
+    const vt = document.startViewTransition(apply)
+    vt.ready.then(() =>
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 520, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
       )
+    )
+    vt.finished.then(done, done)
   }
 
   return (
