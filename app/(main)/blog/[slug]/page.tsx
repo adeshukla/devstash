@@ -89,6 +89,11 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post || post.draft || !isLiveOn(post.createdAt)) notFound()
 
   const toc = extractTOC(post.content)
+  // A leading "**Short answer:** ..." paragraph is shown as a callout straight
+  // under the hero (same text, same place in the DOM order, just styled).
+  const sa = post.content.match(/^\s*\*\*Short answer:\*\*\s*([^\n]+(?:\n(?!\s*\n)[^\n]+)*)/)
+  const shortAnswer = sa ? sa[1] : null
+  const bodySource = sa ? post.content.slice(sa[0].length) : post.content
   const relatedPosts = getRelatedPosts(post.slug)
 
   return (
@@ -133,17 +138,19 @@ export default async function BlogPostPage({ params }: Props) {
               </MountReveal>
 
               <MountReveal delay={200}>
-                <div className="text-ds-muted flex flex-wrap items-center gap-3 text-sm">
-                  <span>{post.author}</span>
-                  <span>·</span>
-                  <time dateTime={post.createdAt}>{formatDate(post.createdAt)}</time>
-                  {post.updatedAt !== post.createdAt && (
-                    <>
-                      <span>·</span>
-                      <span>Updated {formatDate(post.updatedAt)}</span>
-                    </>
-                  )}
-                </div>
+                <dl className="border-ds-border mt-2 grid grid-cols-2 gap-y-4 border-y py-4 text-sm sm:grid-cols-4">
+                  {[
+                    ['Author', post.author],
+                    ['Published', formatDate(post.createdAt)],
+                    ['Updated', formatDate(post.updatedAt)],
+                    ['Read', `${post.readingTime} min`],
+                  ].map(([k, v], n) => (
+                    <div key={k} className={n > 0 ? 'sm:border-ds-border sm:border-l sm:pl-4' : ''}>
+                      <dt className="text-ds-muted text-xs">{k}</dt>
+                      <dd className="text-ds-text mt-0.5 font-medium">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
               </MountReveal>
 
               {post.tags.length > 0 && (
@@ -200,8 +207,20 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               )}
 
+              {shortAnswer && (
+                <aside
+                  aria-label="Short answer"
+                  className="border-ds-accent bg-ds-surface mb-8 rounded-r-lg border-l-4 py-4 pr-5 pl-5"
+                >
+                  <p className="text-ds-accent-strong text-sm font-semibold">Short answer</p>
+                  <div className="text-ds-text mt-1 text-[17px] leading-relaxed [&_a]:underline [&_p]:m-0 [&_p]:first-letter:uppercase">
+                    <MDXRemote source={shortAnswer} components={mdxComponents} />
+                  </div>
+                </aside>
+              )}
+
               <MDXRemote
-                source={post.content}
+                source={bodySource}
                 components={mdxComponents}
                 options={{ mdxOptions: { remarkPlugins, rehypePlugins } }}
               />
