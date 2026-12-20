@@ -44,7 +44,6 @@ export const navItems = [
   { label: 'Lab', href: '/lab' },
   { label: 'Extensions', href: '/extensions' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about' },
 ] as const
 
