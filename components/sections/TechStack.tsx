@@ -178,6 +178,50 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
     }
   }, [skills, toggle, light])
 
+  // ── one-time demo: when the sample page first scrolls into view it builds itself, so a
+  // visitor sees what the marks do before touching anything. Any interaction cancels it. ──
+  const mpRef = useRef<HTMLDivElement>(null)
+  const touched = useRef(false)
+  useEffect(() => {
+    const el = mpRef.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timers: number[] = []
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        io.disconnect()
+        skills.forEach((_, i) =>
+          timers.push(
+            window.setTimeout(
+              () => {
+                if (touched.current) return
+                setPinned((prev) => new Set(prev).add(i))
+                setLast(i)
+              },
+              500 + i * 110
+            )
+          )
+        )
+        timers.push(
+          window.setTimeout(
+            () => {
+              if (touched.current) return
+              setPinned(new Set())
+              setLast(null)
+            },
+            500 + skills.length * 110 + 1800
+          )
+        )
+      },
+      { threshold: 0.6 }
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      timers.forEach(window.clearTimeout)
+    }
+  }, [skills])
+
   // ── joystick: drag the knob; held position keeps the ring moving ──
   const joyRef = useRef<HTMLDivElement>(null)
   const joyMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -234,7 +278,10 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
   const hovered = hover !== null ? skills[hover] : null
 
   return (
-    <div>
+    <div
+      onPointerDownCapture={() => (touched.current = true)}
+      onKeyDownCapture={() => (touched.current = true)}
+    >
       <p className="text-ds-muted mt-4 max-w-[78ch] text-sm leading-relaxed">
         Spin the ring with the joystick or by dragging it, hover a mark to see what it adds to a
         sample page, click to keep it. The sample page illustrates what each tool does; it is not a
@@ -288,7 +335,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
         </div>
 
         {/* Sample page window ─────────────────────────────────── */}
-        <div className="ts-mp">
+        <div ref={mpRef} className="ts-mp">
           <div className="ts-bar" aria-hidden="true">
             <i />
             <i />
