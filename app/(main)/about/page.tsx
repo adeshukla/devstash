@@ -86,6 +86,19 @@ function SectionHead({ n, title, lede }: { n: string; title: string; lede?: stri
   )
 }
 
+/** A project on its own devstash.me subdomain: name as the link, host in the title. */
+function SubLink({ host, children }: { host: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={`https://${host}`}
+      title={host}
+      className="text-ds-accent-strong decoration-ds-accent/40 hover:decoration-ds-accent underline underline-offset-2"
+    >
+      {children}
+    </a>
+  )
+}
+
 export default function AboutPage() {
   return (
     <>
@@ -255,11 +268,13 @@ export default function AboutPage() {
                 .
               </p>
               <p>
-                Some of his projects run on their own subdomains of devstash.me: Pare
-                (pare.devstash.me), a browser-only asset optimizer; Build Components
-                (build-components.devstash.me), configurable UI components exported as plain code;
-                Praxis (praxis.devstash.me), frontend interview practice; and the Motion Lab
-                (showcase.devstash.me), animated landing pages built to a performance budget.
+                Some of his projects run on their own subdomains of devstash.me:{' '}
+                <SubLink host="pare.devstash.me">Pare</SubLink>, a browser-only asset optimizer;{' '}
+                <SubLink host="build-components.devstash.me">Build Components</SubLink>,
+                configurable UI components exported as plain code;{' '}
+                <SubLink host="praxis.devstash.me">Praxis</SubLink>, frontend interview practice;
+                and the <SubLink host="showcase.devstash.me">Motion Lab</SubLink>, animated landing
+                pages built to a performance budget.
               </p>
               <p>
                 DevStash is not connected to the other products that use the same name, such as

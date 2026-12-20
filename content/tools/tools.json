@@ -132,7 +132,7 @@
   {
     "id": "n8n",
     "name": "n8n",
-    "description": "Self-hosted workflow automation. Runs my job-application workflow: Google Sheets as the contact list, Groq for personalised emails, Gmail for sending.",
+    "description": "Self-hosted workflow automation. Runs my job-application workflow: Google Sheets as the contact list, Groq for personalized emails, Gmail for sending.",
     "url": "https://n8n.io",
     "category": "devtools",
     "tags": ["automation", "workflows", "self-hosted"],

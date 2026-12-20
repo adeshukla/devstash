@@ -49,5 +49,12 @@ export const CONCEPT_MARKS: Record<string, string> = {
   lcp: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4.5l3 2M9.5 3h5"/>',
   pb: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="M13 7.5h6"/>',
   ux: '<path d="M5 3l14 6.5-6 2.2L10.5 18z"/><path d="M13 12l5 5"/>',
+  react:
+    '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>',
+  next: '<circle cx="12" cy="12" r="9"/><path d="M9 16V8l7 9M16 8v4"/>',
+  ts: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M6.5 10.5h5M9 10.5V17M17 11.2c-.5-.6-1.2-.9-2-.9-1 0-1.7.5-1.7 1.2 0 1.8 3.9.9 3.9 2.8 0 .8-.8 1.3-1.9 1.3-.8 0-1.6-.3-2.1-.9"/>',
+  js: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 10v5.2c0 .9-.6 1.4-1.4 1.4-.6 0-1.1-.3-1.4-.8M17 11.2c-.5-.6-1.2-.9-2-.9-1 0-1.7.5-1.7 1.2 0 1.8 3.9.9 3.9 2.8 0 .8-.8 1.3-1.9 1.3-.8 0-1.6-.3-2.1-.9"/>',
+  n8n: '<circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7.2 12h4l5.6-5M11.2 12l5.6 5"/>',
+  llm: '<path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 9h8M8 11.8h5"/>',
   ho: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/><path d="M13 6l-2 12" stroke-dasharray="2 2.5"/>',
 }

@@ -47,7 +47,7 @@ export const TECH_GROUPS = [
 /** One row of the build log; lights up when its effect is on. */
 export const TECH_LOG: { effect: TechEffect; name: string; text: string }[] = [
   { effect: 'structure', name: 'structure', text: 'h1, landmarks' },
-  { effect: 'style', name: 'style', text: 'layout, colour, type' },
+  { effect: 'style', name: 'style', text: 'layout, color, type' },
   { effect: 'utility', name: 'utility', text: 'tokens as classes' },
   { effect: 'design', name: 'design', text: 'spacing from spec' },
   { effect: 'resp', name: 'responsive', text: '375 · 768 · 1440' },
@@ -102,7 +102,35 @@ export function buildTechSkills(tailwindLabel: string): TechSkill[] {
       'Checked from 200px to 1440px in CI on every release.',
       0
     ),
-    concept('Design Systems', 'ds', 'design', 'DevStash’s own ds-* colour and type tokens.', 0),
+    concept('Design Systems', 'ds', 'design', 'DevStash’s own ds-* color and type tokens.', 0),
+    concept(
+      'React',
+      'react',
+      'structure',
+      'Runs this site, exact-pinned, with client components only where a page is interactive.',
+      0
+    ),
+    concept(
+      'Next.js (App Router)',
+      'next',
+      'seo',
+      'Runs this site: routes, metadata, the sitemap and the OG-image endpoint.',
+      0
+    ),
+    concept(
+      'TypeScript',
+      'ts',
+      'test',
+      'Strict mode here, with unused locals and parameters treated as errors.',
+      0
+    ),
+    concept(
+      'JavaScript',
+      'js',
+      'structure',
+      'Admin panel UIs and page scripting at IS Software Solutions.',
+      0
+    ),
     // Accessibility & SEO
     concept(
       'WCAG 2.1 AA',
@@ -175,6 +203,20 @@ export function buildTechSkills(tailwindLabel: string): TechSkill[] {
       'playwright',
       'test',
       'pnpm qa: responsive 200–1440px plus axe on this site.',
+      4
+    ),
+    concept(
+      'n8n',
+      'n8n',
+      'test',
+      'Self-hosted workflow automation; the job-application workflow is written up on the blog.',
+      4
+    ),
+    concept(
+      'LLM Workflows',
+      'llm',
+      'seo',
+      'Groq runs the AI content pipeline in the Lab, with an automatic fallback provider.',
       4
     ),
   ]

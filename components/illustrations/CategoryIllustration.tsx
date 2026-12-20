@@ -3050,7 +3050,7 @@ function SheetToInboxScene() {
         HR sheet
       </text>
       <text x="258" y="174" className="fill-ds-muted font-mono" fontSize="9">
-        personalised
+        personalized
       </text>
     </g>
   )

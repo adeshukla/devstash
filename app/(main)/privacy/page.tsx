@@ -17,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
   ogImage: buildOgImageUrl({ title, description, type: 'website' }),
 })
 
-const LAST_UPDATED = '2026-11-18'
+const LAST_UPDATED = '2026-12-20'
 
 const strong = 'text-ds-text'
 const link = 'text-ds-accent underline underline-offset-4'
@@ -217,8 +217,8 @@ export default function PrivacyPage() {
 
               <PolicySection title="8. Security">
                 <p>
-                  The site is served over HTTPS, account passwords are stored as one-way hashes, and
-                  access to the data above is limited to the owner and the providers listed. No
+                  The site is served over HTTPS, and access to the data above is limited to the
+                  owner and the providers listed. devstash.me has no user accounts or sign-in. No
                   system is perfectly secure, so we cannot promise absolute safety.
                 </p>
               </PolicySection>
