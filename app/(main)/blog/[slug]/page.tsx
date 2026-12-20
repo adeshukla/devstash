@@ -119,7 +119,9 @@ export default async function BlogPostPage({ params }: Props) {
               {/* Same image the listing card shows — featuredImage when the file
                 really exists (lib/markdown/blog.ts guarantees it), otherwise
                 the generated illustration. Keeps list → post consistent. */}
-              <div className="border-ds-border bg-ds-surface2 relative mb-8 h-56 overflow-hidden rounded-2xl border sm:h-80">
+              <div
+                className={`border-ds-border bg-ds-surface2 relative mb-8 overflow-hidden rounded-2xl border ${post.featuredImage ? 'h-56 sm:h-80' : 'aspect-[320/195] max-w-3xl'}`}
+              >
                 {post.featuredImage ? (
                   <Image
                     src={post.featuredImage}
