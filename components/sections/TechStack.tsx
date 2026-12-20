@@ -70,7 +70,6 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
   const skills = useMemo(() => buildTechSkills(tailwindLabel), [tailwindLabel])
   const [pinned, setPinned] = useState<ReadonlySet<number>>(() => new Set())
   const [hover, setHover] = useState<number | null>(null)
-  const [tab, setTab] = useState(0)
   const [last, setLast] = useState<number | null>(null)
   const [noWebgl, setNoWebgl] = useState(false)
   const light = useSyncExternalStore(subscribeTheme, isLightTheme, () => false)
@@ -335,37 +334,23 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
         </div>
       </div>
 
-      {/* The accessible version: every skill is a real button ───────── */}
-      {/* Below lg: tabs, one group at a time. From lg up: every group on one compact line. */}
-      <div className="mt-6 flex gap-2 overflow-x-auto pb-1 lg:hidden" aria-label="Skill groups">
-        {TECH_GROUPS.map((group, gi) => (
-          <button
-            key={group}
-            type="button"
-            className="ts-tab"
-            aria-pressed={tab === gi}
-            onClick={() => setTab(gi)}
-          >
-            {group}
-          </button>
-        ))}
-      </div>
-      <div className="border-ds-border mt-3 lg:mt-6 lg:divide-y lg:divide-(--color-ds-border) lg:overflow-hidden lg:rounded-[var(--radius-card)] lg:border">
+      {/* The accessible version: every skill is a real button. One scrolling row of group cards. */}
+      <div className="snap-row mt-6 sm:[scrollbar-width:thin]">
         {TECH_GROUPS.map((group, gi) => (
           <div
             key={group}
-            className={`${tab === gi ? '' : 'hidden'} min-h-[132px] lg:grid lg:min-h-0 lg:grid-cols-[200px_minmax(0,1fr)] lg:items-center lg:gap-6 lg:px-6 lg:py-3.5`}
+            className="snap-item border-ds-border bg-ds-surface/60 rounded-card border p-4 sm:w-[260px]"
           >
-            <h3 className="text-ds-muted hidden font-mono text-[12px] tracking-[0.08em] uppercase lg:block">
+            <h3 className="text-ds-muted mb-3 font-mono text-[12px] tracking-[0.08em] uppercase">
               {group}
             </h3>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col gap-2">
               {skills.map((s, i) =>
                 s.group === gi ? (
                   <button
                     key={s.name}
                     type="button"
-                    className="ts-chip"
+                    className="ts-chip w-full"
                     style={{ '--c': s.color } as React.CSSProperties}
                     aria-pressed={pinned.has(i)}
                     onClick={() => toggle(i)}
