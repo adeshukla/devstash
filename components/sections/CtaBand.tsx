@@ -30,7 +30,7 @@ export function CtaBand({
   secondary?: { label: string; href: string }
 }) {
   return (
-    <section className="border-ds-border border-t py-12 sm:py-16 lg:py-20">
+    <section className="border-ds-border border-t py-16 lg:py-20">
       <div className="max-w-site mx-auto px-6">
         <Reveal>
           <CardTilt>

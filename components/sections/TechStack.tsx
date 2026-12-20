@@ -74,6 +74,17 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
   // the testimonials slider. Window listeners, not pointer capture, so chip clicks still land.
   const rowRef = useRef<HTMLDivElement>(null)
   const dragged = useRef(false)
+  const [edge, setEdge] = useState({ prev: false, next: true })
+  const syncEdge = () => {
+    const el = rowRef.current
+    if (el)
+      setEdge({
+        prev: el.scrollLeft > 4,
+        next: el.scrollLeft + el.clientWidth < el.scrollWidth - 4,
+      })
+  }
+  const nudgeRow = (dir: 1 | -1) =>
+    rowRef.current?.scrollBy({ left: dir * 280, behavior: 'smooth' })
   const rowDown = (e: PointerEvent<HTMLDivElement>) => {
     const el = rowRef.current
     if (!el || e.pointerType !== 'mouse' || e.button !== 0) return
@@ -367,11 +378,33 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
       </div>
 
       {/* The accessible version: every skill is a real button. One scrolling row of group cards. */}
+      <div className="mt-6 hidden items-center justify-between gap-4 lg:flex">
+        <p className="text-ds-muted font-mono text-[12px]">
+          Drag, scroll or use the arrows — {TECH_GROUPS.length} groups, {skills.length} marks
+        </p>
+        <div className="flex gap-2">
+          {([-1, 1] as const).map((dir) => (
+            <button
+              key={dir}
+              type="button"
+              className="ts-arrow"
+              aria-label={dir === 1 ? 'Show next groups' : 'Show previous groups'}
+              disabled={dir === 1 ? !edge.next : !edge.prev}
+              onClick={() => nudgeRow(dir)}
+            >
+              {dir === 1 ? '→' : '←'}
+            </button>
+          ))}
+        </div>
+      </div>
       <div
         ref={rowRef}
-        className="snap-row slider-cursor mt-6"
+        className="snap-row slider-cursor mt-3 select-none lg:mt-3"
+        style={edge.next ? { maskImage: 'linear-gradient(90deg,#000 94%,transparent)' } : undefined}
+        onScroll={syncEdge}
         onPointerDown={rowDown}
         onClickCapture={rowClick}
+        onDragStart={(e) => e.preventDefault()}
       >
         {TECH_GROUPS.map((group, gi) => (
           <div
