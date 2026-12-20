@@ -217,7 +217,7 @@ const GROUPS: IndexGroup[] = [
         href: 'https://playwright.dev',
         meta: 'playwright.dev',
         description:
-          'Runs the responsive checks from 200px to 1440px, accessibility audits and post-deploy smoke tests.',
+          'Runs the responsive checks from 320px to 1440px, accessibility audits and post-deploy smoke tests.',
         brand: '#2EAD33',
       },
     ],

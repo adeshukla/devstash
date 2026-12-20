@@ -336,7 +336,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
 
       {/* The accessible version: every skill is a real button ───────── */}
       {/* Phones: a swipeable row of groups; from sm up the grid. */}
-      <div className="snap-row mt-6 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="snap-row mt-6 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-3 xl:grid-cols-6">
         {TECH_GROUPS.map((group, gi) => (
           <div
             key={group}
@@ -370,7 +370,7 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
         ))}
       </div>
       <p
-        className="text-ds-muted border-ds-border2 mt-5 min-h-[22px] border-l-2 pl-3.5 text-sm"
+        className="text-ds-muted border-ds-border2 mt-5 min-h-[68px] border-l-2 pl-3.5 text-sm sm:min-h-[48px] lg:min-h-[44px]"
         aria-live="polite"
       >
         {shown !== null ? (

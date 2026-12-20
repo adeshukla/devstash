@@ -40,8 +40,7 @@ function CoffeeCup() {
   return (
     <svg
       viewBox="0 0 24 26"
-      role="img"
-      aria-label="coffee"
+      aria-hidden="true"
       className="mx-0.5 inline-block h-[22px] w-[20px] -translate-y-[3px] align-middle"
       fill="none"
       strokeLinecap="round"
@@ -188,7 +187,8 @@ export function Footer() {
         {/* Bottom row */}
         <div className="border-ds-border mt-6 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-ds-muted font-mono text-[13px]">
-            © {year} {siteConfig.name} · crafted with <CoffeeCup /> in India
+            © {year} {siteConfig.name} · crafted with <CoffeeCup />
+            <span className="sr-only">coffee</span> in India
           </p>
           <nav aria-label="Legal links">
             <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">

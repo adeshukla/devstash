@@ -169,7 +169,7 @@ function EvidencePanel() {
             [
               ['TS', 'TypeScript, strict mode', '0 errors before anything ships'],
               ['CI', 'Typecheck, lint and build on every push', 'GitHub Actions'],
-              ['QA', 'Responsive from 200px to 1440px', 'automated overflow checks'],
+              ['QA', 'Responsive from 320px to 1440px', 'automated overflow checks'],
               ['{}', 'Structured data on every page', 'for search engines and AI answers'],
             ] as const
           ).map(([ico, title, sub], n) => (

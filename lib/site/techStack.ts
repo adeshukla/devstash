@@ -38,10 +38,11 @@ export interface TechSkill {
 
 export const TECH_GROUPS = [
   'Interface',
+  'Frameworks & Languages',
   'Accessibility & SEO',
   'Performance',
   'Design',
-  'Tooling',
+  'Tooling & Automation',
 ] as const
 
 /** One row of the build log; lights up when its effect is on. */
@@ -99,37 +100,37 @@ export function buildTechSkills(tailwindLabel: string): TechSkill[] {
       'Responsive Layout',
       'resp',
       'resp',
-      'Checked from 200px to 1440px in CI on every release.',
+      'Checked from 320px to 1440px in CI on every release.',
       0
     ),
-    concept('Design Systems', 'ds', 'design', 'DevStash’s own ds-* color and type tokens.', 0),
-    concept(
+    concept('Design Systems', 'ds', 'design', 'DevStash’s own ds-* color and type tokens.', 4),
+    brand(
       'React',
       'react',
       'structure',
       'Runs this site, exact-pinned, with client components only where a page is interactive.',
-      0
+      1
     ),
-    concept(
+    brand(
       'Next.js (App Router)',
-      'next',
+      'nextdotjs',
       'seo',
       'Runs this site: routes, metadata, the sitemap and the OG-image endpoint.',
-      0
+      1
     ),
-    concept(
+    brand(
       'TypeScript',
-      'ts',
+      'typescript',
       'test',
       'Strict mode here, with unused locals and parameters treated as errors.',
-      0
+      1
     ),
-    concept(
+    brand(
       'JavaScript',
-      'js',
+      'javascript',
       'structure',
       'Admin panel UIs and page scripting at IS Software Solutions.',
-      0
+      1
     ),
     // Accessibility & SEO
     concept(
@@ -137,23 +138,23 @@ export function buildTechSkills(tailwindLabel: string): TechSkill[] {
       'wcag',
       'a11y',
       'The standard the accessibility tests on this site check against.',
-      1
+      2
     ),
-    concept('axe-core', 'axe', 'a11y', 'Part of the pnpm qa accessibility suite here.', 1),
+    concept('axe-core', 'axe', 'a11y', 'Part of the pnpm qa accessibility suite here.', 2),
     concept(
       'Semantic HTML',
       'sem',
       'structure',
       'One h1 and a logical heading order on every page.',
-      1
+      2
     ),
-    concept('Structured Data', 'sd', 'seo', 'JSON-LD builders on every page of this site.', 1),
+    concept('Structured Data', 'sd', 'seo', 'JSON-LD builders on every page of this site.', 2),
     concept(
       'Sitemaps',
       'map',
       'seo',
       'Generated from content and submitted to Google and Bing.',
-      1
+      2
     ),
     // Performance
     concept(
@@ -161,63 +162,63 @@ export function buildTechSkills(tailwindLabel: string): TechSkill[] {
       'cwv',
       'perf',
       'Real-user data through Vercel Speed Insights on this site.',
-      2
+      3
     ),
     brand(
       'Lighthouse',
       'lighthouse',
       'perf',
       'First tool I open for a slow page; fixed LCP and CLS on PPC pages at Chetu.',
-      2
+      3
     ),
-    concept('LCP / CLS / INP', 'lcp', 'perf', 'Fixed LCP and CLS on landing pages at Chetu.', 2),
+    concept('LCP / CLS / INP', 'lcp', 'perf', 'Fixed LCP and CLS on landing pages at Chetu.', 3),
     concept(
       'Perf Budgets',
       'pb',
       'perf',
       'Motion Lab: every page held to a mobile Core Web Vitals budget.',
-      2
+      3
     ),
     // Design
-    brand('Figma', 'figma', 'design', 'Where the UX interest started; design-to-code handoff.', 3),
+    brand('Figma', 'figma', 'design', 'Where the UX interest started; design-to-code handoff.', 4),
     concept(
       'UI/UX Design',
       'ux',
       'design',
       'Tried designing in tools like Figma, then moved to building it.',
-      3
+      4
     ),
     concept(
       'Design-to-Code Handoff',
       'ho',
       'design',
       'Written up in the Figma-to-production blog post.',
-      3
+      4
     ),
     // Tooling
-    brand('Git', 'git', 'vcs', 'dev goes to staging, main goes to production.', 4),
-    brand('pnpm', 'pnpm', 'pkg', 'The only package manager this repo allows.', 4),
-    brand('Prettier', 'prettier', 'fmt', 'Runs on every commit here through lint-staged.', 4),
+    brand('Git', 'git', 'vcs', 'dev goes to staging, main goes to production.', 5),
+    brand('pnpm', 'pnpm', 'pkg', 'The only package manager this repo allows.', 5),
+    brand('Prettier', 'prettier', 'fmt', 'Runs on every commit here through lint-staged.', 5),
     brand(
       'Playwright',
       'playwright',
       'test',
-      'pnpm qa: responsive 200–1440px plus axe on this site.',
-      4
+      'pnpm qa: responsive 320–1440px plus axe on this site.',
+      5
     ),
-    concept(
+    brand(
       'n8n',
       'n8n',
       'test',
       'Self-hosted workflow automation; the job-application workflow is written up on the blog.',
-      4
+      5
     ),
     concept(
       'LLM Workflows',
       'llm',
       'seo',
       'Groq runs the AI content pipeline in the Lab, with an automatic fallback provider.',
-      4
+      5
     ),
   ]
 }

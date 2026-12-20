@@ -120,7 +120,7 @@ A pre-commit hook and CI run the same gates on every change:
 - a broken-internal-link checker
 - a scan that catches real-looking secrets in `.env.example`
 
-Separately, `pnpm qa` runs a static security audit plus Playwright suites for accessibility and responsive layout from 200px to 1440px.
+Separately, `pnpm qa` runs a static security audit plus Playwright suites for accessibility and responsive layout from 320px to 1440px.
 
 None of this is glamorous, and all of it exists because I shipped a bug that any one of those checks would have caught. The frontmatter linter in particular has caught more mistakes than I'd like to admit — it's very easy to write a description that's 40 characters too long and never notice.
 

@@ -287,8 +287,10 @@
   background: #2563eb;
   border-color: #2563eb;
 }
+/* Tall enough for the fully built sample page (every effect on, measured), so
+   hovering a mark never changes the page height and the layout below stays put. */
 .ts-stagebox {
-  min-height: 340px;
+  min-height: 500px;
   padding: 18px;
   overflow: hidden;
   background:
@@ -536,7 +538,7 @@
   }
   .ts-stagebox {
     height: auto;
-    min-height: 220px;
+    min-height: 660px;
   }
   .ts-cloud {
     min-height: 0;
@@ -545,6 +547,11 @@
     flex: none;
     height: 340px;
     min-height: 0;
+  }
+}
+@media (max-width: 360px) {
+  .ts-stagebox {
+    min-height: 700px;
   }
 }
 .ts-lg {
