@@ -267,3 +267,82 @@
     opacity: 0.06;
   }
 }
+
+/* Wall art behind the desk lamp. */
+.fs-root {
+  --fs-art-frame: #222a3d;
+  --fs-art-paper: #172033;
+  --fs-art-ink: #cfd6e6;
+  --fs-art-soft: #2c3850;
+  --fs-art-accent: #3b82f6;
+  --fs-art-purple: #8b5cf6;
+}
+[data-theme='light'] .fs-root {
+  --fs-art-frame: #ffffff;
+  --fs-art-paper: #f6f8fd;
+  --fs-art-ink: #2a3552;
+  --fs-art-soft: #cdd6ea;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .fs-root {
+    --fs-art-frame: #ffffff;
+    --fs-art-paper: #f6f8fd;
+    --fs-art-ink: #2a3552;
+    --fs-art-soft: #cdd6ea;
+  }
+}
+.fs-art-frame {
+  fill: var(--fs-art-frame);
+}
+.fs-art-paper {
+  fill: var(--fs-art-paper);
+}
+.fs-art-ink {
+  fill: var(--fs-art-ink);
+}
+.fs-art-soft {
+  fill: var(--fs-art-soft);
+}
+.fs-art-accent {
+  fill: var(--fs-art-accent);
+  opacity: 0.85;
+}
+.fs-art-purple {
+  fill: var(--fs-art-purple);
+}
+.fs-art-mark {
+  stroke: var(--fs-art-accent);
+}
+.fs-art-frame {
+  filter: none;
+}
+
+/* The room dissolves into the footer above it and fades its far edges, so it reads as
+   part of the page instead of a picture dropped into it. */
+.fs-frame::before,
+.fs-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 22%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(var(--color-ds-surface), transparent);
+}
+.fs-frame::after {
+  inset: 0;
+  height: auto;
+  background:
+    linear-gradient(
+      90deg,
+      var(--color-ds-surface),
+      transparent 7%,
+      transparent 93%,
+      var(--color-ds-surface)
+    ),
+    radial-gradient(
+      ellipse at 50% 55%,
+      transparent 58%,
+      color-mix(in srgb, var(--color-ds-surface) 55%, transparent)
+    );
+}
