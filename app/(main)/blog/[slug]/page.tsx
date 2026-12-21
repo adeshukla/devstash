@@ -176,7 +176,12 @@ export default async function BlogPostPage({ params }: Props) {
                 the generated illustration, whose box matches its own aspect
                 ratio so nothing is cropped or letterboxed. */}
             <MountReveal delay={80}>
-              <BlogHeroCover>
+              <BlogHeroCover
+                category={post.category}
+                readingTime={post.readingTime}
+                tags={post.tags}
+                updated={formatDate(post.updatedAt)}
+              >
                 {post.featuredImage ? (
                   <Image
                     src={post.featuredImage}

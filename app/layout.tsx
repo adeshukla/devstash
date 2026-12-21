@@ -40,7 +40,7 @@ const HERO_INTRO_INIT_SCRIPT = `;(function(){try{if(location.pathname==='/'&&mat
 // [data-engaged] and the pause rule in globals.css lifts. Until then they
 // hold their first frame, so nothing looks broken, and the page load isn't
 // spent repainting motion nobody is looking at yet.
-const ENGAGE_INIT_SCRIPT = `;(function(){var d=document.documentElement,e=['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];function go(){d.setAttribute('data-engaged','');e.forEach(function(n){removeEventListener(n,go,true)})}e.forEach(function(n){addEventListener(n,go,{capture:true,passive:true})});addEventListener('load',function(){setTimeout(go,2500)})})()`
+const ENGAGE_INIT_SCRIPT = `;(function(){var d=document.documentElement,e=['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];function go(){d.setAttribute('data-engaged','');e.forEach(function(n){removeEventListener(n,go,true)})}e.forEach(function(n){addEventListener(n,go,{capture:true,passive:true})});addEventListener('load',function(){setTimeout(go,400)})})()`
 
 const dmSans = DM_Sans({
   variable: '--font-sans',

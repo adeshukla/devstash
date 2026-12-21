@@ -1,22 +1,15 @@
 /* Project cover scenes. Colours come from the site tokens, so light and dark both
    work; code panels stay dark in either. Same playing rule as every cover: one
-   pass, a loop on hover or focus, always a loop on touch screens. */
+   loop, running once the page has loaded. */
 .cv {
-  --n: 1;
+  --n: infinite;
   position: absolute;
   inset: 8px 8px 42px;
   container-type: size;
   display: grid;
   place-items: center;
 }
-.ac:is(:hover, :focus-within) .cv {
-  --n: infinite;
-}
-@media (hover: none) {
-  .cv {
-    --n: infinite;
-  }
-}
+/* Always a loop: starts 0.4s after load (data-engaged), not only on hover. */
 .cv-fit {
   width: 100%;
   height: 100%;

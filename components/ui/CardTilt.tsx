@@ -46,6 +46,7 @@ const TILT_FULL_UNTIL_PX = 400
 const NO_TILT_FROM_PX = 640
 const SMALL_BOX_PX = 420
 const SHORT_BOX_PX = 220
+const SMALL_SCREEN_PX = 640
 const SETTLE_EPSILON = 0.01
 
 // ── Scroll-centered touch glow ──────────────────────────────────
@@ -211,12 +212,14 @@ export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
     return { px, py, width: rect.width, height: rect.height }
   }
 
-  // Small boxes get no moving ring/trace at all (see globals.css [data-calm]).
+  // Small boxes on small screens get no moving ring/trace (globals.css [data-calm]).
   function markSize() {
     const el = ref.current
     if (!el) return
     const { width, height } = el.getBoundingClientRect()
-    if (width < SMALL_BOX_PX || height < SHORT_BOX_PX) el.setAttribute('data-calm', '')
+    // Only on small screens: a small box in a phone-width window.
+    if (window.innerWidth < SMALL_SCREEN_PX && (width < SMALL_BOX_PX || height < SHORT_BOX_PX))
+      el.setAttribute('data-calm', '')
     else el.removeAttribute('data-calm')
   }
 
@@ -226,12 +229,8 @@ export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const { px, py, width, height } = setSpotTarget(el, e.clientX, e.clientY)
-    // Small boxes (narrow or short) swing hard at 8deg and read as jittery: they keep
-    // the lift + cursor ring but never rotate. CtaCard never tilts.
     const maxTilt =
-      !tilt || width > NO_TILT_FROM_PX || width < SMALL_BOX_PX || height < SHORT_BOX_PX
-        ? 0
-        : MAX_TILT_DEG * Math.min(1, TILT_FULL_UNTIL_PX / width) * 1
+      !tilt || width > NO_TILT_FROM_PX ? 0 : MAX_TILT_DEG * Math.min(1, TILT_FULL_UNTIL_PX / width)
     target.current.tiltX = py * maxTilt
     target.current.tiltY = -px * maxTilt
     ensureLoop()

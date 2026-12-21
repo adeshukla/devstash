@@ -1327,7 +1327,7 @@ html[data-hero-intro] .hero-ov-design {
 }
 
 /* Decorative loops hold their first frame until the visitor first interacts
-   (html[data-engaged], set by ENGAGE_INIT_SCRIPT in app/layout.tsx: on first input, or 2.5s after load). The first
+   (html[data-engaged], set by ENGAGE_INIT_SCRIPT in app/layout.tsx: on first input, or 0.4s after load). The first
    frame of each is the element's normal look. Entrance and hover motion is not
    listed here and runs as before. */
 html:not([data-engaged])
@@ -1607,55 +1607,121 @@ html[data-theme-switching] *::after {
   }
 }
 
-/* ── Blog hero cover (BlogHeroCover) ───────────────────────────────── */
-.hero-cover-stage {
-  perspective: 1100px;
+/* ── Blog hero stage (BlogHeroCover) ───────────────────────────────────
+   A depth stage: dot grid lit under the cursor, a glow slab behind, the cover
+   tilting in 3D, and real-data chips floating at different depths. All
+   transform/opacity; --px/--py are the pointer in -1..1. */
+.hs {
+  --px: 0;
+  --py: 0;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  padding: 28px;
+  perspective: 1200px;
+  isolation: isolate;
 }
-.hero-cover {
-  --rx: 0deg;
-  --ry: 0deg;
-  --hx: 50%;
-  --hy: 50%;
+.hs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ds-text) 30%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 20px 20px;
+  -webkit-mask: radial-gradient(220px circle at var(--mx) var(--my), #000, transparent 72%);
+  mask: radial-gradient(220px circle at var(--mx) var(--my), #000, transparent 72%);
+  opacity: 0.55;
+}
+.hs-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--py) * -7deg)) rotateY(calc(var(--px) * 9deg));
+  transition: transform 0.35s var(--ds-ease-smooth);
+}
+.hs-slab {
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--color-ds-accent), var(--color-ds-purple));
+  opacity: 0.28;
+  filter: blur(14px);
+  transform: translateZ(-60px) translate(calc(var(--px) * -18px), calc(var(--py) * -14px));
+  transition: transform 0.35s var(--ds-ease-smooth);
+}
+.hs-frame {
   position: relative;
   aspect-ratio: 320 / 195;
   overflow: hidden;
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.25s var(--ds-ease-smooth);
+  box-shadow: 0 28px 50px -28px rgb(0 0 0 / 0.55);
 }
-.hero-cover-art {
+.hs-art {
   position: absolute;
   inset: 0;
-  transform-origin: var(--hx) var(--hy);
-  transition: transform 0.45s var(--ds-ease-smooth);
 }
-.hero-cover[data-live] .hero-cover-art {
-  transform: scale(1.35);
-}
-.hero-cover-glare {
+.hs-glare {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    240px circle at var(--hx) var(--hy),
-    color-mix(in srgb, var(--color-ds-text) 14%, transparent),
-    transparent 70%
+  background: linear-gradient(
+    115deg,
+    transparent calc(var(--gx, 50%) - 22%),
+    color-mix(in srgb, var(--color-ds-text) 12%, transparent) var(--gx, 50%),
+    transparent calc(var(--gx, 50%) + 22%)
   );
+  opacity: 0;
   transition: opacity 0.3s;
 }
-.hero-cover[data-live] .hero-cover-glare {
+.hs[data-live] .hs-glare {
   opacity: 1;
 }
+.hs-chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ds-text);
+  background: color-mix(in srgb, var(--color-ds-surface) 88%, transparent);
+  border: 1px solid var(--color-ds-border2);
+  box-shadow: 0 10px 22px -12px rgb(0 0 0 / 0.5);
+  transform: translateZ(var(--z, 50px))
+    translate(calc(var(--px) * var(--k, 14) * 1px), calc(var(--py) * var(--k, 14) * 1px));
+  transition: transform 0.3s var(--ds-ease-smooth);
+}
 @media (prefers-reduced-motion: no-preference) {
-  html[data-engaged] .hero-cover:not([data-live]) .hero-cover-art {
-    animation: hero-cover-drift 9s ease-in-out infinite alternate;
+  html[data-engaged] .hs:not([data-live]) .hs-tilt {
+    animation: hs-idle 7s ease-in-out infinite alternate;
+  }
+  html[data-engaged] .hs:not([data-live]) .hs-chip {
+    animation: hs-bob 4.5s ease-in-out infinite alternate;
+  }
+  html[data-engaged] .hs:not([data-live]) .hs-chip:nth-of-type(2) {
+    animation-delay: -1.8s;
+  }
+  html[data-engaged] .hs:not([data-live]) .hs-chip:nth-of-type(3) {
+    animation-delay: -3s;
   }
 }
-@keyframes hero-cover-drift {
+@keyframes hs-idle {
   from {
-    transform: scale(1.02) translate(-1.2%, -0.8%);
+    transform: rotateX(2deg) rotateY(-4deg);
   }
   to {
-    transform: scale(1.07) translate(1.2%, 0.8%);
+    transform: rotateX(-2deg) rotateY(4deg);
+  }
+}
+@keyframes hs-bob {
+  from {
+    translate: 0 -4px;
+  }
+  to {
+    translate: 0 5px;
   }
 }
