@@ -404,7 +404,9 @@
 .fs-root .fr-laneR circle,
 .fs-root .fr-laneL circle,
 .fs-root .fr-laneR rect[fill='#FFF1C2'],
-.fs-root .fr-laneL rect[fill='#FFF1C2'] {
+.fs-root .fr-laneL rect[fill='#FFF1C2'],
+.fs-root .fr-laneR rect[fill='#FF5A5A'],
+.fs-root .fr-laneL rect[fill='#FF5A5A'] {
   opacity: var(--fs-vlight);
 }
 .fs-root .fr-metro rect[fill='#CFE0FF'] {

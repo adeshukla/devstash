@@ -228,17 +228,18 @@ function cityDetail(markup: string): string {
   const glass = 'color-mix(in srgb,var(--fs-bld-b) 78%,#fff)'
   let out = `<g class="fs-citydetail" aria-hidden="true"><defs><pattern id="frWinGrid" width="9" height="11" patternUnits="userSpaceOnUse"><rect x="2.5" y="3" width="3.6" height="4.6" fill="${glass}" opacity=".42"/></pattern>
 <pattern id="frWinGridFar" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="color-mix(in srgb,var(--fs-bld-a) 80%,#fff)" opacity=".3"/></pattern></defs>`
-  const TINTS = ['#6C5CE7', '#00B8A9', '#E0527E', '#F2A03D', '#3D8BFD']
+  const TINTS = ['#7C6CF0', '#19B5A5', '#E8628C', '#F4B04A', '#4C93FF']
+  out += `<defs>${TINTS.map((c, k) => `<linearGradient id="frT${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity=".12"/></linearGradient>`).join('')}</defs>`
   const tint = (b: { x: number; y: number; w: number; h: number }, i: number, o: number) =>
-    `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${TINTS[i % TINTS.length]}" opacity="${o}"/>`
+    `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="url(#frT${i % TINTS.length})" opacity="${o}"/>`
   for (const [i, b] of far.entries()) {
-    out += tint(b, i + 2, 0.2)
+    out += tint(b, i + 2, 0.4)
     out += `<rect x="${b.x + 3}" y="${b.y + 6}" width="${b.w - 6}" height="${b.h - 10}" fill="url(#frWinGridFar)"/>`
     if (b.w % 3 === 0)
       out += `<rect x="${b.x + b.w / 2}" y="${b.y - 9}" width="1" height="9" fill="color-mix(in srgb,var(--fs-bld-a) 75%,#000)"/>`
   }
   near.forEach((b, i) => {
-    out += tint(b, i, 0.3)
+    out += tint(b, i, 0.75)
     out += `<rect x="${b.x + 4}" y="${b.y + 8}" width="${b.w - 8}" height="${b.h - 14}" fill="url(#frWinGrid)"/>`
     out += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="2.5" fill="#fff" opacity=".12"/><rect x="${b.x}" y="${b.y}" width="1.5" height="${b.h}" fill="#fff" opacity=".1"/><rect x="${b.x + b.w - 2}" y="${b.y}" width="2" height="${b.h}" fill="#000" opacity=".14"/>`
     const cx = b.x + b.w / 2
@@ -258,12 +259,12 @@ const CAR_HUES = ['fs-c1', 'fs-c2', 'fs-c3', 'fs-c4']
 function fixCars(markup: string): string {
   let n = 0
   markup = markup.replace(
-    /<rect (x="\d+" y="\d+" width="24" height="6" rx="2") fill="#232A52"\/>/g,
+    /<rect (x="-?\d+" y="\d+" width="24" height="6" rx="2") fill="#232A52"\/>/g,
     (_m, a) => `<rect class="${CAR_HUES[n++ % CAR_HUES.length]}" ${a} fill="#232A52"/>`
   )
   // the left-moving lane had a red streak trailing it; give it a forward beam like the other lane
   return markup.replace(
-    /(<rect x="(\d+)" y="281" width="24" height="6"[^>]*\/>)<rect x="\d+" y="283" width="22" height="1\.6" rx="\.8" fill="#FF5A5A" opacity="\.45"\/>/g,
+    /(<rect (?:class="[^"]*" )?x="(-?\d+)" y="281" width="24" height="6"[^>]*\/>)<rect x="-?\d+" y="283" width="22" height="1\.6" rx="\.8" fill="#FF5A5A" opacity="\.45"\/>/g,
     (_m, car, x) =>
       `${car}<rect x="${+x - 22}" y="283" width="22" height="1.6" rx=".8" fill="#FFF1C2" opacity=".45"/>`
   )
