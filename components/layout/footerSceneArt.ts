@@ -80,7 +80,7 @@ const floorLine = (xb: number) => {
   return `M${xb} 476L${xf.toFixed(0)} 560`
 }
 const FLOOR_XS = Array.from({ length: 21 }, (_, i) => -240 + i * 120)
-const FLOOR_BOARDS = `<g class="fs-floor" aria-hidden="true"><defs><clipPath id="frFloorClip"><rect x="-90" y="476" width="2100" height="84"/></clipPath>
+const FLOOR_BOARDS = `<g class="fs-floor" aria-hidden="true"><defs><clipPath id="frFloorClip"><polygon points="0,476 1920,476 2010,560 -90,560"/></clipPath>
 <linearGradient id="frFloorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
 <g clip-path="url(#frFloorClip)"><rect x="-90" y="476" width="2100" height="84" fill="url(#frFloorG)"/>
 <path d="${FLOOR_XS.map(floorLine).join('')}" stroke="#2A1B10" stroke-opacity=".45" stroke-width="1.3" fill="none"/>
@@ -280,6 +280,16 @@ export function patchFooterScene(markup: string): string {
     /<rect x="\d+" y="(?:478|500|527)" width="1\.2" height="\d+" fill="#47311F"\/>/g,
     ''
   )
+  // the night darkness and light clip stop at the back wall; the ceiling and side walls need them too
+  out = out
+    .replace(
+      'd="M0 0H1920V560H0Z M338 78V298H992V78Z"',
+      'd="M-90 -52.5H2010V560H-90Z M338 78V298H992V78Z"'
+    )
+    .replace(
+      'd="M0 0H1920V560H0Z M338 78H992V298H338Z"',
+      'd="M-90 -52.5H2010V560H-90Z M338 78H992V298H338Z"'
+    )
   for (const [from, to] of PATCHES) out = out.replace(from, to)
   const lit = '<g fill="#E8C778" opacity=".75">'
   return out.replace(lit, cityDetail(markup) + lit)

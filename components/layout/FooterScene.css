@@ -413,67 +413,69 @@
 .fs-spill {
   opacity: var(--fs-vlight);
 }
+/* No :not(.is-paused) here: the scene's own rule pauses every animation (animation-play-state), so these
+   pause and resume in place instead of restarting from 0 on resume. */
 @media (prefers-reduced-motion: no-preference) {
-  .fs-root:not(.is-paused) .fs-entry {
+  .fs-root .fs-entry {
     animation: fs-entry 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 1.25s both;
   }
-  .fs-root:not(.is-paused) .fs-beacon {
+  .fs-root .fs-beacon {
     animation: fs-beacon 2.4s ease-in-out infinite;
   }
-  .fs-root:not(.is-paused) .fs-cloud.c1 {
+  .fs-root .fs-cloud.c1 {
     animation: fs-cloud 70s linear infinite;
   }
-  .fs-root:not(.is-paused) .fs-cloud.c2 {
+  .fs-root .fs-cloud.c2 {
     animation: fs-cloud 95s linear -40s infinite;
   }
-  .fs-root:not(.is-paused) .fs-bird.b1 {
+  .fs-root .fs-bird.b1 {
     animation: fs-bird 34s linear -9s infinite;
   }
-  .fs-root:not(.is-paused) .fs-bird.b2 {
+  .fs-root .fs-bird.b2 {
     animation: fs-bird 44s linear -26s infinite;
   }
-  .fs-root:not(.is-paused) .fs-bird path {
+  .fs-root .fs-bird path {
     animation: fs-flap 0.75s ease-in-out infinite alternate;
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }
-  .fs-root:not(.is-paused) .fs-motes .m {
+  .fs-root .fs-motes .m {
     animation: fs-mote 9s ease-in-out infinite;
   }
-  .fs-root:not(.is-paused) .fs-motes .m1 {
+  .fs-root .fs-motes .m1 {
     animation-duration: 11s;
     animation-delay: -3s;
   }
-  .fs-root:not(.is-paused) .fs-motes .m2 {
+  .fs-root .fs-motes .m2 {
     animation-duration: 13s;
     animation-delay: -6s;
   }
-  .fs-root:not(.is-paused) .fs-motes .m3 {
+  .fs-root .fs-motes .m3 {
     animation-duration: 10s;
     animation-delay: -8s;
   }
-  .fs-root:not(.is-paused) .fs-todo-last {
+  .fs-root .fs-todo-last {
     animation: fs-tick 1.2s ease-out 15s forwards;
   }
-  .fs-root:not(.is-paused) .fs-press {
+  .fs-root .fs-press {
     animation: fs-press 3.4s ease-in-out infinite;
   }
-  .fs-root:not(.is-paused) .fs-press.p1 {
+  .fs-root .fs-press.p1 {
     animation-delay: -0.6s;
   }
-  .fs-root:not(.is-paused) .fs-press.p2 {
+  .fs-root .fs-press.p2 {
     animation-delay: -1.4s;
   }
-  .fs-root:not(.is-paused) .fs-press.p3 {
+  .fs-root .fs-press.p3 {
     animation-delay: -2.1s;
   }
-  .fs-root:not(.is-paused) .fs-press.p4 {
+  .fs-root .fs-press.p4 {
     animation-delay: -0.2s;
   }
-  .fs-root:not(.is-paused) .fs-press.p5 {
+  .fs-root .fs-press.p5 {
     animation-delay: -2.8s;
   }
-  .fs-root:not(.is-paused) .fs-press.p6 {
+  .fs-root .fs-press.p6 {
     animation-delay: -1.1s;
   }
 }
