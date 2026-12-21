@@ -218,7 +218,9 @@ const rectsOf = (markup: string, fill: string) =>
     ...(markup.match(new RegExp(`<g fill="${fill}">([\\s\\S]*?)</g>`))?.[1] ?? '').matchAll(
       /<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)"/g
     ),
-  ].map((m) => ({ x: +m[1], y: +m[2], w: +m[3], h: +m[4] }))
+  ]
+    .map((m) => ({ x: +m[1], y: +m[2], w: +m[3], h: +m[4] }))
+    .filter((b) => b.w > 12 && b.h > 20)
 function cityDetail(markup: string): string {
   const near = rectsOf(markup, '#13172F')
   const far = rectsOf(markup, '#1A1F42')
