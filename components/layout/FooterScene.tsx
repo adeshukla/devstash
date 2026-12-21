@@ -9,12 +9,13 @@ import { patchFooterScene } from './footerSceneArt'
 // 'unsafe-inline' covers its <style>.
 const SRC = '/images/animations/footer-room.svg'
 
-// The room is 1920×560. Narrower screens crop toward the desk rather than
+// The back wall is 1920×560; the view reaches 90 beyond each side and 52.5 above it so the
+// ceiling and both side walls show. Narrower screens crop toward the desk rather than
 // shrinking the whole room; the aspect classes on the frame below must match.
 const VIEWS = [
-  { query: '(min-width: 1024px)', box: '0 0 1920 560' },
-  { query: '(min-width: 640px)', box: '560 0 1360 560' },
-  { query: 'all', box: '1010 0 700 560' }, // phones: the brief's 5:4 mobile frame, on the desk
+  { query: '(min-width: 1024px)', box: '-90 -52.5 2100 612.5' },
+  { query: '(min-width: 640px)', box: '522.5 -52.5 1487.5 612.5' },
+  { query: 'all', box: '977 -52.5 765.6 612.5' }, // phones: the brief's 5:4 mobile frame, on the desk
 ]
 
 function setPlaying(svg: SVGSVGElement | null, play: boolean) {
