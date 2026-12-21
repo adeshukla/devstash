@@ -54,6 +54,9 @@ const nextConfig: NextConfig = {
     return [
       // /tools (gear list) merged into /uses, 2026-12.
       { source: '/tools', destination: '/uses', permanent: true },
+      // These have no index page of their own; the filters live on /blog.
+      { source: '/blog/category', destination: '/blog', permanent: true },
+      { source: '/blog/tag', destination: '/blog', permanent: true },
       // /blog used to filter and paginate with query strings.
       ...[
         { key: 'category', value: '(?<to>[a-z-]+)', destination: '/blog/category/:to' },
