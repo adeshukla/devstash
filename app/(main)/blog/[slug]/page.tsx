@@ -245,22 +245,29 @@ export default async function BlogPostPage({ params }: Props) {
               {post.faqs && post.faqs.length > 0 && (
                 <section
                   aria-labelledby="quick-answers"
-                  className="border-ds-border mt-12 border-t pt-10"
+                  className="border-ds-border bg-ds-surface rounded-card mt-14 border p-6 sm:p-8"
                 >
-                  <h2
-                    id="quick-answers"
-                    className="text-ds-text mb-4 scroll-mt-24 font-sans text-2xl font-semibold"
-                  >
-                    Quick answers
-                  </h2>
-                  {post.faqs.map((faq) => (
-                    <div key={faq.question}>
-                      <h3 className="text-ds-text mt-6 mb-2 font-sans text-lg font-semibold">
-                        {faq.question}
-                      </h3>
-                      <p className="text-ds-muted mb-4 leading-7">{faq.answer}</p>
-                    </div>
-                  ))}
+                  <div className="border-ds-border mb-2 flex items-center justify-between gap-4 border-b pb-4">
+                    <h2
+                      id="quick-answers"
+                      className="text-ds-text scroll-mt-24 font-sans text-xl font-semibold sm:text-2xl"
+                    >
+                      Quick answers
+                    </h2>
+                    <span className="text-ds-muted font-mono text-xs">
+                      {post.faqs.length} questions
+                    </span>
+                  </div>
+                  <div className="divide-ds-border divide-y">
+                    {post.faqs.map((faq) => (
+                      <div key={faq.question} className="py-5 first:pt-4 last:pb-0">
+                        <h3 className="text-ds-text mb-2 font-sans text-lg font-semibold">
+                          {faq.question}
+                        </h3>
+                        <p className="text-ds-muted leading-7">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
                 </section>
               )}
 

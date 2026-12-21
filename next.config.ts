@@ -18,6 +18,9 @@ const labToolSlugs = fs
 const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx'],
 
+  // Reload keeps the scroll position on the same page; a different page still starts at the top.
+  experimental: { scrollRestoration: true },
+
   // `next dev` rejects cross-origin requests to its own assets/HMR socket by
   // default (CSRF hardening) unless the requesting origin is allowlisted here
   // — without this, tunneling localhost through ngrok/similar to test on a

@@ -5,20 +5,21 @@
    with the footer. Light: the same room by day, with a sun, a bright city and
    daylight inside. */
 .fs-root {
+  --fs-floor: #5b4030;
+  --fs-floor2: #6e5040;
+  --fs-plank: #47311f;
+  --fs-rug: #2f3546;
+  --fs-rug2: #4a5470;
+  --fs-day: none;
   --fs-wall: #111726;
   --fs-ceil: var(--color-ds-surface2);
   --fs-ceil2: #0e1320;
   --fs-base: #0e1420;
   --fs-base2: #1b2335;
-  --fs-floor: #161c2a;
-  --fs-floor2: #1f2738;
-  --fs-plank: #0e131d;
   --fs-door-frame: #232a3b;
   --fs-door-in: #080b12;
   --fs-door-in2: #0c1019;
   --fs-win-frame: #1a2132;
-  --fs-rug: #212a3f;
-  --fs-rug2: #36415e;
   --fs-stars: inline;
   --fs-dark: inline;
   --fs-sky1: #11163a;
@@ -47,17 +48,13 @@
   --fs-ceil2: #dfe6f2;
   --fs-base: #d2dae8;
   --fs-base2: #f4f7fc;
-  --fs-floor: #d8b88f;
-  --fs-floor2: #e6cba6;
-  --fs-plank: #bb946a;
   --fs-door-frame: #c8d1e2;
   --fs-door-in: #b9cae8;
   --fs-door-in2: #a9bde0;
   --fs-win-frame: #c3cddf;
-  --fs-rug: #c4d0ea;
-  --fs-rug2: #a9b8da;
   --fs-stars: none;
   --fs-dark: none;
+  --fs-day: inline;
   --fs-sky1: #78c0f4;
   --fs-sky2: #a2d6fa;
   --fs-sky3: #c9e9fb;
@@ -85,17 +82,13 @@
     --fs-ceil2: #dfe6f2;
     --fs-base: #d2dae8;
     --fs-base2: #f4f7fc;
-    --fs-floor: #d8b88f;
-    --fs-floor2: #e6cba6;
-    --fs-plank: #bb946a;
     --fs-door-frame: #c8d1e2;
     --fs-door-in: #b9cae8;
     --fs-door-in2: #a9bde0;
     --fs-win-frame: #c3cddf;
-    --fs-rug: #c4d0ea;
-    --fs-rug2: #a9b8da;
     --fs-stars: none;
     --fs-dark: none;
+    --fs-day: inline;
     --fs-sky1: #78c0f4;
     --fs-sky2: #a2d6fa;
     --fs-sky3: #c9e9fb;
@@ -227,9 +220,15 @@
   fill: var(--fs-car);
 }
 /* night-only: the darkness overlay, city spill, ceiling light and glow */
-[data-theme='light'] .fs-root .fr-ov,
-[data-theme='light'] .fs-root .fr-cg {
+[data-theme='light'] .fs-root .fr-ov {
   display: none;
+}
+[data-theme='light'] .fs-root #frCity stop {
+  stop-color: #fff0b3 !important;
+  stop-opacity: 0.5 !important;
+}
+[data-theme='light'] .fs-root #frCity stop:last-child {
+  stop-opacity: 0 !important;
 }
 [data-theme='light'] .fs-root #frCone stop {
   stop-opacity: 0.025 !important;
@@ -247,9 +246,15 @@
   opacity: 0.06;
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) .fs-root .fr-ov,
-  :root:not([data-theme='dark']) .fs-root .fr-cg {
+  :root:not([data-theme='dark']) .fs-root .fr-ov {
     display: none;
+  }
+  :root:not([data-theme='dark']) .fs-root #frCity stop {
+    stop-color: #fff0b3 !important;
+    stop-opacity: 0.5 !important;
+  }
+  :root:not([data-theme='dark']) .fs-root #frCity stop:last-child {
+    stop-opacity: 0 !important;
   }
   :root:not([data-theme='dark']) .fs-root #frCone stop {
     stop-opacity: 0.025 !important;
@@ -268,27 +273,29 @@
   }
 }
 
-/* Wall art behind the desk lamp. */
+/* Wall to-do note, keyboard, day sky life. */
 .fs-root {
   --fs-art-frame: #222a3d;
   --fs-art-paper: #172033;
   --fs-art-ink: #cfd6e6;
   --fs-art-soft: #2c3850;
   --fs-art-accent: #3b82f6;
-  --fs-art-purple: #8b5cf6;
+  --fs-art-done: #7d89a4;
 }
 [data-theme='light'] .fs-root {
   --fs-art-frame: #ffffff;
-  --fs-art-paper: #f6f8fd;
+  --fs-art-paper: #fffdf3;
   --fs-art-ink: #2a3552;
   --fs-art-soft: #cdd6ea;
+  --fs-art-done: #8c96ad;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) .fs-root {
     --fs-art-frame: #ffffff;
-    --fs-art-paper: #f6f8fd;
+    --fs-art-paper: #fffdf3;
     --fs-art-ink: #2a3552;
     --fs-art-soft: #cdd6ea;
+    --fs-art-done: #8c96ad;
   }
 }
 .fs-art-frame {
@@ -297,24 +304,167 @@
 .fs-art-paper {
   fill: var(--fs-art-paper);
 }
+.fs-art-title,
 .fs-art-ink {
   fill: var(--fs-art-ink);
+}
+.fs-art-done {
+  fill: var(--fs-art-done);
 }
 .fs-art-soft {
   fill: var(--fs-art-soft);
 }
-.fs-art-accent {
-  fill: var(--fs-art-accent);
-  opacity: 0.85;
+.fs-art-pin {
+  fill: #ef4444;
 }
-.fs-art-purple {
-  fill: var(--fs-art-purple);
+.fs-art-box {
+  fill: none;
+  stroke: var(--fs-art-ink);
+  stroke-width: 0.8;
+  opacity: 0.7;
 }
-.fs-art-mark {
+.fs-art-tick {
   stroke: var(--fs-art-accent);
 }
-.fs-art-frame {
-  filter: none;
+.fs-art-strike {
+  fill: var(--fs-art-done);
+}
+.fs-todo-last {
+  stroke-dasharray: 8;
+  stroke-dashoffset: 8;
+}
+/* keys */
+.fs-k {
+  fill: #2b3547;
+}
+.fs-k-accent {
+  fill: #3b82f6;
+}
+.fs-k-purple {
+  fill: #8b5cf6;
+}
+.fs-press {
+  fill: #60a5fa;
+  opacity: 0;
+}
+/* day sky */
+.fs-day {
+  display: var(--fs-day);
+}
+.fs-cloud ellipse {
+  fill: #fff;
+  opacity: 0.88;
+}
+.fs-bird path {
+  stroke: #3d4f78;
+}
+.fs-motes .m {
+  fill: #fff6cf;
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fs-root:not(.is-paused) .fs-cloud.c1 {
+    animation: fs-cloud 70s linear infinite;
+  }
+  .fs-root:not(.is-paused) .fs-cloud.c2 {
+    animation: fs-cloud 95s linear -40s infinite;
+  }
+  .fs-root:not(.is-paused) .fs-bird.b1 {
+    animation: fs-bird 26s linear -6s infinite;
+  }
+  .fs-root:not(.is-paused) .fs-bird.b2 {
+    animation: fs-bird 32s linear -18s infinite;
+  }
+  .fs-root:not(.is-paused) .fs-motes .m {
+    animation: fs-mote 9s ease-in-out infinite;
+  }
+  .fs-root:not(.is-paused) .fs-motes .m1 {
+    animation-duration: 11s;
+    animation-delay: -3s;
+  }
+  .fs-root:not(.is-paused) .fs-motes .m2 {
+    animation-duration: 13s;
+    animation-delay: -6s;
+  }
+  .fs-root:not(.is-paused) .fs-motes .m3 {
+    animation-duration: 10s;
+    animation-delay: -8s;
+  }
+  .fs-root:not(.is-paused) .fs-todo-last {
+    animation: fs-tick 1.2s ease-out 15s forwards;
+  }
+  .fs-root:not(.is-paused) .fs-press {
+    animation: fs-press 3.4s ease-in-out infinite;
+  }
+  .fs-root:not(.is-paused) .fs-press.p1 {
+    animation-delay: -0.6s;
+  }
+  .fs-root:not(.is-paused) .fs-press.p2 {
+    animation-delay: -1.4s;
+  }
+  .fs-root:not(.is-paused) .fs-press.p3 {
+    animation-delay: -2.1s;
+  }
+  .fs-root:not(.is-paused) .fs-press.p4 {
+    animation-delay: -0.2s;
+  }
+  .fs-root:not(.is-paused) .fs-press.p5 {
+    animation-delay: -2.8s;
+  }
+  .fs-root:not(.is-paused) .fs-press.p6 {
+    animation-delay: -1.1s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-todo-last {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fs-cloud {
+  from {
+    transform: translateX(300px);
+  }
+  to {
+    transform: translateX(1100px);
+  }
+}
+@keyframes fs-bird {
+  from {
+    transform: translate(340px, 150px);
+  }
+  50% {
+    transform: translate(700px, 128px);
+  }
+  to {
+    transform: translate(1010px, 160px);
+  }
+}
+@keyframes fs-mote {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(10px, -16px);
+    opacity: 0.85;
+  }
+}
+@keyframes fs-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fs-press {
+  0%,
+  82%,
+  100% {
+    opacity: 0;
+  }
+  86%,
+  92% {
+    opacity: 0.95;
+  }
 }
 
 /* The room dissolves into the footer above it and fades its far edges, so it reads as

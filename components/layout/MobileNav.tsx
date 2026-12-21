@@ -141,13 +141,16 @@ export function MobileNav({ items }: MobileNavProps) {
       })
       return () => cancelAnimationFrame(raf)
     } else {
+      const wasOpen = dialog.open
       dialog.close()
       document.body.style.position = ''
       document.body.style.top = ''
       document.body.style.left = ''
       document.body.style.right = ''
       document.body.style.overflow = ''
-      window.scrollTo(0, scrollYRef.current)
+      // Only when the menu really was open: on first mount this ran scrollTo(0, 0) and threw away the
+      // position the browser had just restored after a reload.
+      if (wasOpen) window.scrollTo(0, scrollYRef.current)
       html.style.scrollBehavior = prevScrollBehavior
     }
     return () => {

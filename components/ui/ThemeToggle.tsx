@@ -71,16 +71,26 @@ export function ThemeToggle({ className }: { className?: string }) {
     root.setAttribute('data-theme-switching', '')
     const done = () => root.removeAttribute('data-theme-switching')
     // Ink wipe: the new theme grows as a circle from the button. Feature-detected, and
-    // skipped (instant switch) under reduced motion, and inside the phone menu: that
-    // menu is a <dialog> in the top layer, so a page-wide wipe ran across the open
-    // panel and the dimmed page behind it at different times.
+    // skipped (instant switch) under reduced motion. Inside the phone menu, which is a
+    // <dialog> in the top layer, a circle ran across the open panel and the dimmed page
+    // behind it at different times, so there the whole screen cross-fades instead.
     if (
       !document.startViewTransition ||
-      e.currentTarget.closest('dialog') ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       apply()
       requestAnimationFrame(() => requestAnimationFrame(done))
+      return
+    }
+    if (e.currentTarget.closest('dialog')) {
+      const fade = document.startViewTransition(apply)
+      fade.ready.then(() =>
+        root.animate(
+          { opacity: [0, 1] },
+          { duration: 280, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' }
+        )
+      )
+      fade.finished.then(done, done)
       return
     }
     const box = e.currentTarget.getBoundingClientRect()

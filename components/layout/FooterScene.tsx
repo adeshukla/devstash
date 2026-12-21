@@ -2,30 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 import './FooterScene.css'
+import { patchFooterScene } from './footerSceneArt'
 
 // Built by scripts/footer-room/build.mjs: one inline-able <svg>, CSS scoped under
 // .fs-root, starting paused (.is-paused). Same-origin, so CSP's style-src
 // 'unsafe-inline' covers its <style>.
 const SRC = '/images/animations/footer-room.svg'
-// Wall decoration for the stretch of bare wall behind the desk lamp: a framed layout
-// sketch lit by the lamp, and a small framed DevStash mark left of the lamp pole. Drawn
-// into the scene just above the wall rect, so the lamp, desk and character stay in front.
-// Colours come from FooterScene.css (.fs-art-*) so both themes work.
-const WALL_RECT = '<rect x="0" y="0" width="1920" height="476" fill="#3A3441"/>'
-const WALL_ART = `<g class="fs-art">
-<rect class="fs-art-frame" x="1146" y="198" width="96" height="104" rx="3"/>
-<rect class="fs-art-paper" x="1152" y="204" width="84" height="92" rx="1.5"/>
-<rect class="fs-art-ink" x="1160" y="214" width="46" height="5" rx="2.5"/>
-<rect class="fs-art-soft" x="1160" y="225" width="64" height="3" rx="1.5"/>
-<rect class="fs-art-soft" x="1160" y="232" width="52" height="3" rx="1.5"/>
-<rect class="fs-art-accent" x="1160" y="246" width="30" height="40" rx="3"/>
-<rect class="fs-art-soft" x="1196" y="246" width="28" height="18" rx="3"/>
-<rect class="fs-art-soft" x="1196" y="268" width="28" height="18" rx="3"/>
-<rect class="fs-art-frame" x="1026" y="150" width="58" height="58" rx="3"/>
-<rect class="fs-art-paper" x="1031" y="155" width="48" height="48" rx="1.5"/>
-<path class="fs-art-mark" d="M1042 168 L1054 179 L1042 190" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect class="fs-art-purple" x="1058" y="186" width="14" height="4" rx="2"/>
-</g>`
 
 // The room is 1920×560. Narrower screens crop toward the desk rather than
 // shrinking the whole room; the aspect classes on the frame below must match.
@@ -86,7 +68,7 @@ export function FooterScene({ bleed = false }: { bleed?: boolean }) {
         try {
           const markup = await fetch(SRC).then((r) => (r.ok ? r.text() : Promise.reject()))
           if (cancelled) return
-          el.innerHTML = markup.replace(WALL_RECT, WALL_RECT + WALL_ART)
+          el.innerHTML = patchFooterScene(markup)
           const svg = el.querySelector('svg')
           if (!svg) return
           svgRef.current = svg
