@@ -114,7 +114,7 @@ const WINDOW_DEPTH = `<g class="fs-wdepth" aria-hidden="true" style="clip-path:u
 const DOOR_FRAME_TOP = '<rect x="44" y="66" width="170" height="12" fill="#4E4757"/>'
 const DOOR_LEAF = `<polygon points="54,78 80,92 80,460 54,476" style="fill:color-mix(in srgb,var(--fs-wall) 52%,#6f6879)"/><polygon points="54,78 80,92 80,460 54,476" fill="#000" opacity=".16"/><circle cx="76" cy="286" r="2" fill="#D9C58B"/>
 <polygon class="fs-spill" points="56,476 202,476 330,560 -80,560" fill="url(#frSpill)"/>
-<defs><linearGradient id="frSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".22"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></linearGradient><clipPath id="frDoorClip"><rect x="56" y="-700" width="2100" height="1400"/></clipPath></defs>`
+<defs><linearGradient id="frSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".22"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></linearGradient><clipPath id="frDoorClip"><rect x="84" y="-700" width="2100" height="1400"/></clipPath></defs>`
 
 const SIDE_ART = `<g class="fs-sideart" aria-hidden="true">${sidePicture('R', vinyl)}${sidePicture('L', landscape)}</g>`
 
@@ -259,10 +259,14 @@ function fixCars(markup: string): string {
 // He steps out of the hallway: clip him to the doorway's left jamb and let him grow in from depth.
 function wrapWalker(markup: string): string {
   const open = '<g class="g-wRoot">'
-  const start = markup.indexOf(open)
-  if (start < 0) return markup
+  const rootAt = markup.indexOf(open)
+  if (rootAt < 0) return markup
+  // his floor shadow is a sibling just before him; it must arrive with him, not wait at the door
+  const shadow = '<g class="g-wShadow">'
+  const shadowAt = markup.lastIndexOf(shadow, rootAt)
+  const start = shadowAt >= 0 && rootAt - shadowAt < 200 ? shadowAt : rootAt
   const re = /<g[\s>]|<\/g>/g
-  re.lastIndex = start
+  re.lastIndex = rootAt
   let depth = 0
   for (let m = re.exec(markup); m; m = re.exec(markup)) {
     depth += m[0] === '</g>' ? -1 : 1
