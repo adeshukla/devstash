@@ -568,3 +568,20 @@
       color-mix(in srgb, var(--color-ds-surface) 55%, transparent)
     );
 }
+
+/* colour: cars and the metro were all one grey-blue */
+.fs-root rect.fs-c1 {
+  fill: #d9485f;
+}
+.fs-root rect.fs-c2 {
+  fill: #e9a23b;
+}
+.fs-root rect.fs-c3 {
+  fill: #2fb5a6;
+}
+.fs-root rect.fs-c4 {
+  fill: #4a7be0;
+}
+.fs-root rect[fill='#262C55'] {
+  fill: #6a4fd0;
+}

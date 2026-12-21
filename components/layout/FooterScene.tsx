@@ -18,6 +18,16 @@ const VIEWS = [
   { query: 'all', box: '977 -52.5 765.6 612.5' }, // phones: the brief's 5:4 mobile frame, on the desk
 ]
 
+/** Point the wall clock at the visitor's own local time (hands only; the red second hand just sweeps). */
+function setClock(svg: SVGSVGElement) {
+  const d = new Date()
+  const m = d.getMinutes()
+  svg
+    .querySelector('.fs-hh')
+    ?.setAttribute('transform', `rotate(${((d.getHours() % 12) + m / 60) * 30})`)
+  svg.querySelector('.fs-mh')?.setAttribute('transform', `rotate(${m * 6})`)
+}
+
 function setPlaying(svg: SVGSVGElement | null, play: boolean) {
   svg?.classList.toggle('is-paused', !play)
 }
@@ -47,6 +57,7 @@ export function FooterScene({ bleed = false }: { bleed?: boolean }) {
     const el = host.current
     if (!el) return
     let cancelled = false
+    let clock = 0
     const queries = VIEWS.map((v) => window.matchMedia(v.query))
     const fit = () => {
       const view = VIEWS[queries.findIndex((q) => q.matches)]
@@ -73,6 +84,8 @@ export function FooterScene({ bleed = false }: { bleed?: boolean }) {
           const svg = el.querySelector('svg')
           if (!svg) return
           svgRef.current = svg
+          setClock(svg)
+          clock = window.setInterval(() => setClock(svg), 30_000)
           fit()
           setReady(true)
           // Reduced motion: the scene's CSS collapses every animation to its end frame.
@@ -99,6 +112,7 @@ export function FooterScene({ bleed = false }: { bleed?: boolean }) {
 
     return () => {
       cancelled = true
+      window.clearInterval(clock)
       near.disconnect()
       onScreen.disconnect()
       queries.forEach((q) => q.removeEventListener('change', fit))
