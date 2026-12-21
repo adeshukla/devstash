@@ -362,41 +362,63 @@
   fill: #fff6cf;
   opacity: 0.7;
 }
-/* entrance: the door leaf is open by default (finished frame); the intro swings it shut->open */
-.fs-leaf {
-  transform-box: fill-box;
-  transform-origin: 0 50%;
-  transform: scaleX(0.1);
+/* entrance: he grows in from the depth of the dark hallway as he steps out (clip + wrapper in footerSceneArt.ts) */
+.fs-entry {
+  transform-box: view-box;
+  transform-origin: 130px 470px;
 }
-@keyframes fs-leaf {
-  0%,
-  2% {
-    transform: scaleX(1);
-  }
-  6%,
-  100% {
-    transform: scaleX(0.1);
-  }
-}
-/* he is not in the frame until he is in the doorway (hip x 75 -> 105) */
-@keyframes fs-enter {
-  0%,
-  6.75% {
+@keyframes fs-entry {
+  from {
     opacity: 0;
+    transform: scale(0.8);
   }
-  7.4%,
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fs-beacon {
+  0%,
   100% {
+    opacity: 0.2;
+  }
+  50% {
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .fs-root:not(.is-paused) .fs-leaf {
-    animation: fs-leaf 20.5s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+/* vehicle lights are a night thing: off in the light theme */
+.fs-root {
+  --fs-vlight: 1;
+  --fs-mwin: 0.5;
+}
+[data-theme='light'] .fs-root {
+  --fs-vlight: 0;
+  --fs-mwin: 0.2;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .fs-root {
+    --fs-vlight: 0;
+    --fs-mwin: 0.2;
   }
-  .fs-root:not(.is-paused) .g-wRoot {
-    animation:
-      g-wRoot 20.5s linear both,
-      fs-enter 20.5s linear both;
+}
+.fs-root .fr-laneR circle,
+.fs-root .fr-laneL circle,
+.fs-root .fr-laneR rect[fill='#FFF1C2'],
+.fs-root .fr-laneL rect[fill='#FFF1C2'] {
+  opacity: var(--fs-vlight);
+}
+.fs-root .fr-metro rect[fill='#CFE0FF'] {
+  opacity: var(--fs-mwin);
+}
+.fs-spill {
+  opacity: var(--fs-vlight);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fs-root:not(.is-paused) .fs-entry {
+    animation: fs-entry 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 1.25s both;
+  }
+  .fs-root:not(.is-paused) .fs-beacon {
+    animation: fs-beacon 2.4s ease-in-out infinite;
   }
   .fs-root:not(.is-paused) .fs-cloud.c1 {
     animation: fs-cloud 70s linear infinite;
@@ -405,13 +427,13 @@
     animation: fs-cloud 95s linear -40s infinite;
   }
   .fs-root:not(.is-paused) .fs-bird.b1 {
-    animation: fs-bird 15s linear -4s infinite;
+    animation: fs-bird 34s linear -9s infinite;
   }
   .fs-root:not(.is-paused) .fs-bird.b2 {
-    animation: fs-bird 19s linear -11s infinite;
+    animation: fs-bird 44s linear -26s infinite;
   }
   .fs-root:not(.is-paused) .fs-bird path {
-    animation: fs-flap 0.5s ease-in-out infinite alternate;
+    animation: fs-flap 0.75s ease-in-out infinite alternate;
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }

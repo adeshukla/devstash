@@ -50,16 +50,28 @@ function sidePicture(
 ${glyph(p)}
 <polygon points="${wallQuad(side, u0, u1, v0, v1)}" fill="#000" opacity=".2"/>`
 }
-const prompt = (p: (a: number, b: number) => string) =>
-  `<polyline points="${p(0.2, 0.3)} ${p(0.46, 0.5)} ${p(0.2, 0.7)}" fill="none" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="${p(0.55, 0.72)} ${p(0.82, 0.72)}" fill="none" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round"/>`
-const bars = (p: (a: number, b: number) => string) =>
-  [0.14, 0.4, 0.66]
-    .map((a, i) => {
-      const top = [0.55, 0.3, 0.42][i]
-      return `<polygon points="${p(a, top)} ${p(a + 0.2, top)} ${p(a + 0.2, 0.8)} ${p(a, 0.8)}" fill="${['#3B82F6', '#8B5CF6', '#3B82F6'][i]}"/>`
-    })
-    .join('')
+const ring = (p: (a: number, b: number) => string, cx: number, cy: number, r: number) =>
+  Array.from({ length: 28 }, (_, i) => {
+    const t = (i / 28) * Math.PI * 2
+    return p(cx + r * Math.cos(t), cy + r * Math.sin(t))
+  }).join(' ')
+// Dusk landscape print: sun, two ridges, a strip of lake.
+const landscape = (
+  p: (a: number, b: number) => string
+) => `<polygon points="${p(0, 0)} ${p(1, 0)} ${p(1, 1)} ${p(0, 1)}" fill="#F3D7A6"/>
+<polygon points="${ring(p, 0.68, 0.3, 0.1)}" fill="#E8704F"/>
+<polygon points="${p(0, 0.72)} ${p(0.28, 0.34)} ${p(0.52, 0.66)} ${p(0.72, 0.44)} ${p(1, 0.72)} ${p(1, 0.8)} ${p(0, 0.8)}" fill="#7C86B8"/>
+<polygon points="${p(0, 0.86)} ${p(0.2, 0.6)} ${p(0.42, 0.8)} ${p(0.62, 0.58)} ${p(1, 0.9)} ${p(1, 1)} ${p(0, 1)}" fill="#3B4577"/>
+<polygon points="${p(0, 0.86)} ${p(1, 0.9)} ${p(1, 1)} ${p(0, 1)}" fill="#5B6AA6" opacity=".55"/>`
+// A record in its sleeve: black disc, grooves, amber label.
+const vinyl = (
+  p: (a: number, b: number) => string
+) => `<polygon points="${p(0, 0)} ${p(1, 0)} ${p(1, 1)} ${p(0, 1)}" fill="#2B2F45"/>
+<polygon points="${ring(p, 0.5, 0.5, 0.44)}" fill="#0B0D14"/>
+<polygon points="${ring(p, 0.5, 0.5, 0.33)}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".8"/>
+<polygon points="${ring(p, 0.5, 0.5, 0.25)}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".8"/>
+<polygon points="${ring(p, 0.5, 0.5, 0.15)}" fill="#F59E0B"/>
+<polygon points="${ring(p, 0.5, 0.5, 0.03)}" fill="#2B2F45"/>`
 
 // ── Floor: boards run toward the back wall, so their edges converge on the vanishing point ──
 const VP = { x: 960, y: 300 }
@@ -100,9 +112,11 @@ const WINDOW_DEPTH = `<g class="fs-wdepth" aria-hidden="true" style="clip-path:u
 
 // ── Entrance: a door leaf that swings open before he steps out of the dark hallway ──
 const DOOR_FRAME_TOP = '<rect x="44" y="66" width="170" height="12" fill="#4E4757"/>'
-const DOOR_LEAF = `<g class="fs-leaf"><rect x="54" y="78" width="150" height="398" style="fill:color-mix(in srgb,var(--fs-wall) 58%,#8b8296)"/><rect x="68" y="96" width="122" height="150" rx="3" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><rect x="68" y="266" width="122" height="150" rx="3" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><circle cx="188" cy="290" r="5" fill="#D9C58B"/></g>`
+const DOOR_LEAF = `<polygon points="54,78 80,92 80,460 54,476" style="fill:color-mix(in srgb,var(--fs-wall) 52%,#6f6879)"/><polygon points="54,78 80,92 80,460 54,476" fill="#000" opacity=".16"/><circle cx="76" cy="286" r="2" fill="#D9C58B"/>
+<polygon class="fs-spill" points="56,476 202,476 330,560 -80,560" fill="url(#frSpill)"/>
+<defs><linearGradient id="frSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".22"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></linearGradient><clipPath id="frDoorClip"><rect x="56" y="-700" width="2100" height="1400"/></clipPath></defs>`
 
-const SIDE_ART = `<g class="fs-sideart" aria-hidden="true">${sidePicture('R', prompt)}${sidePicture('L', bars)}</g>`
+const SIDE_ART = `<g class="fs-sideart" aria-hidden="true">${sidePicture('R', vinyl)}${sidePicture('L', landscape)}</g>`
 
 const FLOOR_ROW = '<rect x="0" y="526" width="1920" height="1.2" fill="#47311F"/>'
 
@@ -198,12 +212,75 @@ const PATCHES: Array<[string, string]> = [
   ],
 ]
 
+// ── City detail: window grids, roofs, antennas, a water tank, edge light ──────────────
+const rectsOf = (markup: string, fill: string) =>
+  [
+    ...(markup.match(new RegExp(`<g fill="${fill}">([\\s\\S]*?)</g>`))?.[1] ?? '').matchAll(
+      /<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)"/g
+    ),
+  ].map((m) => ({ x: +m[1], y: +m[2], w: +m[3], h: +m[4] }))
+function cityDetail(markup: string): string {
+  const near = rectsOf(markup, '#13172F')
+  const far = rectsOf(markup, '#1A1F42')
+  const dark = 'color-mix(in srgb,var(--fs-bld-b) 62%,#000)'
+  const glass = 'color-mix(in srgb,var(--fs-bld-b) 78%,#fff)'
+  let out = `<g class="fs-citydetail" aria-hidden="true"><defs><pattern id="frWinGrid" width="9" height="11" patternUnits="userSpaceOnUse"><rect x="2.5" y="3" width="3.6" height="4.6" fill="${glass}" opacity=".42"/></pattern>
+<pattern id="frWinGridFar" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="color-mix(in srgb,var(--fs-bld-a) 80%,#fff)" opacity=".3"/></pattern></defs>`
+  for (const b of far) {
+    out += `<rect x="${b.x + 3}" y="${b.y + 6}" width="${b.w - 6}" height="${b.h - 10}" fill="url(#frWinGridFar)"/>`
+    if (b.w % 3 === 0)
+      out += `<rect x="${b.x + b.w / 2}" y="${b.y - 9}" width="1" height="9" fill="color-mix(in srgb,var(--fs-bld-a) 75%,#000)"/>`
+  }
+  near.forEach((b, i) => {
+    out += `<rect x="${b.x + 4}" y="${b.y + 8}" width="${b.w - 8}" height="${b.h - 14}" fill="url(#frWinGrid)"/>`
+    out += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="2.5" fill="#fff" opacity=".12"/><rect x="${b.x}" y="${b.y}" width="1.5" height="${b.h}" fill="#fff" opacity=".1"/><rect x="${b.x + b.w - 2}" y="${b.y}" width="2" height="${b.h}" fill="#000" opacity=".14"/>`
+    const cx = b.x + b.w / 2
+    if (i % 3 === 0) {
+      out += `<rect x="${cx}" y="${b.y - 16}" width="1.2" height="16" fill="${dark}"/><rect x="${cx - 4}" y="${b.y - 10}" width="9" height="1" fill="${dark}"/><circle class="fs-beacon" cx="${cx + 0.6}" cy="${b.y - 16}" r="1.4" fill="#FF5A5A"/>`
+    } else if (i % 3 === 1) {
+      out += `<rect x="${b.x + 6}" y="${b.y - 9}" width="12" height="9" rx="1" fill="${dark}"/><polygon points="${b.x + 5},${b.y - 9} ${b.x + 12},${b.y - 14} ${b.x + 19},${b.y - 9}" fill="${dark}"/><rect x="${b.x + 8}" y="${b.y - 1}" width="1.2" height="1" fill="${dark}"/>`
+    } else {
+      out += `<rect x="${b.x + 5}" y="${b.y - 5}" width="9" height="5" fill="${dark}"/><rect x="${b.x + b.w - 15}" y="${b.y - 4}" width="8" height="4" fill="${dark}"/>`
+    }
+  })
+  return out + '</g>'
+}
+
+// Cars: headlights (cream, with a beam ahead) and tail lights are a night thing only (see CSS).
+function fixCars(markup: string): string {
+  // the left-moving lane had a red streak trailing it; give it a forward beam like the other lane
+  return markup.replace(
+    /(<rect x="(\d+)" y="281" width="24" height="6"[^>]*\/>)<rect x="\d+" y="283" width="22" height="1\.6" rx="\.8" fill="#FF5A5A" opacity="\.45"\/>/g,
+    (_m, car, x) =>
+      `${car}<rect x="${+x - 22}" y="283" width="22" height="1.6" rx=".8" fill="#FFF1C2" opacity=".45"/>`
+  )
+}
+
+// He steps out of the hallway: clip him to the doorway's left jamb and let him grow in from depth.
+function wrapWalker(markup: string): string {
+  const open = '<g class="g-wRoot">'
+  const start = markup.indexOf(open)
+  if (start < 0) return markup
+  const re = /<g[\s>]|<\/g>/g
+  re.lastIndex = start
+  let depth = 0
+  for (let m = re.exec(markup); m; m = re.exec(markup)) {
+    depth += m[0] === '</g>' ? -1 : 1
+    if (depth === 0) {
+      const end = m.index + 4
+      return `${markup.slice(0, start)}<g clip-path="url(#frDoorClip)"><g class="fs-entry">${markup.slice(start, end)}</g></g>${markup.slice(end)}`
+    }
+  }
+  return markup
+}
+
 export function patchFooterScene(markup: string): string {
   // the old stagger seams were vertical ticks; the converging boards replace them
-  let out = markup.replace(
+  let out = wrapWalker(fixCars(markup)).replace(
     /<rect x="\d+" y="(?:478|500|527)" width="1\.2" height="\d+" fill="#47311F"\/>/g,
     ''
   )
   for (const [from, to] of PATCHES) out = out.replace(from, to)
-  return out
+  const lit = '<g fill="#E8C778" opacity=".75">'
+  return out.replace(lit, cityDetail(markup) + lit)
 }
