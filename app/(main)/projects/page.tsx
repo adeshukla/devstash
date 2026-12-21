@@ -7,6 +7,8 @@ import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { buildOgImageUrl } from '@/lib/seo/ogImage'
 import { Breadcrumb } from '@/components/layout'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { buildItemListSchema } from '@/lib/schema/builders'
 import { getAllProjects } from '@/lib/markdown/projects'
 import { ProjectsExplorer, type ExplorerProject } from '@/components/sections/ProjectsExplorer'
 import { hasRealImage } from '@/components/sections/ProjectsGrid'
@@ -111,6 +113,11 @@ export default async function ProjectsPage() {
 
   return (
     <div>
+      <JsonLd
+        data={buildItemListSchema(
+          allProjects.map((p) => ({ name: p.title, url: `/projects/${p.slug}` }))
+        )}
+      />
       {/* ── Page header ── */}
       {/* Breadcrumb handles its own buildBreadcrumbSchema JsonLd internally */}
       <section className="border-ds-border border-b py-16">

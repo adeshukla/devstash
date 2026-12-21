@@ -1,6 +1,6 @@
 // app/(main)/blog/[slug]/page.tsx
 import { LabFaq } from '@/components/lab/LabFaq'
-import { H1_HEADLINE } from '@/lib/utils/typography'
+import { H1_BLOG } from '@/lib/utils/typography'
 import { notFound } from 'next/navigation'
 import { type Metadata } from 'next'
 import Image from 'next/image'
@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: Props) {
               </MountReveal>
 
               {/* No reveal on the h1: it is the LCP element. */}
-              <h1 className={`${H1_HEADLINE} mb-4`}>{post.title}</h1>
+              <h1 className={`${H1_BLOG} mb-4`}>{post.title}</h1>
 
               <MountReveal delay={120}>
                 <p className="text-ds-muted mb-6 text-lg leading-relaxed">{post.description}</p>

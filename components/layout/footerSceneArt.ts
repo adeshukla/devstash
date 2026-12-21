@@ -4,6 +4,21 @@
 // character, desk and screens are never touched. Colours come from FooterScene.css.
 
 const WALL_RECT = '<rect x="0" y="0" width="1920" height="476" fill="#3A3441"/>'
+const CEIL_EDGE = '<rect x="0" y="16" width="1920" height="2" fill="#221F27"/>'
+// Box-room depth: the ceiling and both side walls recede toward a vanishing point at the centre,
+// so the scene reads as a room you look into, not a flat wall. Black and white overlays keep
+// it theme-neutral (the wall colours underneath come from FooterScene.css).
+const ROOM_DEPTH = `<g class="fs-depth" aria-hidden="true">
+<defs><linearGradient id="frCeilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<linearGradient id="frSideL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+<linearGradient id="frSideR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
+<polygon points="0,18 1920,18 1848,92 72,92" fill="url(#frCeilG)"/>
+<polygon points="0,18 72,92 72,440 0,462" fill="url(#frSideL)"/>
+<polygon points="1920,18 1848,92 1848,440 1920,462" fill="url(#frSideR)"/>
+<path d="M72 92H1848M72 92L0 18M1848 92L1920 18M72 440L0 462M1848 440L1920 462M72 92V440M1848 92V440" stroke="#fff" stroke-opacity=".16" stroke-width="1.2" fill="none"/>
+<path d="M300 18L335 92M600 18L615 92M900 18L898 92M1200 18L1208 92M1500 18L1485 92M1760 18L1725 92" stroke="#fff" stroke-opacity=".06" stroke-width="2" fill="none"/>
+</g>`
+
 const SKY_LAST = '<rect x="338" y="218" width="654" height="80" fill="#1E244D"/>'
 const KEY_STRIP = '<rect x="1262" y="326" width="116" height="1" fill="#2A3649"/>'
 const MAT_LOGO =
@@ -80,6 +95,7 @@ function keys(): string {
 
 const PATCHES: Array<[string, string]> = [
   [WALL_RECT, WALL_RECT + TODO + MOTES],
+  [CEIL_EDGE, CEIL_EDGE + ROOM_DEPTH],
   [SKY_LAST, SKY_LAST + DAY_SKY],
   [MAT_LOGO, ''],
   [KEY_STRIP, keys()],

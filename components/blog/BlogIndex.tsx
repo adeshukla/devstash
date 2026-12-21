@@ -1,6 +1,10 @@
 import { H1_DISPLAY } from '@/lib/utils/typography'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { buildBreadcrumbSchema, buildWebSiteSchema } from '@/lib/schema/builders'
+import {
+  buildBreadcrumbSchema,
+  buildItemListSchema,
+  buildWebSiteSchema,
+} from '@/lib/schema/builders'
 import { Breadcrumb } from '@/components/layout'
 import { Icon } from '@/components/icons/Icon'
 import { Pagination } from '@/components/ui/Pagination'
@@ -36,6 +40,11 @@ export function BlogIndex({ page }: { page: number }) {
     <>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd data={buildWebSiteSchema()} />
+      <JsonLd
+        data={buildItemListSchema(
+          paged.map((post) => ({ name: post.title, url: `/blog/${post.slug}` }))
+        )}
+      />
 
       {/* ── Header — same bordered-section rhythm as every other page header
           (Tools, Resources, Lab): border-b py-16, mx-auto px-6. The facts
