@@ -25,6 +25,87 @@ const ROOM_DEPTH = `<g class="fs-depth" aria-hidden="true">
 <g fill="#2B2731"><rect x="249" y="-46" width="2" height="64"/><rect x="639" y="-46" width="2" height="64"/><rect x="1039" y="-46" width="2" height="64"/><ellipse cx="250" cy="-46" rx="9" ry="2.5"/><ellipse cx="640" cy="-46" rx="9" ry="2.5"/><ellipse cx="1040" cy="-46" rx="9" ry="2.5"/></g>
 </g>`
 
+// ── Side-wall pictures, drawn in the wall's own perspective ───────────────────────────
+// u: 0 at the back-wall corner → 1 at the edge of the view; v: 0 ceiling → 1 floor.
+const wallPt = (side: 'L' | 'R', u: number, v: number) => {
+  const x = side === 'L' ? -90 * u : 1920 + 90 * u
+  const top = -52.5 * u
+  const bot = 476 + 84 * u
+  return `${x.toFixed(1)},${(top + v * (bot - top)).toFixed(1)}`
+}
+const wallQuad = (side: 'L' | 'R', u0: number, u1: number, v0: number, v1: number) =>
+  [wallPt(side, u0, v0), wallPt(side, u1, v0), wallPt(side, u1, v1), wallPt(side, u0, v1)].join(' ')
+/** A framed picture on a side wall; `glyph` gets a function mapping a 0..1 square onto the picture. */
+function sidePicture(
+  side: 'L' | 'R',
+  glyph: (p: (a: number, b: number) => string) => string
+): string {
+  const [u0, u1, v0, v1] = [0.1, 0.42, 0.26, 0.6]
+  const iu = (u1 - u0) * 0.1
+  const iv = (v1 - v0) * 0.1
+  const p = (a: number, b: number) =>
+    wallPt(side, u0 + iu + a * (u1 - u0 - 2 * iu), v0 + iv + b * (v1 - v0 - 2 * iv))
+  return `<polygon points="${wallQuad(side, u0, u1, v0, v1)}" fill="#2B2731"/>
+<polygon points="${wallQuad(side, u0 + iu, u1 - iu, v0 + iv, v1 - iv)}" fill="#E8EAF2" opacity=".92"/>
+${glyph(p)}
+<polygon points="${wallQuad(side, u0, u1, v0, v1)}" fill="#000" opacity=".2"/>`
+}
+const prompt = (p: (a: number, b: number) => string) =>
+  `<polyline points="${p(0.2, 0.3)} ${p(0.46, 0.5)} ${p(0.2, 0.7)}" fill="none" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="${p(0.55, 0.72)} ${p(0.82, 0.72)}" fill="none" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round"/>`
+const bars = (p: (a: number, b: number) => string) =>
+  [0.14, 0.4, 0.66]
+    .map((a, i) => {
+      const top = [0.55, 0.3, 0.42][i]
+      return `<polygon points="${p(a, top)} ${p(a + 0.2, top)} ${p(a + 0.2, 0.8)} ${p(a, 0.8)}" fill="${['#3B82F6', '#8B5CF6', '#3B82F6'][i]}"/>`
+    })
+    .join('')
+
+// ── Floor: boards run toward the back wall, so their edges converge on the vanishing point ──
+const VP = { x: 960, y: 300 }
+const floorLine = (xb: number) => {
+  const xf = VP.x + ((xb - VP.x) * (560 - VP.y)) / (476 - VP.y)
+  return `M${xb} 476L${xf.toFixed(0)} 560`
+}
+const FLOOR_XS = Array.from({ length: 21 }, (_, i) => -240 + i * 120)
+const FLOOR_BOARDS = `<g class="fs-floor" aria-hidden="true"><defs><clipPath id="frFloorClip"><rect x="-90" y="476" width="2100" height="84"/></clipPath>
+<linearGradient id="frFloorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
+<g clip-path="url(#frFloorClip)"><rect x="-90" y="476" width="2100" height="84" fill="url(#frFloorG)"/>
+<path d="${FLOOR_XS.map(floorLine).join('')}" stroke="#2A1B10" stroke-opacity=".45" stroke-width="1.3" fill="none"/>
+<path d="M-90 499H2010M-90 526H2010" stroke="#2A1B10" stroke-opacity=".0" fill="none"/>
+${FLOOR_XS.slice(0, -1)
+  .map((xb, i) => {
+    // one staggered end joint per board, at a depth that changes board to board
+    const y = [490, 512, 536, 500, 522, 546][i % 6]
+    const f = (y - VP.y) / (476 - VP.y)
+    const xa = VP.x + (xb - VP.x) * f
+    const xc = VP.x + (xb + 120 - VP.x) * f
+    return `<path d="M${xa.toFixed(0)} ${y}L${xc.toFixed(0)} ${y}" stroke="#2A1B10" stroke-opacity=".4" stroke-width="1.1"/>`
+  })
+  .join('')}</g></g>`
+
+// ── Window depth: the wall is thick, so its top and left edges throw a shadow on the glass ──
+const WINDOW_EDGE =
+  '<rect x="338" y="78" width="654" height="220" fill="none" stroke="#3B3542" style="stroke-width:2"/>'
+const WINDOW_DEPTH = `<g class="fs-wdepth" aria-hidden="true" style="clip-path:url(#frWin)">
+<defs><linearGradient id="frWinTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="frWinLeft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="frWinGlare" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect x="338" y="78" width="654" height="26" fill="url(#frWinTop)"/>
+<rect x="338" y="78" width="30" height="220" fill="url(#frWinLeft)"/>
+<polygon points="430,78 520,78 380,298 290,298" fill="url(#frWinGlare)"/>
+<polygon points="760,78 800,78 660,298 620,298" fill="url(#frWinGlare)"/>
+</g>
+<rect x="316" y="304" width="698" height="2.5" rx="1" fill="#fff" opacity=".16"/>`
+
+// ── Entrance: a door leaf that swings open before he steps out of the dark hallway ──
+const DOOR_FRAME_TOP = '<rect x="44" y="66" width="170" height="12" fill="#4E4757"/>'
+const DOOR_LEAF = `<g class="fs-leaf"><rect x="54" y="78" width="150" height="398" style="fill:color-mix(in srgb,var(--fs-wall) 58%,#8b8296)"/><rect x="68" y="96" width="122" height="150" rx="3" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><rect x="68" y="266" width="122" height="150" rx="3" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><circle cx="188" cy="290" r="5" fill="#D9C58B"/></g>`
+
+const SIDE_ART = `<g class="fs-sideart" aria-hidden="true">${sidePicture('R', prompt)}${sidePicture('L', bars)}</g>`
+
+const FLOOR_ROW = '<rect x="0" y="526" width="1920" height="1.2" fill="#47311F"/>'
+
 const SKY_LAST = '<rect x="338" y="218" width="654" height="80" fill="#1E244D"/>'
 const KEY_STRIP = '<rect x="1262" y="326" width="116" height="1" fill="#2A3649"/>'
 const MAT_LOGO =
@@ -102,7 +183,10 @@ function keys(): string {
 const PATCHES: Array<[string, string]> = [
   [WALL_RECT, WALL_RECT + TODO + MOTES],
   ['viewBox="0 0 1920 560"', 'viewBox="-90 -52.5 2100 612.5"'],
-  [CEIL_EDGE, CEIL_EDGE + ROOM_DEPTH],
+  [CEIL_EDGE, CEIL_EDGE + ROOM_DEPTH + SIDE_ART],
+  [FLOOR_ROW, FLOOR_ROW + FLOOR_BOARDS],
+  [WINDOW_EDGE, WINDOW_EDGE + WINDOW_DEPTH],
+  [DOOR_FRAME_TOP, DOOR_FRAME_TOP + DOOR_LEAF],
   [SKY_LAST, SKY_LAST + DAY_SKY],
   [MAT_LOGO, ''],
   [KEY_STRIP, keys()],
@@ -115,7 +199,11 @@ const PATCHES: Array<[string, string]> = [
 ]
 
 export function patchFooterScene(markup: string): string {
-  let out = markup
+  // the old stagger seams were vertical ticks; the converging boards replace them
+  let out = markup.replace(
+    /<rect x="\d+" y="(?:478|500|527)" width="1\.2" height="\d+" fill="#47311F"\/>/g,
+    ''
+  )
   for (const [from, to] of PATCHES) out = out.replace(from, to)
   return out
 }

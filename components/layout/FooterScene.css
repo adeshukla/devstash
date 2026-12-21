@@ -362,7 +362,42 @@
   fill: #fff6cf;
   opacity: 0.7;
 }
+/* entrance: the door leaf is open by default (finished frame); the intro swings it shut->open */
+.fs-leaf {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transform: scaleX(0.1);
+}
+@keyframes fs-leaf {
+  0%,
+  2% {
+    transform: scaleX(1);
+  }
+  6%,
+  100% {
+    transform: scaleX(0.1);
+  }
+}
+/* he is not in the frame until he is in the doorway (hip x 75 -> 105) */
+@keyframes fs-enter {
+  0%,
+  6.75% {
+    opacity: 0;
+  }
+  7.4%,
+  100% {
+    opacity: 1;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .fs-root:not(.is-paused) .fs-leaf {
+    animation: fs-leaf 20.5s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+  .fs-root:not(.is-paused) .g-wRoot {
+    animation:
+      g-wRoot 20.5s linear both,
+      fs-enter 20.5s linear both;
+  }
   .fs-root:not(.is-paused) .fs-cloud.c1 {
     animation: fs-cloud 70s linear infinite;
   }
