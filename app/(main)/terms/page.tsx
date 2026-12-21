@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { buildOgImageUrl } from '@/lib/seo/ogImage'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { buildWebSiteSchema } from '@/lib/schema/builders'
+import { buildBreadcrumbSchema, buildWebSiteSchema } from '@/lib/schema/builders'
 import { siteConfig } from '@/content/metadata/site.config'
 
 const title = 'Terms of Service — Using the DevStash Website'
@@ -23,6 +23,12 @@ export default function TermsPage() {
   return (
     <>
       <JsonLd data={buildWebSiteSchema()} />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'Home', url: '/' },
+          { name: 'Terms of Service', url: '/terms' },
+        ])}
+      />
 
       <div>
         <section className="border-ds-border border-b py-16">

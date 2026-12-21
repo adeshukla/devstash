@@ -1786,3 +1786,9 @@ html[data-theme-switching] *::after {
     translate: 0 2.5px;
   }
 }
+
+/* Mobile menu open: body is pinned and shifted up by the scroll offset, which carried the sticky
+   header away. Slide it back so the page logo stays visible behind the drawer. */
+html[data-nav-open] [data-site-header] {
+  transform: translateY(var(--nav-lock-y, 0px));
+}

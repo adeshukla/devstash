@@ -4,7 +4,11 @@ import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { buildOgImageUrl } from '@/lib/seo/ogImage'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { buildIntroVideoSchema, buildPersonSchema } from '@/lib/schema/builders'
+import {
+  buildBreadcrumbSchema,
+  buildIntroVideoSchema,
+  buildPersonSchema,
+} from '@/lib/schema/builders'
 import { stack } from '@/lib/site/stack'
 import { Button, Reveal, AboutProfileCard } from '@/components/ui'
 import { AnswerSummary } from '@/components/ui/AnswerSummary'
@@ -103,6 +107,12 @@ export default function AboutPage() {
     <>
       <JsonLd data={buildPersonSchema()} />
       <JsonLd data={buildIntroVideoSchema()} />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'Home', url: '/' },
+          { name: 'About', url: '/about' },
+        ])}
+      />
 
       <div>
         {/* ── Hero: the story on the left, the path as four steps on the right ── */}

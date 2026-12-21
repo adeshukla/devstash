@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { buildOgImageUrl } from '@/lib/seo/ogImage'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { buildWebSiteSchema } from '@/lib/schema/builders'
+import { buildBreadcrumbSchema, buildWebSiteSchema } from '@/lib/schema/builders'
 import { CookieSettingsButton } from '@/components/layout/ConsentBanner'
 
 const title = 'Privacy Policy — How DevStash Handles Your Data'
@@ -26,6 +26,12 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLd data={buildWebSiteSchema()} />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'Home', url: '/' },
+          { name: 'Privacy Policy', url: '/privacy' },
+        ])}
+      />
 
       <div>
         <section className="border-ds-border border-b py-16">

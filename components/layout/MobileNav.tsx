@@ -120,6 +120,10 @@ export function MobileNav({ items }: MobileNavProps) {
       document.body.style.left = '0'
       document.body.style.right = '0'
       document.body.style.overflow = 'hidden'
+      // Pinning body moves the whole page up by scrollY, which carried the sticky header off-screen
+      // (its logo vanished behind the drawer). This var lets CSS slide the header back into view.
+      html.style.setProperty('--nav-lock-y', `${scrollYRef.current}px`)
+      html.setAttribute('data-nav-open', '')
       void document.body.offsetHeight
       // Paint fully off-screen (no transition yet) before the dialog is even
       // shown — see the panel element's own note for why this now slides via
@@ -148,12 +152,14 @@ export function MobileNav({ items }: MobileNavProps) {
       document.body.style.left = ''
       document.body.style.right = ''
       document.body.style.overflow = ''
+      html.removeAttribute('data-nav-open')
       // Only when the menu really was open: on first mount this ran scrollTo(0, 0) and threw away the
       // position the browser had just restored after a reload.
       if (wasOpen) window.scrollTo(0, scrollYRef.current)
       html.style.scrollBehavior = prevScrollBehavior
     }
     return () => {
+      html.removeAttribute('data-nav-open')
       document.body.style.position = ''
       document.body.style.top = ''
       document.body.style.left = ''

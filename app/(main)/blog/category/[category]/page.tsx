@@ -4,8 +4,6 @@ import { notFound } from 'next/navigation'
 import { type Metadata } from 'next'
 import { buildMetadata } from '@/lib/seo/buildMetadata'
 import { buildOgImageUrl } from '@/lib/seo/ogImage'
-import { JsonLd } from '@/components/seo/JsonLd'
-import { buildBreadcrumbSchema } from '@/lib/schema/builders'
 import { Breadcrumb } from '@/components/layout'
 import { BlogList } from '@/components/blog/BlogList'
 import { BlogLayout } from '@/components/blog/BlogLayout'
@@ -72,16 +70,8 @@ export default async function CategoryPage({ params }: Props) {
 
   const posts = getPostsByCategory(category as BlogCategory)
 
-  const breadcrumbs = [
-    { name: 'Home', url: 'https://devstash.me' },
-    { name: 'Blog', url: 'https://devstash.me/blog' },
-    { name: validCategory.label, url: `https://devstash.me/blog/category/${category}` },
-  ]
-
   return (
     <>
-      <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
-
       <section className="border-ds-border border-b py-16">
         <div className="max-w-site mx-auto px-6">
           <Breadcrumb
