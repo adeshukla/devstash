@@ -191,8 +191,23 @@ export function MobileNav({ items }: MobileNavProps) {
   useEffect(() => {
     const panel = panelRef.current
     if (!panel) return
-    panel.style.transition = `right ${entered ? ENTER_MS : EXIT_MS}ms ${EASE}`
-    panel.style.right = entered ? '0px' : `-${panelWidthRef.current}px`
+    // Tweened by hand in whole pixels. A CSS `right` transition lands on
+    // fractional positions that the browser snaps unevenly, so the panel edge
+    // wobbled by about a pixel over the tail of the slide (measured per frame).
+    panel.style.transition = 'none'
+    const from = parseFloat(panel.style.right) || 0
+    const to = entered ? 0 : -panelWidthRef.current
+    const dur = entered ? ENTER_MS : EXIT_MS
+    const t0 = performance.now()
+    let id = 0
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / dur)
+      const eased = 1 - Math.pow(1 - t, 4)
+      panel.style.right = `${Math.round(from + (to - from) * eased)}px`
+      if (t < 1) id = requestAnimationFrame(step)
+    }
+    id = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(id)
   }, [entered])
 
   return (

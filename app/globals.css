@@ -1618,8 +1618,9 @@ html[data-theme-switching] *::after {
   --my: 50%;
   position: relative;
   padding: 28px;
-  perspective: 1200px;
+  perspective: 1400px;
   isolation: isolate;
+  touch-action: pan-y;
 }
 .hs::before {
   content: '';
@@ -1638,7 +1639,7 @@ html[data-theme-switching] *::after {
 .hs-tilt {
   position: relative;
   transform-style: preserve-3d;
-  transform: rotateX(calc(var(--py) * -7deg)) rotateY(calc(var(--px) * 9deg));
+  transform: rotateX(calc(var(--py) * -3deg)) rotateY(calc(var(--px) * 4deg));
   transition: transform 0.35s var(--ds-ease-smooth);
 }
 .hs-slab {
@@ -1648,7 +1649,7 @@ html[data-theme-switching] *::after {
   background: linear-gradient(135deg, var(--color-ds-accent), var(--color-ds-purple));
   opacity: 0.28;
   filter: blur(14px);
-  transform: translateZ(-60px) translate(calc(var(--px) * -18px), calc(var(--py) * -14px));
+  transform: translateZ(-30px) translate(calc(var(--px) * -12px), calc(var(--py) * -9px));
   transition: transform 0.35s var(--ds-ease-smooth);
 }
 .hs-frame {
@@ -1676,6 +1677,38 @@ html[data-theme-switching] *::after {
 }
 .hs[data-live] .hs-glare {
   opacity: 1;
+}
+.hs-c1 {
+  left: -10px;
+  top: -14px;
+  --z: 30px;
+  --k: 14;
+}
+.hs-c2 {
+  right: -8px;
+  top: 22px;
+  --z: 24px;
+  --k: 9;
+}
+.hs-c3 {
+  left: 18px;
+  bottom: -16px;
+  --z: 28px;
+  --k: 12;
+}
+@media (max-width: 639px) {
+  .hs {
+    padding: 18px;
+  }
+  .hs-chip {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .hs-c2 {
+    top: auto;
+    right: 10px;
+    bottom: -14px;
+  }
 }
 .hs-chip {
   position: absolute;
@@ -1711,10 +1744,10 @@ html[data-theme-switching] *::after {
 }
 @keyframes hs-idle {
   from {
-    transform: rotateX(2deg) rotateY(-4deg);
+    transform: rotateX(1deg) rotateY(-2deg);
   }
   to {
-    transform: rotateX(-2deg) rotateY(4deg);
+    transform: rotateX(-1deg) rotateY(2deg);
   }
 }
 @keyframes hs-bob {
@@ -1723,5 +1756,33 @@ html[data-theme-switching] *::after {
   }
   to {
     translate: 0 5px;
+  }
+}
+
+/* Illustration parts idle with a small staggered bob (the translate property, so
+   it never fights an element's own transform animation). The hero stage takes
+   over with a spring while the pointer is on it. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-engaged] .ill-scene > * {
+    animation: ill-bob 4.6s ease-in-out infinite alternate;
+  }
+  html[data-engaged] .ill-scene > :nth-child(3n) {
+    animation-duration: 5.8s;
+    animation-delay: -1.4s;
+  }
+  html[data-engaged] .ill-scene > :nth-child(3n + 1) {
+    animation-duration: 3.9s;
+    animation-delay: -2.7s;
+  }
+  html[data-engaged] .hs[data-live] .ill-scene > * {
+    animation: none;
+  }
+}
+@keyframes ill-bob {
+  from {
+    translate: 0 -2px;
+  }
+  to {
+    translate: 0 2.5px;
   }
 }

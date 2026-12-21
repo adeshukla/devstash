@@ -213,6 +213,21 @@ export function CardTilt({ children, className, tilt = true }: CardTiltProps) {
   }
 
   // Small boxes on small screens get no moving ring/trace (globals.css [data-calm]).
+  // Measured on mount and on resize, not on first hover: the scroll-centred glow on
+  // touch lights the ring with no pointer event at all.
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const ro = new ResizeObserver(() => markSize())
+    ro.observe(el)
+    window.addEventListener('resize', markSize)
+    markSize()
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', markSize)
+    }
+  }, [])
+
   function markSize() {
     const el = ref.current
     if (!el) return

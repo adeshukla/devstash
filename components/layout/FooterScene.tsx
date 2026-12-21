@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import './FooterScene.css'
 
 // Built by scripts/footer-room/build.mjs: one inline-able <svg>, CSS scoped under
 // .fs-root, starting paused (.is-paused). Same-origin, so CSP's style-src

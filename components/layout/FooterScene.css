@@ -1,0 +1,269 @@
+/* Footer room theming. The scene SVG (public/images/animations/footer-room.svg) is
+   generated and inlined as-is, so the room, window and city are re-coloured here by
+   matching their exact attributes; the character, desk and screens are not selected
+   and never change. Dark: the room sits in the page's own navy so the scene merges
+   with the footer. Light: the same room by day, with a sun, a bright city and
+   daylight inside. */
+.fs-root {
+  --fs-wall: #111726;
+  --fs-ceil: var(--color-ds-surface2);
+  --fs-ceil2: #0e1320;
+  --fs-base: #0e1420;
+  --fs-base2: #1b2335;
+  --fs-floor: #161c2a;
+  --fs-floor2: #1f2738;
+  --fs-plank: #0e131d;
+  --fs-door-frame: #232a3b;
+  --fs-door-in: #080b12;
+  --fs-door-in2: #0c1019;
+  --fs-win-frame: #1a2132;
+  --fs-rug: #212a3f;
+  --fs-rug2: #36415e;
+  --fs-stars: inline;
+  --fs-dark: inline;
+  --fs-sky1: #11163a;
+  --fs-sky2: #171d44;
+  --fs-sky3: #1e244d;
+  --fs-moon-halo: #eae5cf;
+  --fs-moon-halo-o: 0.06;
+  --fs-moon: #e7e2cb;
+  --fs-crater: inline;
+  --fs-bld-a: #1a1f42;
+  --fs-bld-b: #13172f;
+  --fs-lit: #e8c778;
+  --fs-lit-o: 0.75;
+  --fs-rail: #0e1230;
+  --fs-metro: #262c55;
+  --fs-road: #0b0e21;
+  --fs-road2: #2a2f52;
+  --fs-road3: #141831;
+  --fs-dash: #3a3f5e;
+  --fs-car: #232a52;
+  --fs-plane: #2e345e;
+}
+[data-theme='light'] .fs-root {
+  --fs-wall: #e8eef8;
+  --fs-ceil: var(--color-ds-surface2);
+  --fs-ceil2: #dfe6f2;
+  --fs-base: #d2dae8;
+  --fs-base2: #f4f7fc;
+  --fs-floor: #d8b88f;
+  --fs-floor2: #e6cba6;
+  --fs-plank: #bb946a;
+  --fs-door-frame: #c8d1e2;
+  --fs-door-in: #b9cae8;
+  --fs-door-in2: #a9bde0;
+  --fs-win-frame: #c3cddf;
+  --fs-rug: #c4d0ea;
+  --fs-rug2: #a9b8da;
+  --fs-stars: none;
+  --fs-dark: none;
+  --fs-sky1: #78c0f4;
+  --fs-sky2: #a2d6fa;
+  --fs-sky3: #c9e9fb;
+  --fs-moon-halo: #ffe27a;
+  --fs-moon-halo-o: 0.4;
+  --fs-moon: #ffc93c;
+  --fs-crater: none;
+  --fs-bld-a: #a9bee2;
+  --fs-bld-b: #7f98c8;
+  --fs-lit: #ffffff;
+  --fs-lit-o: 0.55;
+  --fs-rail: #6a80b0;
+  --fs-metro: #5a72a8;
+  --fs-road: #56637f;
+  --fs-road2: #7c8aa9;
+  --fs-road3: #66738f;
+  --fs-dash: #aeb9d1;
+  --fs-car: #4d5c86;
+  --fs-plane: #ffffff;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .fs-root {
+    --fs-wall: #e8eef8;
+    --fs-ceil: var(--color-ds-surface2);
+    --fs-ceil2: #dfe6f2;
+    --fs-base: #d2dae8;
+    --fs-base2: #f4f7fc;
+    --fs-floor: #d8b88f;
+    --fs-floor2: #e6cba6;
+    --fs-plank: #bb946a;
+    --fs-door-frame: #c8d1e2;
+    --fs-door-in: #b9cae8;
+    --fs-door-in2: #a9bde0;
+    --fs-win-frame: #c3cddf;
+    --fs-rug: #c4d0ea;
+    --fs-rug2: #a9b8da;
+    --fs-stars: none;
+    --fs-dark: none;
+    --fs-sky1: #78c0f4;
+    --fs-sky2: #a2d6fa;
+    --fs-sky3: #c9e9fb;
+    --fs-moon-halo: #ffe27a;
+    --fs-moon-halo-o: 0.4;
+    --fs-moon: #ffc93c;
+    --fs-crater: none;
+    --fs-bld-a: #a9bee2;
+    --fs-bld-b: #7f98c8;
+    --fs-lit: #ffffff;
+    --fs-lit-o: 0.55;
+    --fs-rail: #6a80b0;
+    --fs-metro: #5a72a8;
+    --fs-road: #56637f;
+    --fs-road2: #7c8aa9;
+    --fs-road3: #66738f;
+    --fs-dash: #aeb9d1;
+    --fs-car: #4d5c86;
+    --fs-plane: #ffffff;
+  }
+}
+
+/* room shell */
+.fs-root rect[x='0'][y='0'][width='1920'][height='476'] {
+  fill: var(--fs-wall);
+}
+.fs-root rect[x='0'][y='0'][width='1920'][height='16'] {
+  fill: var(--fs-ceil);
+}
+.fs-root rect[x='0'][y='16'][width='1920'][height='2'] {
+  fill: var(--fs-ceil2);
+}
+.fs-root rect[x='0'][y='462'][width='1920'][height='14'] {
+  fill: var(--fs-base);
+}
+.fs-root rect[x='0'][y='462'][width='1920'][height='1.5'] {
+  fill: var(--fs-base2);
+}
+.fs-root rect[x='0'][y='476'][width='1920'][height='84'] {
+  fill: var(--fs-floor);
+}
+.fs-root rect[x='0'][y='476'][width='1920'][height='2'] {
+  fill: var(--fs-floor2);
+}
+.fs-root rect[fill='#47311F'] {
+  fill: var(--fs-plank);
+}
+.fs-root rect[x='1040'][y='479'][width='680'] {
+  fill: var(--fs-rug);
+}
+.fs-root rect[x='1040'][y='483'],
+.fs-root rect[x='1040'][y='496'] {
+  fill: var(--fs-rug2);
+}
+/* door + window frame */
+.fs-root rect[fill='#4E4757'] {
+  fill: var(--fs-door-frame);
+}
+.fs-root rect[x='54'][y='76'][width='150'] {
+  fill: var(--fs-door-in);
+}
+.fs-root rect[x='54'][y='440'][width='150'] {
+  fill: var(--fs-door-in2);
+}
+.fs-root rect[x='326'][y='66'] {
+  fill: var(--fs-win-frame);
+}
+/* sky, moon / sun */
+.fs-root rect[x='338'][y='78'][width='654'][height='82'] {
+  fill: var(--fs-sky1);
+}
+.fs-root rect[x='338'][y='160'][width='654'][height='58'] {
+  fill: var(--fs-sky2);
+}
+.fs-root rect[x='338'][y='218'][width='654'][height='80'] {
+  fill: var(--fs-sky3);
+}
+.fs-root .fr-tw {
+  display: var(--fs-stars);
+}
+.fs-root circle[cx='928'][cy='110'][r='30'] {
+  fill: var(--fs-moon-halo);
+  opacity: var(--fs-moon-halo-o);
+}
+.fs-root circle[cx='928'][cy='110'][r='15'] {
+  fill: var(--fs-moon);
+}
+.fs-root circle[fill='#D3CDB2'] {
+  display: var(--fs-crater);
+}
+.fs-root .fr-plane [fill='#2E345E'] {
+  fill: var(--fs-plane);
+}
+/* city, rail, road */
+.fs-root g[fill='#1A1F42'] {
+  fill: var(--fs-bld-a);
+}
+.fs-root g[fill='#13172F'] {
+  fill: var(--fs-bld-b);
+}
+.fs-root g[fill='#E8C778'] {
+  fill: var(--fs-lit);
+  opacity: var(--fs-lit-o);
+}
+.fs-root .fr-winA,
+.fs-root .fr-winB {
+  fill: var(--fs-lit);
+}
+.fs-root rect[fill='#0E1230'],
+.fs-root g[fill='#0E1230'] {
+  fill: var(--fs-rail);
+}
+.fs-root rect[fill='#262C55'] {
+  fill: var(--fs-metro);
+}
+.fs-root rect[x='338'][y='262'][width='654'][height='36'] {
+  fill: var(--fs-road);
+}
+.fs-root rect[x='338'][y='262'][width='654'][height='2'] {
+  fill: var(--fs-road2);
+}
+.fs-root rect[x='338'][y='267'][width='654'][height='22'] {
+  fill: var(--fs-road3);
+}
+.fs-root path[stroke='#3A3F5E'] {
+  stroke: var(--fs-dash);
+}
+.fs-root rect[fill='#232A52'] {
+  fill: var(--fs-car);
+}
+/* night-only: the darkness overlay, city spill, ceiling light and glow */
+[data-theme='light'] .fs-root .fr-ov,
+[data-theme='light'] .fs-root .fr-cg {
+  display: none;
+}
+[data-theme='light'] .fs-root #frCone stop {
+  stop-opacity: 0.025 !important;
+}
+[data-theme='light'] .fs-root #frWarm stop {
+  stop-opacity: 0.035 !important;
+}
+[data-theme='light'] .fs-root #frLampCone stop {
+  stop-opacity: 0.05 !important;
+}
+[data-theme='light'] .fs-root #frBlue stop:first-child {
+  stop-opacity: 0.12 !important;
+}
+[data-theme='light'] .fs-root ellipse[fill='#FCD9A0'] {
+  opacity: 0.06;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .fs-root .fr-ov,
+  :root:not([data-theme='dark']) .fs-root .fr-cg {
+    display: none;
+  }
+  :root:not([data-theme='dark']) .fs-root #frCone stop {
+    stop-opacity: 0.025 !important;
+  }
+  :root:not([data-theme='dark']) .fs-root #frWarm stop {
+    stop-opacity: 0.035 !important;
+  }
+  :root:not([data-theme='dark']) .fs-root #frLampCone stop {
+    stop-opacity: 0.05 !important;
+  }
+  :root:not([data-theme='dark']) .fs-root #frBlue stop:first-child {
+    stop-opacity: 0.12 !important;
+  }
+  :root:not([data-theme='dark']) .fs-root ellipse[fill='#FCD9A0'] {
+    opacity: 0.06;
+  }
+}

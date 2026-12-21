@@ -215,6 +215,7 @@ export function CategoryIllustration({
     >
       <rect width="400" height="225" className={bgTint} />
       <g
+        className="ill-scene"
         transform={`translate(200 112.5) scale(${scale}) rotate(${rotate}) translate(-200 -112.5)`}
       >
         <SceneContent scene={scene} />

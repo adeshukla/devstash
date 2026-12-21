@@ -83,6 +83,14 @@ const rehypePlugins: PluggableList = [
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
+function shortDate(d: string): string {
+  return new Date(d).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
   const post = getPostBySlug(slug)
@@ -111,7 +119,7 @@ export default async function BlogPostPage({ params }: Props) {
             always meant to use the full section width. -3xl and -4xl here
             both constrained the image too, which is what made it read
             small — this restores its original width. */}
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-7xl px-6">
           <Breadcrumb
             items={[
               { name: 'Blog', url: 'https://devstash.me/blog' },
@@ -120,7 +128,7 @@ export default async function BlogPostPage({ params }: Props) {
           />
 
           {/* ── Hero ── */}
-          <header className="mt-6 grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <header className="mt-6 grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
             <div>
               <MountReveal>
                 <div className="mb-4 flex items-center gap-3">
@@ -139,19 +147,21 @@ export default async function BlogPostPage({ params }: Props) {
               </MountReveal>
 
               <MountReveal delay={200}>
-                <dl className="border-ds-border mt-2 grid grid-cols-2 gap-y-4 border-y py-4 text-sm sm:grid-cols-4">
-                  {[
-                    ['Author', post.author],
-                    ['Published', formatDate(post.createdAt)],
-                    ['Updated', formatDate(post.updatedAt)],
-                    ['Read', `${post.readingTime} min`],
-                  ].map(([k, v], n) => (
-                    <div key={k} className={n > 0 ? 'sm:border-ds-border sm:border-l sm:pl-4' : ''}>
-                      <dt className="text-ds-muted text-xs">{k}</dt>
-                      <dd className="text-ds-text mt-0.5 font-medium">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p className="text-ds-muted flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[13px]">
+                  <span className="text-ds-text font-sans text-sm font-semibold">
+                    {post.author}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={post.createdAt}>{shortDate(post.createdAt)}</time>
+                  {post.updatedAt !== post.createdAt && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        updated <time dateTime={post.updatedAt}>{shortDate(post.updatedAt)}</time>
+                      </span>
+                    </>
+                  )}
+                </p>
               </MountReveal>
 
               {post.tags.length > 0 && (
@@ -177,10 +187,9 @@ export default async function BlogPostPage({ params }: Props) {
                 ratio so nothing is cropped or letterboxed. */}
             <MountReveal delay={80}>
               <BlogHeroCover
-                category={post.category}
                 readingTime={post.readingTime}
                 tags={post.tags}
-                updated={formatDate(post.updatedAt)}
+                updated={post.updatedAt !== post.createdAt ? shortDate(post.updatedAt) : undefined}
               >
                 {post.featuredImage ? (
                   <Image
@@ -201,11 +210,11 @@ export default async function BlogPostPage({ params }: Props) {
       </section>
 
       <section className="py-16">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-7xl px-6">
           {/* ── Content + TOC layout ── */}
-          <div className="lg:grid lg:grid-cols-[1fr_250px] lg:gap-12">
+          <div className="lg:grid lg:grid-cols-[1fr_270px] lg:gap-14">
             {/* Article body */}
-            <article className="max-w-3xl min-w-0">
+            <article className="max-w-4xl min-w-0">
               {/* Mobile TOC */}
               {toc.length > 0 && (
                 <div className="mb-8 lg:hidden">
