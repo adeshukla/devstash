@@ -313,8 +313,9 @@
   font:
     16px/1.45 'Times New Roman',
     serif;
-  color: #111;
-  background: #fff;
+  color: var(--color-ds-text);
+  background: var(--color-ds-surface2);
+  border: 1px dashed var(--color-ds-border2);
   border-radius: 8px;
   transition: max-width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

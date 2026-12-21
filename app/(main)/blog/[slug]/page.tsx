@@ -259,13 +259,19 @@ export default async function BlogPostPage({ params }: Props) {
                     </span>
                   </div>
                   <div className="divide-ds-border divide-y">
-                    {post.faqs.map((faq) => (
-                      <div key={faq.question} className="py-5 first:pt-4 last:pb-0">
-                        <h3 className="text-ds-text mb-2 font-sans text-lg font-semibold">
+                    {post.faqs.map((faq, i) => (
+                      <details key={faq.question} open={i === 0} className="group py-4 last:pb-0">
+                        <summary className="text-ds-text focus-visible:outline-ds-accent flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-sans text-base font-semibold sm:text-lg [&::-webkit-details-marker]:hidden">
                           {faq.question}
-                        </h3>
-                        <p className="text-ds-muted leading-7">{faq.answer}</p>
-                      </div>
+                          <span
+                            aria-hidden="true"
+                            className="text-ds-muted shrink-0 font-mono text-xl transition-transform group-open:rotate-45"
+                          >
+                            +
+                          </span>
+                        </summary>
+                        <p className="text-ds-muted mt-1 pb-1 leading-7">{faq.answer}</p>
+                      </details>
                     ))}
                   </div>
                 </section>

@@ -486,16 +486,18 @@ export function TechStack({ tailwindLabel }: { tailwindLabel: string }) {
         ))}
       </div>
       <p
-        className="text-ds-muted border-ds-border2 mt-5 min-h-[68px] border-l-2 pl-3.5 text-sm sm:min-h-[48px] lg:min-h-[44px]"
+        className="text-ds-muted mt-5 min-h-[68px] text-sm sm:min-h-[48px] lg:min-h-[44px]"
         aria-live="polite"
       >
-        {shown !== null ? (
-          <>
-            <strong className="text-ds-text">{skills[shown].name}</strong> — {skills[shown].proof}
-          </>
-        ) : (
-          <>Hover or tap a skill to read where it was used.</>
-        )}
+        <span className="border-ds-border2 block border-l-2 pl-3.5">
+          {shown !== null ? (
+            <>
+              <strong className="text-ds-text">{skills[shown].name}</strong> — {skills[shown].proof}
+            </>
+          ) : (
+            <>Hover or tap a skill to read where it was used.</>
+          )}
+        </span>
       </p>
     </div>
   )

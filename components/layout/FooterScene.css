@@ -370,10 +370,15 @@
     animation: fs-cloud 95s linear -40s infinite;
   }
   .fs-root:not(.is-paused) .fs-bird.b1 {
-    animation: fs-bird 26s linear -6s infinite;
+    animation: fs-bird 15s linear -4s infinite;
   }
   .fs-root:not(.is-paused) .fs-bird.b2 {
-    animation: fs-bird 32s linear -18s infinite;
+    animation: fs-bird 19s linear -11s infinite;
+  }
+  .fs-root:not(.is-paused) .fs-bird path {
+    animation: fs-flap 0.5s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
   }
   .fs-root:not(.is-paused) .fs-motes .m {
     animation: fs-mote 9s ease-in-out infinite;
@@ -450,6 +455,14 @@
     opacity: 0.85;
   }
 }
+@keyframes fs-flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(-0.7);
+  }
+}
 @keyframes fs-tick {
   to {
     stroke-dashoffset: 0;
@@ -486,8 +499,8 @@
     linear-gradient(
       90deg,
       var(--color-ds-surface),
-      transparent 7%,
-      transparent 93%,
+      transparent 3%,
+      transparent 97%,
       var(--color-ds-surface)
     ),
     radial-gradient(

@@ -113,7 +113,7 @@ export function FooterScene({ bleed = false }: { bleed?: boolean }) {
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          className="border-ds-border2 bg-ds-bg/80 text-ds-text hover:border-ds-accent focus-visible:outline-ds-accent absolute right-3 bottom-3 inline-flex h-10 items-center gap-2 rounded-full border px-4 font-mono text-xs backdrop-blur-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:hidden"
+          className="border-ds-border2 bg-ds-bg/80 text-ds-text hover:border-ds-accent focus-visible:outline-ds-accent absolute right-3 bottom-3 z-10 inline-flex h-10 items-center gap-2 rounded-full border px-4 font-mono text-xs backdrop-blur-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:hidden"
         >
           <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5 fill-current">
             {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M4 2.5h3v11H4zm5 0h3v11H9z" />}
