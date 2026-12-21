@@ -1,4 +1,5 @@
 // app/(main)/blog/[slug]/page.tsx
+import { LabFaq } from '@/components/lab/LabFaq'
 import { H1_HEADLINE } from '@/lib/utils/typography'
 import { notFound } from 'next/navigation'
 import { type Metadata } from 'next'
@@ -243,37 +244,14 @@ export default async function BlogPostPage({ params }: Props) {
               {/* Visible Q&A. FAQPage markup is only valid when the same text
                   is on the page, so this renders exactly what the JSON-LD says. */}
               {post.faqs && post.faqs.length > 0 && (
-                <section
-                  aria-labelledby="quick-answers"
-                  className="border-ds-border bg-ds-surface rounded-card mt-14 border p-6 sm:p-8"
-                >
-                  <div className="border-ds-border mb-2 flex items-center justify-between gap-4 border-b pb-4">
-                    <h2
-                      id="quick-answers"
-                      className="text-ds-text scroll-mt-24 font-sans text-xl font-semibold sm:text-2xl"
-                    >
-                      Quick answers
-                    </h2>
-                    <span className="text-ds-muted font-mono text-xs">
-                      {post.faqs.length} questions
-                    </span>
-                  </div>
-                  <div className="divide-ds-border divide-y">
-                    {post.faqs.map((faq, i) => (
-                      <details key={faq.question} open={i === 0} className="group py-4 last:pb-0">
-                        <summary className="text-ds-text focus-visible:outline-ds-accent flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-sans text-base font-semibold sm:text-lg [&::-webkit-details-marker]:hidden">
-                          {faq.question}
-                          <span
-                            aria-hidden="true"
-                            className="text-ds-muted shrink-0 font-mono text-xl transition-transform group-open:rotate-45"
-                          >
-                            +
-                          </span>
-                        </summary>
-                        <p className="text-ds-muted mt-1 pb-1 leading-7">{faq.answer}</p>
-                      </details>
-                    ))}
-                  </div>
+                <section aria-labelledby="quick-answers" className="mt-14">
+                  <h2
+                    id="quick-answers"
+                    className="text-ds-text mb-5 scroll-mt-24 font-sans text-2xl font-semibold"
+                  >
+                    Quick answers
+                  </h2>
+                  <LabFaq items={post.faqs} defaultOpen />
                 </section>
               )}
 

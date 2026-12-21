@@ -307,7 +307,8 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
     const group = new Group()
     group.position.set(Math.cos(a) * RAD, 0, Math.sin(a) * RAD)
     const bodyMat = new MeshBasicMaterial({ color: base, transparent: true })
-    const faceMat = new MeshBasicMaterial({ transparent: true })
+    // Hidden until its texture is painted: an untextured MeshBasicMaterial is solid white.
+    const faceMat = new MeshBasicMaterial({ transparent: true, visible: false })
     const body = new Mesh(bodyGeo, bodyMat)
     const face = new Mesh(faceGeo, faceMat)
     face.position.z = DEPTH / 2 + 0.004
@@ -323,6 +324,7 @@ export function mountTechScene(opts: TechSceneOptions): TechSceneHandle | null {
       if (disposed) return t.dispose()
       textures.push(t)
       faceMat.map = t
+      faceMat.visible = true
       faceMat.needsUpdate = true
     })
   }
