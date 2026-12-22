@@ -1,11 +1,11 @@
 ---
 title: 'Figma to Production in Under a Day: My Handoff Workflow'
-seoTitle: 'Figma to Production: A Same-Day Workflow'
+seoTitle: 'Figma to Code: A Same-Day Handoff Workflow'
 slug: 'figma-to-production-handoff-workflow'
 description: 'My actual Figma-to-production handoff workflow for landing pages — tokens first, component inventory second, build last. No guessing at spacing.'
 author: 'Adesh Shukla'
 createdAt: '2026-07-01'
-updatedAt: '2026-10-31'
+updatedAt: '2026-12-23'
 category: 'frontend'
 tags: ['figma', 'frontend', 'design-systems', 'workflow']
 readingTime: 6
@@ -87,9 +87,11 @@ To be specific about what makes the one-day timeline realistic: a Figma file tha
 
 If the Figma file is genuinely inconsistent — three different paddings that should be one, colors that aren't in named styles — I raise that before starting the build, not after. A five-minute conversation up front is cheaper than guessing wrong and rebuilding.
 
+Motion needs a value in the handoff too: note the curve for each transition, and see [how CSS cubic-bezier() easing works](/blog/understanding-css-cubic-bezier-easing) if the numbers are unfamiliar.
+
 ## A practical takeaway
 
-The fastest path from Figma to production isn't writing code faster — it's spending the first 20–30 minutes extracting tokens and inventorying components so the actual build phase doesn't hit decision points it should've resolved before the editor was even open. I write more about the build side of this kind of fast-turnaround work in [what actually drives PPC landing page conversion](/blog/ppc-landing-page-conversion-lessons), and you can see this workflow applied directly in a few of the [sample landing pages](/projects) on this site.
+The fastest path from Figma to production isn't writing code faster — it's spending the first 20–30 minutes extracting tokens and inventorying components so the actual build phase doesn't hit decision points it should've resolved before the editor was even open. I write more about the build side of this kind of fast-turnaround work in [what actually drives PPC landing page conversion](/blog/ppc-landing-page-conversion-lessons).
 
 [Build Components](https://build-components.devstash.me) is where I applied this handoff approach: configure visually, export plain code ([how it was built](/projects/build-components)). For client work, see my [frontend development services](/services).
 

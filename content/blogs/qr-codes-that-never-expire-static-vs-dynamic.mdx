@@ -1,117 +1,149 @@
 ---
-title: 'Free QR Code Generator That Never Expires: How to Make One'
-seoTitle: 'Free QR Code Generator That Never Expires'
-slug: 'qr-codes-that-never-expire-static-vs-dynamic'
-description: 'Make a free QR code that never expires, with no sign-up. Static codes for a website, WhatsApp, UPI, Wi-Fi or contact card, saved as PNG or SVG in your browser.'
-author: 'Adesh Shukla'
+title: 'Do QR Codes Expire? How to Make One That Never Does'
+seoTitle: 'Do QR Codes Expire? Make a Free One That Won''t'
+slug: qr-codes-that-never-expire-static-vs-dynamic
+description: 'Static QR codes never expire; dynamic ones can stop when a trial ends. How to check yours and make a free QR code that never expires, with no sign-up.'
+author: Adesh Shukla
 createdAt: '2026-11-09'
-updatedAt: '2026-11-24'
-category: 'tutorials'
-tags: ['qr-codes', 'static-qr', 'free-tools', 'print-marketing']
-readingTime: 6
+updatedAt: '2026-12-22'
+category: tutorials
+tags:
+  - qr-codes
+  - static-qr
+  - free-tools
+  - print-marketing
+featuredImage: ''
+readingTime: 7
 canonical: 'https://devstash.me/blog/qr-codes-that-never-expire-static-vs-dynamic'
 draft: false
 featured: false
 faqs:
   - question: 'Do QR codes expire?'
-    answer: 'The printed pattern never expires. What can stop is the service behind it. A dynamic code points to a short link on the generator’s server, so it can stop working if that service lapses. A static code holds your content itself, so it works for as long as what it points to still exists. The generator on this site makes static codes only.'
-  - question: 'Is the QR code generator really free, with no sign-up?'
-    answer: 'Yes. There is no account, no trial and no watermark. The code is made in your browser, so there is nothing to renew.'
-  - question: 'Is anything uploaded when I make a code?'
-    answer: 'No. The code is generated on your device. What you type, including a Wi-Fi password or contact details, is not sent to a server.'
+    answer: 'The printed pattern never expires. A static code holds your content itself, so it works for as long as what it points to works. A dynamic code holds a short link on the generator’s domain, so it can stop when a trial, plan or service ends.'
+  - question: 'Is there a free QR code that never expires?'
+    answer: 'Yes, any static code. The QR code generator on this site makes only static codes, in your browser, with no account.'
+  - question: 'How can I tell if a QR code is static or dynamic?'
+    answer: 'Scan it and read the link before opening it. Your own domain, a wa.me link, a upi:// payment or Wi-Fi details mean static. A short link on another company’s domain means dynamic.'
+  - question: 'Do UPI QR codes expire?'
+    answer: 'A QR code holding your own UPI ID has no time limit and works while the ID is active. A QR code shown at an online checkout is usually made for one payment and is meant to expire.'
   - question: 'Can I change where a static QR code points after printing?'
-    answer: 'No, the destination is part of the pattern. Point the code at a page on your own domain, for example yoursite.com/menu, and change what that address shows or redirects to when you need to.'
-  - question: 'Can I count scans with a static code?'
-    answer: 'Not inside the generator, because a static code never contacts it. Tag the link with UTM parameters and watch the visits in GA4, which counts the people who arrive, not the scans.'
-  - question: 'Is it safe to put a Wi-Fi password in a QR code?'
-    answer: 'Anyone who scans the code can read the password it contains. Print it only where guests should have access, and print a new code if you change the password.'
-  - question: 'Is there a free QR code generator whose codes never expire?'
-    answer: 'Yes: one that makes static codes, where the web address or text is stored in the pattern. The generator on this site does that, in your browser, with no account. Check any other tool for whether its codes point to its own short link.'
-  - question: 'What does static QR code mean?'
-    answer: 'A static QR code holds your content directly, such as a web address, a phone number or Wi-Fi details. It cannot be edited or tracked after printing, and it does not depend on any service staying online.'
+    answer: 'No, the destination is part of the pattern. Point the code at a page on your own domain and change what that page shows or redirects to.'
 ---
 
-**Short answer:** a static QR code never expires, because your content is stored in the pattern itself and no service sits in between. Only dynamic codes, which point to a short link on the generator's server, can stop working if that service lapses. This site's [QR code generator](/lab/qr-code-generator) makes static codes only, free and with no sign-up.
+**Short answer:** The printed pattern of a QR code never expires. A static QR code stores your link or text in the pattern itself, so it works for as long as that link works. A dynamic QR code stores the generator's short link instead, so it can stop working when the trial, plan or service behind it ends.
 
-A QR code on a flyer, a menu or a shop window looks permanent. Whether it is depends on one question: does the code contain your address, or the address of someone else's server?
+## Do QR codes expire?
 
-This post shows how to make a code that keeps working, using the free [QR code generator](/lab/qr-code-generator) on this site, and explains why it makes static codes only.
+The pattern itself cannot expire. It is ink or pixels, and any phone that could read it last year can read it today. What can stop working is whatever the pattern points to.
 
-## Why some free QR codes stop working
+That is the difference between the two kinds of code:
 
-A **static** code stores your content in the pattern itself: a web address, a phone number, Wi-Fi details. A phone reads the pattern and acts on it. Nobody else is involved.
+- A **static** code holds your content directly: a web address, a phone number, Wi-Fi details or a UPI ID. A phone reads the pattern and acts on it. No one else is involved.
+- A **dynamic** code holds a short link on the generator's domain. A scan goes to the generator's server first, which sends the person on to your page. That detour is what lets a vendor count scans and change the destination later. It is also what makes the code depend on the vendor.
 
-A **dynamic** code stores a short link that belongs to the generator. When someone scans it, their phone goes to the generator's server, which sends them on to your page. That detour is what lets a vendor offer scan counts and edit-later. It is also why the code depends on the vendor: if the plan lapses or the service stops, the redirect can stop, even though the printed pattern is unchanged.
-
-Vendor guides, including ones from companies that sell dynamic codes, describe it this way. What happens after a plan ends differs from one provider to the next. Some keep inactive codes for a limited time, and getting one working again usually means paying.
-
-| Feature | Static (this generator) | Dynamic (typical paid tools) |
+| Question | Static QR code | Dynamic QR code |
 | --- | --- | --- |
-| What the code contains | Your content | A short link on the vendor's domain |
-| Works if the service stops | Yes | It can stop |
+| What the pattern contains | Your link or text | A short link on the vendor's domain |
+| Can it stop working? | Only if your own link breaks | Yes, if the plan, trial or service ends |
 | Change the destination after printing | No | Yes |
 | Scan counts in the generator | No | Usually yes |
-| Typical cost | Free, no account | Often a subscription |
+| Typical cost | Free | Often a subscription |
 
-The generator here is static on purpose. It has no server in the middle, so there is nothing that can lapse.
+## Why do dynamic QR codes stop working?
 
-## Make a static QR code in five steps
+Because the redirect belongs to the vendor, and vendors switch it off when an account stops paying. Two examples from vendors' own help pages:
 
-1. **Pick what the code should open.** Website, WhatsApp, UPI payment, Wi-Fi, contact card, email, phone number or text.
-2. **Fill in the details.** The form explains what is wrong in plain words, for example a missing country code on a WhatsApp number.
-3. **Check the preview.** If your colours risk an unreadable code, the tool warns you. Dark code on a light background is the safe choice.
-4. **Download it.** **SVG** for print shops and signs, because it stays sharp at any size. **PNG** for documents and screens, at 512, 1024 or 2048 pixels wide. There is also a Print button.
-5. **Test before the full run.** Print one sample at the final size and scan it with two different phones.
+- QR Code Generator PRO says that when a free trial ends, its dynamic codes are deactivated, and that [reactivating them means upgrading the account](https://support.qr-code-generator.com/hc/en-us/articles/7665090677005-How-can-I-reactivate-my-QR-Codes).
+- Hovercode says that after a paid plan ends, [the first 3 dynamic codes stay active and the rest become inactive](https://hovercode.com/help/article/32-if-you-cancel) until you subscribe again. Codes on a custom domain stop working.
 
-A code should be printed at least 2 cm wide, with the blank border around it left clear.
+The rules differ from one provider to the next, and they can change. Nothing on the printed flyer tells the person scanning it which rules apply.
 
-## Pick the right type
+## How do I check if a QR code is static or dynamic?
 
-- **Website.** Tag the link first, as in the section below.
-- **WhatsApp.** The generator adds the country code check for you. The [WhatsApp link generator](/lab/whatsapp-link-generator) can also put a campaign code in the message. A WhatsApp link opens WhatsApp, not your website, so it cannot carry UTM tags; the code in the message tells you where the chat came from.
-- **UPI payment.** The code holds the UPI ID and payee name you type, so anyone who scans can pay that ID. Check the name, then pay a small amount from another UPI app before you print. The tool follows NPCI's UPI linking specification, and the newest public version I could find is from 2017, so the test payment matters.
-- **Wi-Fi.** Anyone who scans can read the password. Print it only where guests should have access.
-- **Contact card.** Phones offer to save the contact. Everything you typed is stored inside the code.
-- **Email, phone, text.** Email opens a new message, phone opens the dialler, text shows the words when scanned.
+Point your phone camera at the code and read the link it offers to open, before you tap it.
 
-## Make it look like yours
+- **Your own domain**, a `wa.me` link, a `upi://` payment or Wi-Fi details: the code is static.
+- **A short link on someone else's domain**, usually the generator's: the code is dynamic, and it works only while that service keeps redirecting it.
 
-Under **Style and size** you can change the code and background colours, add a line of text under the code, choose square, rounded or round dots, and put a logo in the middle. A logo can be a PNG, JPEG or WebP under 300 KB, and it stays on your device. A logo hides part of the code, so the tool then sets the damage tolerance to its toughest level.
+{/* TODO: proof. Two phone screenshots side by side: the camera preview for a static code (shows your own URL) and for a dynamic code from any free trial (shows the vendor's short link). Save as static-vs-dynamic-preview.webp. */}
 
-The three large corner squares always stay square so that phones find the code quickly.
+If you made the code yourself, the generator's dashboard usually labels each code as static or dynamic as well.
 
-## Damage tolerance: why a scuffed code still scans
+## My dynamic QR code stopped working. What can I do?
 
-A QR code carries extra data so a reader can recover when part of the pattern is damaged. There are four levels, which Denso Wave, the company that created QR codes, [lists as able to restore about 7%, 15%, 25% or 30% of the data](https://www.qrcode.com/en/about/error_correction.html). A higher level makes the pattern denser.
+1. **Check the account first.** If a trial or plan lapsed, renewing usually brings the redirect back, because the vendor still owns the short link.
+2. **Export your destinations** while you still have access, so you know where every printed code was meant to go.
+3. **Replace the code if the vendor is gone.** A printed pattern cannot be edited. Print a static code that points to an address you control.
 
-In the generator they appear as Smallest code, Standard, Tougher (for print) and Toughest. For a screen, Standard is enough. For print that may get scuffed, such as a sticker on a counter, choose Tougher.
+To avoid this next time, point a static code at a page on your own domain, such as `yoursite.com/menu`. When something changes, change what that page shows or redirects to. You keep the edit-later option and no one else's server sits in the middle.
 
-## Static does not mean it cannot break
+## Do UPI QR codes expire?
 
-A static code that points to a page stops working if that page is deleted or moved. You cannot edit a printed pattern.
+It depends on who made the code.
 
-The fix needs no third party: point the code at a page on **your own domain**, such as `yoursite.com/menu`, and change what that address shows or redirects to when something changes. You get the permanence of a static code and the edit-later ability of a dynamic one, and no one else's server in the middle.
+- **Your own UPI QR**, the kind printed at a shop counter, holds your UPI ID and name. Nothing in it has a time limit. It works while that UPI ID is active.
+- **A QR shown at an online checkout** is usually made by a payment gateway for one payment, and it is meant to expire. Razorpay's API, for example, lets a [single-use QR code accept one payment and then close](https://razorpay.com/docs/api/qr-codes/create/), and it closes the code within 2 hours by default.
 
-## Counting scans without a dynamic code
+If a checkout QR has expired, ask the shop to generate a new one. Do not keep a screenshot of it to pay later.
+
+Before you print a UPI code, check the payee name and pay a small amount from a different UPI app. The generator on this site follows NPCI's UPI linking specification, and the newest public version I could find is from 2017, so the test payment matters.
+
+{/* TODO: proof. Photo of your printed UPI test code and a screenshot of the small test payment received (blur the UPI ID and amount if you like). */}
+
+## Do WhatsApp QR codes expire?
+
+A code that holds a `wa.me` link is static. It opens a chat with that number for as long as the number is on WhatsApp. The [WhatsApp link generator](/lab/whatsapp-link-generator) builds the link with the country code added for you.
+
+A WhatsApp link opens WhatsApp, not your website, so it cannot carry UTM tags. Put a short campaign code in the pre-filled message instead, and you can see which flyer a chat came from.
+
+## Can a static QR code stop working?
+
+Yes, in one way: when the thing it points to breaks. A static code for a page that is later deleted or moved leads to an error page, and the pattern cannot be edited. The same applies to a changed phone number or a closed UPI ID.
+
+The own-domain setup above is the fix. Print the code once, and keep the address it points to alive.
+
+## How do I make a QR code that never expires?
+
+Use a generator that makes static codes. The [QR code generator](/lab/qr-code-generator) on this site makes only static codes, in your browser, with no account.
+
+1. **Pick what the code should open:** website, WhatsApp, UPI payment, Wi-Fi, contact card, email, phone number or text.
+2. **Fill in the details.** The form says in plain words what is wrong, for example a missing country code on a WhatsApp number.
+3. **Check the preview.** Dark code on a light background is the safe choice. The tool warns when your colours risk an unreadable code.
+4. **Download it.** SVG for print shops and signs, because it stays sharp at any size. PNG for documents and screens.
+5. **Test a printed sample** at the final size with two different phones.
+
+{/* TODO: proof. Screenshot of the generator with a filled form and the preview, saved as qr-codes-that-never-expire-static-vs-dynamic/generator.webp. */}
+
+A common rule of thumb is to print a code at least 2 cm wide and leave the blank border around it clear. Bigger is better for anything scanned from a distance, so test before the full print run.
+
+{/* TODO: proof. Print one code at 2 cm, scan it with two phones, and write one line here with the phone models and the result. */}
+
+## Why does a scuffed QR code still scan?
+
+A QR code carries extra data so a reader can recover from damage. There are four error correction levels, L, M, Q and H, which Denso Wave, the company that created the QR code, [describes on its error correction page](https://www.qrcode.com/en/about/error_correction.html): Level M, the usual choice, restores about 15% of the data, Level Q about 25%, and H more still. A higher level makes the pattern denser.
+
+In the generator they appear as Smallest code, Standard, Tougher (for print) and Toughest. Standard is enough for a screen. For print that may get scuffed, such as a sticker on a counter, choose Tougher. Adding a logo hides part of the code, so the tool then switches to Toughest on its own.
+
+## How do I count scans without a dynamic code?
 
 A static code cannot count its own scans, because it never contacts the generator. Tag the link instead. Build it with the [UTM builder](/lab/utm-builder), for example `?utm_source=poster&utm_medium=...&utm_campaign=diwali-26`, and GA4 shows the visits that arrive from it.
 
-One catch with the medium. GA4's default channel grouping does not recognise `qr`, so the [link checker](/lab/utm-link-checker) reports a link with `utm_medium=qr` as Unassigned. You can accept that and build a report on the source, or pick a medium GA4 does recognise, such as `referral`, so the visits land in a named channel. Check the result in the checker before you print. The [UTM naming convention guide](/blog/utm-naming-convention-for-teams) covers choosing the values.
+One catch with the medium. GA4's default channel grouping does not recognise `qr`, so the [link checker](/lab/utm-link-checker) reports a link with `utm_medium=qr` as Unassigned. You can accept that and report on the source, or use a medium GA4 does recognise, such as `referral`, which Google's [default channel rules](https://support.google.com/analytics/answer/9756891) map to the Referral channel. The [UTM naming convention guide](/blog/utm-naming-convention-for-teams) covers choosing the values.
 
 This counts people who arrive on your site. It does not count scans that never loaded the page.
 
-## What this generator does not do
-
-It does not edit a code after you print it, and it does not count scans. Both need a server in the middle, which is the thing that makes codes expire. If you need either, use your own domain and UTM tags as above. If you pay for a dynamic service instead, read its terms first for three things: what happens to the code if you stop paying, how long inactive codes are kept, and whether you can export your list of destinations.
-
 ## Checklist before printing
 
-- Scan the code with two phones and open the link.
+- Scan the code with two phones and check the link they show.
 - Confirm the page it points to will exist for as long as the print will.
 - If you tagged the link, open GA4's Realtime report and check the visit appears under the channel you expect.
 - For UPI, make a small test payment from another app.
 - Print one sample at the final size and scan that.
 
+If you pay for a dynamic service, read its terms for three things first: what happens to your codes if you stop paying, how long inactive codes are kept, and whether you can export your list of destinations.
+
 ## Need tracking set up on a campaign page?
 
 I build landing pages and the tagging that goes with them. See [my services](/services) or [get in touch](/contact).
+
+_QR Code is a registered trademark of DENSO WAVE INCORPORATED._

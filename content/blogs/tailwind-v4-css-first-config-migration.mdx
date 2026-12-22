@@ -5,7 +5,7 @@ slug: 'tailwind-v4-css-first-config-migration'
 description: 'DevStash runs Tailwind v4 with every token in @theme, not tailwind.config.ts. What that migration actually breaks, and one silent-failure gotcha worth knowing.'
 author: 'Adesh Shukla'
 createdAt: '2026-08-31'
-updatedAt: '2026-10-17'
+updatedAt: '2026-12-23'
 category: 'frontend'
 tags: ['tailwindcss', 'css', 'frontend', 'migration']
 readingTime: 5
@@ -41,7 +41,7 @@ Tailwind v3 read a JS/TS config file and generated CSS from it. Tailwind v4 flip
 
 Every `--color-*`, `--font-*`, `--spacing-*` variable declared in `@theme` becomes both a real CSS custom property (usable anywhere, including outside Tailwind classes) *and* a Tailwind utility. `--color-ds-accent` gives you `text-ds-accent`, `bg-ds-accent`, `border-ds-accent` automatically — no `extend.colors` object, no rebuild step to pick up a new token.
 
-If you go looking for `tailwind.config.ts` on a v4 project expecting the old `theme.extend` shape, you'll find it nearly empty — content globs, maybe a plugin registration, nothing else. That's correct, not a migration you forgot to finish.
+If you go looking for `tailwind.config.ts` on a v4 project expecting the old `theme.extend` shape, you may not find one at all, and v4 needs no `content` globs. That's correct, not a migration you forgot to finish.
 
 ## What breaks on the way there
 
@@ -81,6 +81,8 @@ If you're building anything that emits Tailwind arbitrary values from user input
 
 The end state is genuinely nicer to work in: one file to open when you need a token, real CSS variables usable outside Tailwind's class system, and no build step between changing a color and seeing it reflected. It's just not a drop-in swap — treat it as a real migration, not a version bump.
 
-If a class does nothing after upgrading, I tested the six usual causes against the compiler in [Tailwind v4 classes not working](/blog/tailwind-v4-classes-not-working).
+If a class does nothing after upgrading, I tested the seven usual causes against the compiler in [Tailwind v4 classes not working](/blog/tailwind-v4-classes-not-working).
 
 For how this sits inside the wider stack — Next.js 16, TypeScript strict mode, and a file-based content layer — I wrote up the whole architecture in [Building DevStash](/blog/building-devstash-with-nextjs).
+
+Custom easing curves can live in the same token block; [how cubic-bezier() works](/blog/understanding-css-cubic-bezier-easing) explains the four numbers.

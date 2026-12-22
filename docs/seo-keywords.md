@@ -64,3 +64,29 @@ whole pitch is that it is honest.
 | Pages indexed         | weekly for 6 weeks     | Search Console → Pages       |
 | Queries and positions | after 4–6 weeks        | Search Console → Performance |
 | New referring domains | after each launch post | Search Console → Links       |
+
+## Measured 2026-12-23 (Search Console, 3 months)
+
+Site property: 49 clicks, 10.4k impressions, average position 24. 14 external links in total.
+devstash.me sitemap: 74 indexed, 9 not.
+
+| Post                     | Impressions | Clicks | Position |
+| ------------------------ | ----------- | ------ | -------- |
+| useSearchParams Suspense | 1,789       | 3      | 8.8      |
+| Tailwind v4 not working  | 693         | 9      | 11.2     |
+| Next.js params Promise   | 165         | 3      | 7.5      |
+| Google Ads checklist     | 115         | 1      | 30.2     |
+| PPC landing page lessons | 110         | 0      | 75.5     |
+
+Titles of 11 posts were changed to match queries on 2026-12-23. Compare CTR and position
+for these after 4-6 weeks before changing them again. PPC and template-vs-custom queries sit
+at position 50-80: title edits will not move those to page one without external links.
+
+LCP (Lighthouse, production, 3 runs): home 3.0s mobile / 0.6-0.8s desktop. No field data yet.
+
+### Domain split (GSC, 3 months, read 2026-12-23)
+
+- praxis.devstash.me: 5.26k impressions, 7 clicks, avg position 28.9 (about half of the property's impressions)
+- build-components.devstash.me: 508 impressions, 4 clicks, position 37.6
+- Brand queries: "devstash" 86 impressions / 10 clicks / position 17.7; "adesh" 61 / 0 / 8.1
+- Mobile LCP lab test: inlineCss, no mono-font preload, no home sections and no client widgets each left it at 3.6-3.9s locally (baseline 3.7)

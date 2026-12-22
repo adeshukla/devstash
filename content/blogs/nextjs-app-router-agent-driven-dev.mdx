@@ -5,7 +5,7 @@ slug: 'nextjs-app-router-agent-driven-dev'
 description: 'App Router file-based conventions that make Next.js predictable for humans also make it easy for AI agents to navigate. Here is why that is not a coincidence.'
 author: 'Adesh Shukla'
 createdAt: '2026-08-31'
-updatedAt: '2026-08-31'
+updatedAt: '2026-12-23'
 category: 'frontend'
 tags: ['nextjs', 'app-router', 'ai-workflows', 'frontend']
 readingTime: 4
@@ -29,7 +29,7 @@ The assistant in question is Claude Code, which I compared architecturally with 
 
 An AI coding agent working on a task typically has to rediscover project structure from scratch each session — it does not remember yesterday's exploration, it re-derives it from what it can observe: file names, folder structure, import patterns. A framework with strong, consistent conventions turns a lot of that rediscovery into a lookup instead of a search:
 
-- **The route is the folder path.** `app/blog/[slug]/page.tsx` tells an agent exactly where a dynamic blog route lives without needing to trace through a separate routing configuration file. On DevStash specifically, this is enforced further by [Section 6 of this project's own instructions](https://devstash.me/about) — file structure is fixed, and an agent that reads that constraint once does not need to re-derive it from exploration each time.
+- **The route is the folder path.** `app/blog/[slug]/page.tsx` tells an agent exactly where a dynamic blog route lives without needing to trace through a separate routing configuration file. On DevStash specifically, this is enforced further by a rule in [this project's instruction file](https://github.com/adeshukla/devstash/blob/main/CLAUDE.md) — file structure is fixed, and an agent that reads that constraint once does not need to re-derive it from exploration each time.
 - **Colocation reduces cross-file guessing.** `layout.tsx`, `page.tsx`, and route-specific components living in the same folder means an agent editing a route rarely has to jump across the codebase to find related pieces — the blast radius of "what else might this touch" is smaller and more visible from the folder alone.
 - **Server Components as the default** — [confirmed in Next.js's own documentation](https://nextjs.org/docs/app/getting-started/server-and-client-components) — removes an entire class of ambiguity about where a piece of logic is allowed to run. An agent generating a new page does not have to infer client-vs-server boundaries from context; the framework's default answer is correct unless explicitly overridden with `'use client'`, which is itself a visible, greppable marker of the exception.
 
@@ -42,7 +42,7 @@ An AI coding agent working on a task typically has to rediscover project structu
 
 ## Where this breaks down
 
-Conventions only help as much as they are actually followed consistently. The moments an assistant gets a DevStash change wrong are reliably the moments where a real exception to the pattern exists and is not obvious from file structure alone — the admin panel routes that are deliberately disabled in production via `isAdminEnabled()`, or a metadata field name that does not match what its type name would suggest (`canonical`, not `path`; `data`, not `schema` on the JSON-LD component). These are exactly the kind of project-specific facts documented in this site's own [known-issues log](https://devstash.me/about), and an agent without that context will guess the more "obvious" name every time, because the obvious name is what the pattern would predict.
+Conventions only help as much as they are actually followed consistently. The moments an assistant gets a DevStash change wrong are reliably the moments where a real exception to the pattern exists and is not obvious from file structure alone — the admin panel routes that are deliberately disabled in production via `isAdminEnabled()`, or a metadata field name that does not match what its type name would suggest (`canonical`, not `path`; `data`, not `schema` on the JSON-LD component). These are exactly the kind of project-specific facts documented in this site's own [known-issues log](https://github.com/adeshukla/devstash/blob/main/CLAUDE.md), and an agent without that context will guess the more "obvious" name every time, because the obvious name is what the pattern would predict.
 
 <Callout type="warning" title="The actual lesson for maintaining an agent-friendly codebase">
   The parts of a codebase that break convention are exactly the parts most worth documenting

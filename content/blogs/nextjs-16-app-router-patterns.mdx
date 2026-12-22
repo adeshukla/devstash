@@ -1,10 +1,11 @@
 ---
 title: 'Next.js 16 App Router: Patterns I Actually Use'
+seoTitle: 'Next.js 16 App Router Patterns and Examples'
 slug: 'nextjs-16-app-router-patterns'
 description: 'Lessons from building a real Next.js 16 app — async searchParams, MDX rendering, generateStaticParams, and the Server Component patterns I reach for.'
 author: 'Adesh Shukla'
 createdAt: '2026-06-20'
-updatedAt: '2026-10-31'
+updatedAt: '2026-12-23'
 category: 'frontend'
 tags: ['nextjs', 'react', 'typescript', 'app-router']
 readingTime: 6
@@ -77,10 +78,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {}
 
   return buildMetadata({
-    title: `${post.title} — DevStash`,
+    title: post.title, // the factory adds the site name
     description: post.description,
-    path: `/blog/${post.slug}`,
-    ogType: 'article',
+    canonical: `/blog/${post.slug}`,
+    type: 'article',
   })
 }
 ```
@@ -172,30 +173,18 @@ Repeating OG tags, canonical URLs, and Twitter card meta on every page is error-
 export function buildMetadata({
   title,
   description,
-  path,
-  ogType = 'website',
+  canonical,
+  type = 'website',
   ogImage,
 }: MetadataOptions): Metadata {
-  const url = `${SITE_URL}${path}`
+  const url = `${siteConfig.url}${canonical}` // canonical is a relative path
+  const images = [ogImage ?? buildOgImageUrl({ title, description, type })] // /api/og
   return {
-    title,
+    title: `${title} | ${siteConfig.name}`,
     description,
-    metadataBase: new URL(SITE_URL),
     alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      type: ogType,
-      images: ogImage ? [ogImage] : [DEFAULT_OG_IMAGE],
-      siteName: 'DevStash',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: ogImage ? [ogImage] : [DEFAULT_OG_IMAGE],
-    },
+    openGraph: { title, description, url, type, images },
+    twitter: { card: 'summary_large_image', title, description, images },
   }
 }
 ```
@@ -206,6 +195,6 @@ Every page calls `buildMetadata()` and exports it as `metadata` or returns it fr
 
 These patterns are baked into the DevStash codebase. The CLAUDE.md in the repo tracks them as hard rules so they don't drift over time — a pattern worth adopting for any long-lived project.
 
-The [Meta Tag Generator](/projects/meta-tag-generator) previews how the metadata you set here will look as a Google result and a social card, and [Praxis](https://praxis.devstash.me) is a Next.js app built on these patterns ([how it was built](/projects/praxis)). To be quizzed on the server/client split above, it has a lesson on [Server Components vs Client Components](https://praxis.devstash.me/learn/react/server-components-vs-client-components).
+The [Meta Tag Generator](/lab/meta-tag-generator) previews how the metadata you set here will look as a Google result and a social card, and [Praxis](https://praxis.devstash.me) is a Next.js app built on these patterns ([how it was built](/projects/praxis)). To be quizzed on the server/client split above, it has a lesson on [Server Components vs Client Components](https://praxis.devstash.me/learn/react/server-components-vs-client-components).
 
 Structure comes before routing details: see [choosing scalable architecture early](/blog/choosing-scalable-architecture-early). I also explain [why this site is not on React Compiler yet](/blog/why-devstash-isnt-on-react-compiler-yet).

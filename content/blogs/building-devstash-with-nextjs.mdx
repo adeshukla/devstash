@@ -1,6 +1,6 @@
 ---
 title: 'Building DevStash: My Personal Developer Platform with Next.js 16'
-seoTitle: 'Building DevStash: A Next.js 16 Developer Site'
+seoTitle: 'Build a Developer Portfolio With Next.js 16'
 slug: building-devstash-with-nextjs
 description: >-
   How I architected a developer platform on Next.js 16, Tailwind v4 and a
@@ -8,7 +8,7 @@ description: >-
   me hours.
 author: Adesh Shukla
 createdAt: '2026-06-20'
-updatedAt: '2026-10-31'
+updatedAt: '2026-12-23'
 category: frontend
 tags:
   - nextjs
@@ -23,7 +23,7 @@ faqs:
   - question: 'Why does DevStash use files instead of a database?'
     answer: 'Content is MDX and JSON in the repo, so every page can be statically generated, changes go through git, nothing at runtime can be down, and moving to a CMS later means rewriting only lib/markdown. The cost is that publishing needs a commit and a deploy.'
   - question: 'What is interactive on the site and what is not?'
-    answer: 'Only the mobile nav, theme toggle, blog filter, table of contents and the Lab tools. Everything else is a Server Component that ships no JavaScript.'
+    answer: 'The parts you operate: menus, theme toggle, blog filter, table of contents, the Lab tools and a few animated sections. Article text, lists and SEO components are Server Components.'
   - question: 'Where do the design tokens live in Tailwind v4?'
     answer: 'In an @theme block in CSS rather than tailwind.config.ts. Each token becomes a utility and stays a real CSS custom property, and the rule on the site is no raw hex values in JSX.'
   - question: 'What breaks when migrating to Next.js 16?'
@@ -51,7 +51,7 @@ The cost is real too: publishing requires a commit and a deploy, and there's no 
 
 The App Router's genuine win is that Server Components are the default, so the question flips from "what can I render on the server?" to "what actually needs to be interactive?"
 
-On this site the answer is: not much. The mobile nav, the theme toggle, the blog filter, the table of contents, and the lab tools. Everything else — cards, lists, layouts, all the SEO components — is a Server Component that ships zero JavaScript.
+On this site the answer is: the parts you operate, such as the menus, the theme toggle, the blog filter, the table of contents, the Lab tools and a few animated sections. The article text, lists and SEO components are Server Components and ship no component code to the browser.
 
 That mostly-server-rendered shape is half of why this site [isn't on React Compiler yet](/blog/why-devstash-isnt-on-react-compiler-yet); the other half is exact version pins.
 
@@ -68,7 +68,7 @@ export default async function PostPage({ params }: Props) {
 }
 ```
 
-The failure mode here is nasty: in the old pattern `searchParams.category` doesn't throw, it just silently returns `undefined`. TypeScript strict mode catches it at compile time, which is one more reason to run strict.
+The failure mode here is nasty: in the old pattern `searchParams.category` doesn't throw, it just silently returns `undefined`. Strict mode alone won't save you here: a hand-written plain-object type passes the check, as I showed in [the params Promise write-up](/blog/nextjs-16-params-promise-undefined).
 
 The other one is `useSearchParams()` requiring a `<Suspense>` boundary at build time. I hit it, and eventually wrote up [the full explanation of why it happens and where the boundary goes](/blog/usesearchparams-suspense-boundary-build-error), because the error message names the page rather than the component that caused it.
 
@@ -120,7 +120,7 @@ A pre-commit hook and CI run the same gates on every change:
 - a broken-internal-link checker
 - a scan that catches real-looking secrets in `.env.example`
 
-Separately, `pnpm qa` runs a static security audit plus Playwright suites for accessibility and responsive layout from 320px to 1440px.
+Separately, `pnpm qa` runs a static security audit plus Playwright suites for accessibility and responsive layout from 200px to 1440px.
 
 None of this is glamorous, and all of it exists because I shipped a bug that any one of those checks would have caught. The frontmatter linter in particular has caught more mistakes than I'd like to admit — it's very easy to write a description that's 40 characters too long and never notice.
 
@@ -132,8 +132,10 @@ None of this is glamorous, and all of it exists because I shipped a bug that any
 
 **I under-estimated content.** The architecture was the fun part and I over-invested in it early. The thing that actually determines whether a site like this does anything is whether you keep writing — and no amount of clever infrastructure substitutes for that.
 
-The site is a live system now — 25 posts, 8 projects, a set of interactive tools, and everything above running on every deploy. The full source is [on GitHub](https://github.com/adeshukla/devstash) if you'd rather read the code than my description of it.
+The site is a live system now — more than 30 posts, a set of projects and interactive tools, and everything above running on every deploy. The full source is [on GitHub](https://github.com/adeshukla/devstash) if you'd rather read the code than my description of it.
 
-The Illustration Generator lives in this codebase as a [Lab tool](/projects/illustration-generator). [Praxis](https://praxis.devstash.me) is a separate app on its own subdomain ([how it was built](/projects/praxis)), and the rest are on the [projects](/projects) page.
+The Illustration Generator lives in this codebase as a [Lab tool](/lab/illustration-generator). [Praxis](https://praxis.devstash.me) is a separate app on its own subdomain ([how it was built](/projects/praxis)), and the rest are on the [projects](/projects) page.
 
 The reasoning behind the file-based content layer is in [choosing scalable architecture early](/blog/choosing-scalable-architecture-early), and one styling snag from this build is written up in [Tailwind v4 classes not working](/blog/tailwind-v4-classes-not-working).
+
+When a page starts as a design, I follow the [Figma to production handoff workflow](/blog/figma-to-production-handoff-workflow).

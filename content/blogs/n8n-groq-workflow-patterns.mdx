@@ -1,10 +1,11 @@
 ---
 title: 'n8n + Groq: The Workflow Patterns I Keep Reusing'
+seoTitle: 'n8n Groq Workflow: 5 Patterns I Reuse'
 slug: 'n8n-groq-workflow-patterns'
 description: 'Reusable n8n + Groq automation patterns — prompt chaining, structured output, and rate-limit handling — from workflows I actually run.'
 author: 'Adesh Shukla'
 createdAt: '2026-07-02'
-updatedAt: '2026-10-31'
+updatedAt: '2026-12-23'
 category: 'automation'
 tags: ['n8n', 'groq', 'automation', 'ai-workflows']
 readingTime: 7
@@ -76,11 +77,10 @@ Groq's free tier gives a generous daily request count, but the per-minute limit 
 
 When a workflow fails at 2am (mine tend to), the first thing I want is the actual text the model returned, not just "workflow failed at node 4." I now route LLM outputs through a simple **Set node** that writes the raw response to a field I can inspect in the execution log, before any parsing happens. It's a few seconds of setup that turns "something broke" into "here's exactly what broke and why," every time.
 
-<Callout type="tip" title="Where this is going next">
-  I'm currently building this same pattern set into a blog-draft generator for this site — one node
-  drafts the post, a second humanizes it, a third generates frontmatter — which is exactly the kind
-  of three-stage chain this post is about. Not live yet, but the architecture is the direct result
-  of the gotchas above.
+<Callout type="tip" title="The same pattern, running">
+  The [AI content pipeline](/lab/ai-content-pipeline) on this site is this kind of three-stage chain:
+  one call drafts a scaffold, a second copy-edits it, a third writes the frontmatter. It leaves
+  `[TODO: ...]` markers wherever only real experience belongs, instead of inventing it.
 </Callout>
 
 ## A practical takeaway

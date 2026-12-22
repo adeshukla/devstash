@@ -1,11 +1,11 @@
 ---
-title: 'Tailwind v4 Classes Not Working? Six Causes, Each Tested'
-seoTitle: 'Tailwind v4 Classes Not Working: 6 Causes'
+title: 'Tailwind v4 Classes Not Working? Seven Causes, Each Tested'
+seoTitle: 'Tailwind Not Working? 7 v4 Class Fixes'
 slug: 'tailwind-v4-classes-not-working'
-description: 'Custom colors, bg-* or p-4 doing nothing after upgrading to Tailwind v4? Six causes, each reproduced against the real compiler, with the one-line fix for each.'
+description: 'Tailwind not working, or bg-* and p-4 doing nothing in v4? Seven causes, each reproduced against the real compiler, with the one-line fix for each.'
 author: 'Adesh Shukla'
 createdAt: '2026-10-17'
-updatedAt: '2026-10-17'
+updatedAt: '2026-12-23'
 category: 'frontend'
 tags: ['tailwindcss', 'css', 'debugging', 'migration']
 readingTime: 6
@@ -122,6 +122,26 @@ This bites anything that renders markup from outside the usual source tree: buil
 
 Tested: `text-[rgba(1,2,3,0.5)]` generates CSS; `bg-[rgba(0, 0, 0, 0.5)]` generates nothing. A class name ends at the first space, so Tailwind never sees a complete class — and there is no warning either way. I wrote about hitting this in a generated-code tool in [Tailwind v4's CSS-first config](/blog/tailwind-v4-css-first-config-migration).
 
+## 7. The class name is built at runtime
+
+Tailwind reads your files as plain text. It never runs them, so a class name assembled from pieces does not exist as far as the scanner is concerned.
+
+```js
+el.className = `bg-${color}-500` // tested: no bg-red-500
+el.className = 'bg-red-500' // tested: generated
+```
+
+**Fix:** write complete class names and choose between them.
+
+```js
+const bg = { red: 'bg-red-500', green: 'bg-green-500' }
+el.className = bg[color]
+```
+
+## If no class works at all
+
+When not a single utility applies, check that Tailwind is running in your build. v4 moved the plugins into separate packages: Vite projects use `@tailwindcss/vite`, and PostCSS setups (including Next.js) use `@tailwindcss/postcss`. The [installation guide](https://tailwindcss.com/docs/installation) lists the steps for each.
+
 ## Before you blame the config: is the CSS stale?
 
 One more cause that isn't Tailwind's fault. On this site, edits to `globals.css` sometimes didn't reach the browser under `next dev` with webpack — the old stylesheet kept being served, even after a hard reload and a restart. If a fix you are sure of seems to do nothing, check what the browser actually loaded (`document.styleSheets` in the console). If it's stale, delete `.next` and start the dev server again. A production build was never affected.
@@ -132,6 +152,7 @@ One more cause that isn't Tailwind's fault. On this site, edits to `globals.css`
 2. Are custom tokens in `@theme`, with a namespace? (causes 1–3)
 3. Is the file containing the class gitignored? (cause 5)
 4. Does the class contain a space? (cause 6)
-5. Is the browser running the CSS you think it is?
+5. Is the class name written out in full? (cause 7)
+6. Is the browser running the CSS you think it is?
 
 Most broken upgrades are cause 1 or cause 4, and they look like opposite problems. For how the rest of this site's stack is put together, see [Building DevStash](/blog/building-devstash-with-nextjs).

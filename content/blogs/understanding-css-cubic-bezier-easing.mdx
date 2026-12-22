@@ -1,12 +1,13 @@
 ---
 title: 'Understanding CSS cubic-bezier(): A Visual Guide'
+seoTitle: 'CSS cubic-bezier() Explained: A Visual Guide'
 slug: understanding-css-cubic-bezier-easing
 description: >-
   What cubic-bezier() actually controls, why the built-in easing keywords look
   different from each other, and how to read or build your own custom curve.
 author: Adesh Shukla
 createdAt: '2026-07-03'
-updatedAt: '2026-10-31'
+updatedAt: '2026-12-23'
 category: tutorials
 tags:
   - css
@@ -28,7 +29,7 @@ faqs:
     answer: 'For true spring behaviour and interruption-aware motion. The post says those are different problems, better served by keyframes, the Web Animations API, linear() or a physics-based animation library.'
 ---
 
-Every `transition` and `animation` you've written has a timing function attached to it, even if you never typed one — `ease` is the default. Most of the time that's fine and you move on. But the moment you need something that feels less generic — a button that overshoots slightly before settling, or a card that snaps in fast and eases out slowly — `ease-in-out` stops being can start to feel limiting. For many UI transitions, `cubic-bezier(x1, y1, x2, y2)` gives you direct control over how the motion accelerates and decelerates without reaching for an animation library.
+Every `transition` and `animation` you've written has a timing function attached to it, even if you never typed one — `ease` is the default. Most of the time that's fine and you move on. But the moment you need something that feels less generic — a button that overshoots slightly before settling, or a card that snaps in fast and eases out slowly — `ease-in-out` can start to feel limiting. For many UI transitions, `cubic-bezier(x1, y1, x2, y2)` gives you direct control over how the motion accelerates and decelerates without reaching for an animation library.
 
 ## What the four numbers actually are
 
@@ -106,6 +107,6 @@ cubic-bezier(0, 0.55, 0.45, 1);
 
 The fastest way to find out whether one of these is right for your specific case is still to look at it against your actual element, at your actual duration — a curve that reads as "snappy" over 200ms can read as "abrupt" over 600ms with nothing else changed. That's the whole reason a drag-to-build editor is worth more here than a table of numbers.
 
-You can try these curves on a real element in the [CSS Shape, Border & Shadow Generator](/projects/css-shapes-playground).
+You can try these curves on a real element in the [CSS Shape, Border & Shadow Generator](/lab/css-shapes-playground).
 
 [Motion Lab](https://showcase.devstash.me) shows seventeen animation techniques side by side, if you want to see easing used in context ([how it was built](/projects/motion-lab)).

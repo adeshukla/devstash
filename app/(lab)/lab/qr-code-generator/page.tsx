@@ -8,7 +8,7 @@ import { QrGenerator } from '@/components/lab/QrGenerator'
 import { FaqSection } from '@/components/sections/FaqSection'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Free QR Code Generator: WhatsApp, Wi-Fi, Contact',
+  title: 'Free QR Code Generator That Never Expires',
   description:
     'Free QR codes that never expire: website, WhatsApp, UPI, Wi-Fi, contact, email, phone or text. Save as PNG or SVG, or print. No signup; runs in your browser.',
   canonical: '/lab/qr-code-generator',
@@ -61,7 +61,7 @@ export default function QrCodeGeneratorPage() {
         <section className="border-ds-border border-b px-6 py-8 sm:py-12">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-ds-accent mb-4 font-mono text-sm">QR CODE GENERATOR</p>
-            <h1 className={`${H1_HEADLINE}`}>QR codes that never expire.</h1>
+            <h1 className={`${H1_HEADLINE}`}>Free QR codes that never expire.</h1>
             <p className="text-ds-muted mt-4 text-lg leading-relaxed">
               Make a code for a website, a WhatsApp chat, a UPI payment, Wi-Fi, a contact card, an
               email, a phone number or text. Save it as PNG or SVG, or print it. Free, no signup,

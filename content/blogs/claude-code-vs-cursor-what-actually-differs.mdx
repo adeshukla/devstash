@@ -5,7 +5,7 @@ slug: 'claude-code-vs-cursor-what-actually-differs'
 description: 'Not a feature bake-off. The real architectural difference between a terminal-native coding agent and an AI-native editor, from building this site with one.'
 author: 'Adesh Shukla'
 createdAt: '2026-09-03'
-updatedAt: '2026-09-03'
+updatedAt: '2026-12-23'
 category: 'devtools'
 tags: ['claude-code', 'cursor', 'ai-assistants', 'ai-coding-agents', 'developer-tools']
 readingTime: 5
@@ -29,7 +29,7 @@ I want to be upfront about the shape of this post: I've built and maintained Dev
 
 "AI coding assistant" gets used for both, but they're not the same shape of tool.
 
-**Cursor is an editor.** It's a fork of VS Code with an AI agent built into the editing surface — inline completions, an agent panel that can edit files, multi-model choice. The agent lives *inside* the place you write code, and its context is naturally scoped to what's open and what it can see in the project.
+**Cursor is an editor.** It's a fork of VS Code with an AI agent built into the editing surface — inline completions, an agent panel that can edit files, multi-model choice. The agent lives *inside* the place you write code, and its context is naturally scoped to what's open and what it can see in the project. Cursor also ships a [command-line agent](https://cursor.com/blog/cli), so the line is less sharp than it was; this post compares the editor with a terminal-first agent.
 
 **Claude Code is a terminal-native agent.** It's not an editor at all — it's an agentic loop that runs in your shell, reads and writes files, runs commands, and can be handed a task that spans far outside "edit this file": run the test suite, check a deployment, query a database, drive a browser, spin up subagents for parallel research. It's editor-agnostic by design; you can pair it with any editor you already use, or none.
 

@@ -1,10 +1,11 @@
 ---
 title: 'Why DevStash Isn''t on React Compiler Yet'
+seoTitle: 'React Compiler: Should You Enable It Yet?'
 slug: 'why-devstash-isnt-on-react-compiler-yet'
 description: 'React Compiler auto-memoizes at build time and is one of 2026''s most-discussed shifts. What it does, and why this site hasn''t adopted it yet.'
 author: 'Adesh Shukla'
 createdAt: '2026-09-04'
-updatedAt: '2026-09-04'
+updatedAt: '2026-12-23'
 category: 'frontend'
 tags: ['react', 'react-compiler', 'performance', 'nextjs']
 readingTime: 6
@@ -42,7 +43,7 @@ That's a real, structural improvement over the old pattern. Hand-written memoiza
 
 This site's own `CLAUDE.md` pins exact versions, not ranges: `react` `19.2.4` and `react-dom` `19.2.4`, called out explicitly as "exact pin, not caret-ranged." That's a deliberate hard constraint, put in place after enough breaking changes across this stack (Zod v3→v4, Tailwind v3→v4, `@next/mdx` vs `next-mdx-remote`) to make "add a new build-time dependency that touches every component" a decision that gets made on purpose, not picked up incidentally through a routine update.
 
-React Compiler is still explicitly framed as new tooling with each release bringing meaningful changes to its own optimization heuristics — it earns different results depending on the exact compiler version, not just the React version underneath it. Adopting it on a strict-pin project means also pinning and actively tracking *that* dependency's changes, on top of the two already being tracked. For a site where every page is already a Server Component by default (one of the [App Router patterns I actually use](/blog/nextjs-16-app-router-patterns): `use client` only when genuinely interactive) the actual client-side re-render surface is small — a handful of interactive components like the mobile nav, theme toggle, and the illustration generator's controls. The manual `useMemo`/`useCallback` burden that React Compiler removes is a much smaller problem here than it would be on a client-heavy dashboard.
+React Compiler [reached 1.0 in October 2025](https://react.dev/blog/2025/10/07/react-compiler-1), so it is stable now. What it memoizes can still change between compiler versions. Adopting it on a strict-pin project means also pinning and actively tracking *that* dependency's changes, on top of the two already being tracked. For a site where every page is already a Server Component by default (one of the [App Router patterns I actually use](/blog/nextjs-16-app-router-patterns): `use client` only when genuinely interactive) the actual client-side re-render surface is small — a handful of interactive components like the mobile nav, theme toggle, and the illustration generator's controls. The manual `useMemo`/`useCallback` burden that React Compiler removes is a much smaller problem here than it would be on a client-heavy dashboard.
 
 ## The part people skip: it can bail out on your components
 
@@ -64,12 +65,12 @@ The modern `react-hooks` plugin ships the compiler's diagnostics as lint rules. 
 
 That's worth running even if you never intend to adopt the compiler, because every rule it flags is a real correctness smell in its own right. Mutating a prop during render is a bug whether or not a compiler is watching. In that sense the linter is the useful half of the tool, and it's the half you can adopt with zero risk.
 
-If you *do* decide to go further, on Next.js it's one flag:
+If you *do* decide to go further, on Next.js 16 install `babel-plugin-react-compiler` and set one top-level option (it is no longer under `experimental`):
 
 ```ts
 // next.config.ts
 const nextConfig = {
-  experimental: { reactCompiler: true },
+  reactCompiler: true,
 }
 ```
 
