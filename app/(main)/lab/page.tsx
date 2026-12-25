@@ -5,6 +5,7 @@ import { buildOgImageUrl } from '@/lib/seo/ogImage'
 import { Breadcrumb } from '@/components/layout'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildItemListSchema } from '@/lib/schema/builders'
+import Link from 'next/link'
 import { Button } from '@/components/ui'
 import { PageFacts } from '@/components/ui/PageFacts'
 import { getAllProjects } from '@/lib/markdown/projects'
@@ -489,6 +490,23 @@ export default async function LabPage() {
             Each tool has a case study: the problem and the tradeoffs. The bigger builds are on the
             Projects page.
           </CtaCard>
+          {/* Server-rendered: the explorer above only links the selected tool's case study. */}
+          <nav aria-label="Lab case studies" className="mt-8">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {known
+                .filter((d) => projects.some((p) => p.slug === d.slug))
+                .map((d) => (
+                  <li key={d.slug}>
+                    <Link
+                      href={`/lab/${d.slug}/case-study`}
+                      className="text-ds-muted hover:text-ds-accent inline-flex min-h-6 items-center"
+                    >
+                      {d.name}: case study
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
         </div>
       </section>
     </div>

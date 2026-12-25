@@ -31,6 +31,17 @@ const CATEGORY_INTRO: Record<BlogCategory, string> = {
     'Working notes on being a solo developer with AI assistants: what got removed from the workload, what did not, and what it asks of you.',
 }
 
+// Search title per category; buildMetadata appends " | DevStash".
+const CATEGORY_TITLE: Record<BlogCategory, string> = {
+  automation: 'Automation Guides: n8n, Groq and Calendar',
+  frontend: 'Frontend Guides: Next.js, Tailwind and CSS',
+  performance: 'Web Performance and Core Web Vitals Guides',
+  'ai-workflows': 'AI Workflows for Developers: Guides',
+  devtools: 'Developer Tool Comparisons and Guides',
+  tutorials: 'Frontend Tutorials with Working Examples',
+  career: 'Developer Career Notes: Working with AI',
+}
+
 // ─── Static Params ────────────────────────────────────────────────────────────
 
 export async function generateStaticParams() {
@@ -47,13 +58,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const label = BLOG_CATEGORIES.find((c) => c.value === category)?.label ?? category
   const desc = CATEGORY_INTRO[category as BlogCategory] ?? `Posts on ${label}.`
 
+  const title = CATEGORY_TITLE[category as BlogCategory] ?? `${label} — Blog`
+
   return buildMetadata({
-    title: `${label} — Blog`,
+    title,
     description: desc,
     canonical: `/blog/category/${category}`,
     type: 'website',
     ogImage: buildOgImageUrl({
-      title: `${label} — Blog`,
+      title,
       description: desc,
       type: 'website',
     }),
