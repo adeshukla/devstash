@@ -1,14 +1,18 @@
 #!/usr/bin/env node
 // scripts/indexing/submit-indexnow.mjs
 //
-// Notifies IndexNow-participating engines (Bing, Yandex, Seznam, Naver, …) that
-// the site's URLs changed, so they re-crawl fast. Google does NOT participate in
+// Notifies IndexNow-participating engines (Bing, Yandex, Seznam, Naver, …) of
+// recently changed URLs only, so they re-crawl those fast. Resubmitting the whole
+// sitemap on every deploy is what Bing Webmaster flags as "batch mode".
+// Google does NOT participate in
 // IndexNow — that's what the Search Console API submission (submit-sitemap.mjs)
 // is for. The two are complementary; run both on deploy.
 //
 // No secret needed: the IndexNow key is public by design. It's committed as
 // public/<key>.txt and served at https://devstash.me/<key>.txt, which is how the
 // engines verify ownership. Dependency-free — parses the live sitemap and POSTs.
+
+import { fileURLToPath } from 'node:url'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://devstash.me'
 const SITEMAP_URL = process.env.SITEMAP_URL || `${SITE_URL}/sitemap.xml`
@@ -19,13 +23,24 @@ const KEY = process.env.INDEXNOW_KEY || 'f95369590574e898cd8babd91dfdb6d9'
 
 const MAX_URLS = 10000 // IndexNow's per-request cap.
 
-/** Pull every <loc> URL out of the live sitemap. */
+// Releases are batched, so a change can reach production days after its date.
+const WINDOW_DAYS = 7
+
+/** URLs whose sitemap <lastmod> is within the window. Pages with no lastmod are left out. */
+export function recentUrls(xml, now = Date.now()) {
+  const since = now - WINDOW_DAYS * 86_400_000
+  const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].flatMap(([, entry]) => {
+    const loc = entry.match(/<loc>\s*([^<\s]+)\s*<\/loc>/)?.[1]
+    const lastmod = entry.match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/)?.[1]
+    return loc && lastmod && Date.parse(lastmod) >= since ? [loc] : []
+  })
+  return [...new Set(urls)].slice(0, MAX_URLS)
+}
+
 async function readSitemapUrls() {
   const res = await fetch(SITEMAP_URL)
   if (!res.ok) throw new Error(`Could not fetch sitemap (${res.status}) at ${SITEMAP_URL}`)
-  const xml = await res.text()
-  const urls = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1])
-  return [...new Set(urls)].slice(0, MAX_URLS)
+  return recentUrls(await res.text())
 }
 
 async function main() {
@@ -33,7 +48,7 @@ async function main() {
 
   const urlList = await readSitemapUrls()
   if (urlList.length === 0) {
-    console.log('↷ IndexNow skipped — sitemap had no URLs.')
+    console.log(`↷ IndexNow skipped — no URL changed in the last ${WINDOW_DAYS} days.`)
     return
   }
 
@@ -59,7 +74,10 @@ async function main() {
   )
 }
 
-main().catch((err) => {
-  console.error('✗ IndexNow submission failed:', err.message)
-  process.exit(1)
-})
+// Run only when executed, so the unit test can import recentUrls.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error('✗ IndexNow submission failed:', err.message)
+    process.exit(1)
+  })
+}
